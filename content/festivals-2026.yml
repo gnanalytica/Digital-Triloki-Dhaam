@@ -200,9 +200,10 @@ festivals:
   - id: geeta-jayanti
     date: 2026-12-20
     weekday: sunday
-    # From the mandir, 4 December 2026: "14:00 - 17:45". Daytime, unlike the rest.
-    start_time: "14:00"
-    end_time: "17:45"
+    # From the mandir, 4 December 2026: 13:00 - 15:30, the same as the Sunday service
+    # (first given as 14:00 - 17:45, then changed back). Daytime, unlike the rest.
+    start_time: "13:00"
+    end_time: "15:30"
     name:
       nl: Geeta Jayanti
       en: Geeta Jayanti
