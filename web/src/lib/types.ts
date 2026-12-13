@@ -31,6 +31,8 @@ export type Video = { id: string; title: Tr };
 export type Reel = { id: string; date: string };
 
 export type Site = {
+  /** The pandit's own channels, apart from the mandir's. */
+  pandit?: { instagram: string; facebook: string; youtube: string; tiktok: string };
   temple: {
     name: string; legalName: string; street: string; postal: string; phone: string; tel: string; email: string;
     phone2?: string; tel2?: string;

@@ -734,6 +734,31 @@
     "en": "An experienced, academically trained spiritual carer with many years of guiding people on their spiritual path.",
     "hi": "अनुभवी और अकादमिक रूप से प्रशिक्षित आध्यात्मिक परामर्शदाता, जो वर्षों से लोगों का उनके आध्यात्मिक मार्ग पर साथ दे रहे हैं।"
   },
+  "ppl_follow": {
+    "nl": "Wil je meer praktische inzichten, rust en oude wijsheid meenemen in je dagelijkse leven? Volg en abonneer je dan op mijn kanalen, zodat je geen nieuwe video’s en inspiratie hoeft te missen! 🌿✨",
+    "en": "Would you like more practical insight, calm and old wisdom in your daily life? Follow and subscribe to my channels, so you don’t miss any new videos and inspiration! 🌿✨",
+    "hi": "क्या आप अपने रोज़मर्रा के जीवन में और व्यावहारिक समझ, शांति और प्राचीन ज्ञान चाहते हैं? तो मेरे चैनलों को फ़ॉलो और सब्सक्राइब करें, ताकि कोई नया वीडियो या प्रेरणा न छूटे! 🌿✨"
+  },
+  "ppl_short": {
+    "nl": "Korte, directe reflecties en dagelijkse inspiratie",
+    "en": "Short, direct reflections and daily inspiration",
+    "hi": "छोटे, सीधे विचार और रोज़ की प्रेरणा"
+  },
+  "ppl_long": {
+    "nl": "Langere video’s, verdieping en oefeningen",
+    "en": "Longer videos, more depth and exercises",
+    "hi": "लंबे वीडियो, गहराई और अभ्यास"
+  },
+  "ppl_talk": {
+    "nl": "Meepraten, delen en verbonden blijven",
+    "en": "Join the conversation, share and stay connected",
+    "hi": "बातचीत में शामिल हों, साझा करें और जुड़े रहें"
+  },
+  "ppl_share": {
+    "nl": "Deel dit gerust met iemand die ook wat meer rust en ruimte in zijn hoofd kan gebruiken. Ram Ram, Namaskar 🙏",
+    "en": "Feel free to share this with someone who could also use a little more calm and space in their head. Ram Ram, Namaskar 🙏",
+    "hi": "इसे किसी ऐसे व्यक्ति के साथ ज़रूर साझा करें जिसे मन में थोड़ी और शांति और जगह की ज़रूरत हो। राम राम, नमस्कार 🙏"
+  },
   "ppl_ph": {
     "nl": "Bestuurslid: naam, rol en foto volgen",
     "en": "Board member: name, role and photo to follow",
