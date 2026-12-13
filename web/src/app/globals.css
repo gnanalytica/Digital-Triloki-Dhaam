@@ -224,6 +224,7 @@
   .iban { font: 400 clamp(1.5rem, 3vw, 2.1rem)/1.2 var(--display); font-variant-numeric: tabular-nums; }
 
   footer { padding: 24px 0 88px; text-align: center; }
+  footer .credit { margin: 28px auto 0; text-align: center; font-size: .9rem; opacity: .85; }
   .shikhara { width: 240px; margin: 0 auto 20px; color: var(--haldi); }
   .shikhara path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; }
   .motto { font: 400 2rem/1.4 var(--display); }

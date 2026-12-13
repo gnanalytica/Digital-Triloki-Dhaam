@@ -25,10 +25,15 @@ export function Footer({ lang, site }: { lang: Lang; site: Site }) {
             </div>
             <div>
               <h3>{T.t('s_h')}</h3>
-              <p><a href={x.youtube}>YouTube</a><br /><a href={x.instagram}>Instagram</a><br /><a href={x.facebook}>{T.t('s_fb_name')}</a></p>
+              <p><a href={x.youtube}>YouTube</a><br /><a href={x.instagram}>Instagram</a><br /><a href={x.facebook}>{T.t('s_fb_name')}</a>{x.tiktok && <><br /><a href={x.tiktok}>TikTok</a></>}</p>
               <p className="muted" style={{ marginTop: 12, fontSize: '.95rem' }}>{T.t('footer_org')}</p>
             </div>
           </div>
+          <p className="credit">
+            {T.t('built_by')} <a href="https://gnanalytica.com" target="_blank" rel="noopener">Gnanalytica</a>
+            <span aria-hidden="true"> · </span><a href="mailto:sandeep@gnanalytica.com">sandeep@gnanalytica.com</a>
+            <span aria-hidden="true"> · </span><a href="tel:+31687018349">+31 6 87018349</a>
+          </p>
         </div>
       </footer>
     </>

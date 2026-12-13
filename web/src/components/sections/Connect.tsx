@@ -6,7 +6,6 @@ import { whatsappURL } from './Small';
 /**
  * Every way to stay in touch: the social accounts, the WhatsApp group and the two WhatsApp numbers, each with its
  * icon and one button. QR codes are kept for where nobody can tap: projector mode and the brochure.
- * TikTok is waiting for its link from the mandir.
  */
 export function Connect({ lang, site }: { lang: Lang; site: Site }) {
   const T = tr(lang), x = site.temple;
@@ -15,6 +14,7 @@ export function Connect({ lang, site }: { lang: Lang; site: Site }) {
     { icon: 'yt-red', name: 'YouTube', handle: '@' + x.youtube.split('@')[1], url: x.youtube, cta: T.t('cta_yt') },
     { icon: 'ig-color', name: 'Instagram', handle: '@' + x.instagram.replace(/\/$/, '').split('/').pop(), url: x.instagram, cta: T.t('cta_ig') },
     { icon: 'fb-color', name: T.t('s_fb_name'), handle: T.t('feed_private'), url: x.facebook, cta: T.t('cta_fb') },
+    ...(x.tiktok ? [{ icon: 'tt', name: 'TikTok', handle: '@' + x.tiktok.replace(/\/$/, '').split('@')[1], url: x.tiktok, cta: T.t('cta_tt') }] : []),
     ...(x.whatsappGroup ? [{ icon: 'wa-color', name: T.t('con_group'), handle: T.t('con_group_p'), url: x.whatsappGroup, cta: T.t('con_group_btn') }] : []),
     { ...wa(x.tel, x.phone), icon: 'wa-color' },
     ...(x.tel2 && x.phone2 ? [{ ...wa(x.tel2, x.phone2), icon: 'wa-color' }] : []),
@@ -32,7 +32,7 @@ export function Connect({ lang, site }: { lang: Lang; site: Site }) {
               {c.call && <a className="channel-call" href={`tel:${c.call}`}>{T.t('cta_call')} {c.handle}</a>}
             </article>
           ))}
-          {[...(x.whatsappGroup ? [] : [T.t('con_group')]), 'TikTok'].map((name) => (
+          {[...(x.whatsappGroup ? [] : [T.t('con_group')]), ...(x.tiktok ? [] : ['TikTok'])].map((name) => (
             <Ph key={name} T={T} as="article" className="channel"><div className="channel-head"><div><h3>{name}</h3><p>{T.t('con_soon')}</p></div></div></Ph>
           ))}
         </div>
