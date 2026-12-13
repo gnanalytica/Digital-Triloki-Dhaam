@@ -344,6 +344,8 @@
   .btn-soft { background: none; border-color: var(--haldi-soft); color: var(--haldi-soft); }
   .btn-soft:hover { background: var(--haldi-soft); border-color: var(--haldi-soft); color: var(--indigo); box-shadow: none; }
   .cal-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .fest .register { margin-top: 26px; padding-top: 22px; border-top: 1px solid rgba(0, 0, 0, .12); max-width: 34rem; }
+  .fest .register h4 { color: var(--maroon); }
 
 
   /* ---- Surinamese-Hindustani heritage layer ---- */
