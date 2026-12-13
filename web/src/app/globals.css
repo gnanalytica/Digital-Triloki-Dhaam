@@ -126,8 +126,8 @@
 
   form { display: grid; gap: 14px; }
   label { font-weight: 600; display: grid; gap: 4px; }
-  input[type="text"], select, textarea { font: 400 1.05rem/1.4 var(--body); padding: 10px 2px; border: 0; border-bottom: 1.5px solid var(--ink); background: transparent; color: var(--ink); width: 100%; border-radius: 0; }
-  input[type="text"]:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; border-color: var(--sindoor); box-shadow: 0 2px 0 var(--sindoor); }
+  input[type="text"], input[type="number"], select, textarea { font: 400 1.05rem/1.4 var(--body); padding: 10px 2px; border: 0; border-bottom: 1.5px solid var(--ink); background: transparent; color: var(--ink); width: 100%; border-radius: 0; }
+  input[type="text"]:focus-visible, input[type="number"]:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; border-color: var(--sindoor); box-shadow: 0 2px 0 var(--sindoor); }
   textarea { min-height: 84px; resize: vertical; }
   fieldset { border: 0; padding: 0; margin: 0; }
   legend { font-weight: 600; padding: 0; margin-bottom: 8px; }

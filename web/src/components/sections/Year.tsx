@@ -121,10 +121,11 @@ export function Year({ lang, site, today }: { lang: Lang; site: Site; today: str
               <div className="register">
                 <h4>{T.t('reg_h')}</h4>
                 <p className="muted">{T.t('reg_p')}</p>
-                {/* One row per person, in the "Registrations" tab; "event" says which day it is for. */}
+                {/* One row per family, in the "Registrations" tab; "event" says which day it is for, "people" how many come. */}
                 <ContactForm lang={lang} kind="registration" phone={site.temple.phone} email={site.temple.email} key={chosen.id}>
                   <input type="hidden" name="event" value={`${chosen.id} ${chosen.date}`} />
                   <WhoFields lang={lang} />
+                  <label><span>{T.t('reg_people')}</span><input type="number" name="people" min={1} max={30} step={1} defaultValue={1} required inputMode="numeric" /></label>
                   <button className="btn">{T.t('reg_btn')}</button>
                 </ContactForm>
               </div>
