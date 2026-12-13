@@ -45,7 +45,21 @@ export function Inside({ lang, site }: { lang: Lang; site: Site }) {
 
         <h3 className="sub">{T.t('ppl_h')}</h3>
         <div className="people">
-          <article className="person"><div className="face" aria-hidden="true">V</div><h4>Pandit Vinay Narain</h4><small>{T.t('ppl_role')}</small><p>{T.t('ppl_bio')}</p></article>
+          <article className="person pandit">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/pandit-vinay.jpg" alt="Pandit Vinay Narain" width={800} height={1000} loading="lazy" />
+            <div><h4>Pandit Vinay Narain</h4><small>{T.t('ppl_role')}</small><p>{T.t('ppl_bio')}</p>
+            {site.pandit && (<>
+              <p>{T.t('ppl_follow')}</p>
+              <ul className="pandit-links">
+                {([['instagram', 'ic-ig-color', 'Instagram', 'ppl_short'], ['tiktok', 'ic-tt', 'TikTok', 'ppl_short'], ['youtube', 'ic-yt-red', 'YouTube', 'ppl_long'], ['facebook', 'ic-fb-color', 'Facebook', 'ppl_talk']] as const).map(([key, icon, label, about]) => (
+                  <li key={key}><a target="_blank" rel="noopener" href={site.pandit![key]}><svg aria-hidden="true"><use href={'#' + icon} /></svg><span><b>{label}</b><span>{T.t(about)}</span></span></a></li>
+                ))}
+              </ul>
+              <p>{T.t('ppl_share')}</p>
+            </>)}
+            </div>
+          </article>
           {[1, 2, 3].map((n) => <Ph key={n} T={T} as="article" className="person"><div className="face" aria-hidden="true">?</div><p>{T.t('ppl_ph')}</p></Ph>)}
         </div>
 

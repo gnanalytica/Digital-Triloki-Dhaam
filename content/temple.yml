@@ -145,6 +145,12 @@ people:
         Pandit Vinay Narain is an experienced, academically trained spiritual
         carer with many years of experience guiding individuals on their
         spiritual path across a wide range of circumstances.
+    # His own channels (not the mandir's), supplied on 13 December 2026, without the tracking parameters of the share links.
+    social:
+      instagram: https://www.instagram.com/panditvinaynarain
+      facebook: https://www.facebook.com/share/1E676pVQTX/
+      youtube: https://www.youtube.com/@panditvinaynarain
+      tiktok: https://www.tiktok.com/@panditvinaynarain
 
 social:
   # Verified live on the legacy site. NOTE: the legacy site also displays a
