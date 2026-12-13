@@ -13,6 +13,7 @@ const KINDS: Record<string, string> = {
   story: 'Stories',
   correction: 'Corrections',
   question: 'Questions for the pandit',
+  registration: 'Registrations',
 };
 const MAX = 4000;
 

@@ -9,6 +9,7 @@ import { moonAt, moons } from '@/lib/moon';
 import { useNow } from '@/lib/useNow';
 import type { FestivalNow, KnowledgeItem, Lang, Site, Tr } from '@/lib/types';
 import { G } from '../Gloss';
+import { ContactForm, WhoFields } from '../ContactForm';
 import { Ph } from '../Ph';
 import { LampRow } from './Lamps';
 
@@ -114,6 +115,18 @@ export function Year({ lang, site, today }: { lang: Lang; site: Site; today: str
               <div className="cal-actions">
                 <a className="btn" target="_blank" rel="noopener" href={googleCalendarURL(chosen, site, T)}>{T.t('gcal')}</a>
                 <a className="btn btn-line" href={`/${lang}/calendar.ics`} download={`mandir-triloki-dhaam-${site.year}.ics`}>{T.t('ics')}</a>
+              </div>
+            )}
+            {!chosen.past && !chosen.pending && (
+              <div className="register">
+                <h4>{T.t('reg_h')}</h4>
+                <p className="muted">{T.t('reg_p')}</p>
+                {/* One row per person, in the "Registrations" tab; "event" says which day it is for. */}
+                <ContactForm lang={lang} kind="registration" phone={site.temple.phone} email={site.temple.email} key={chosen.id}>
+                  <input type="hidden" name="event" value={`${chosen.id} ${chosen.date}`} />
+                  <WhoFields lang={lang} />
+                  <button className="btn">{T.t('reg_btn')}</button>
+                </ContactForm>
               </div>
             )}
           </div>
