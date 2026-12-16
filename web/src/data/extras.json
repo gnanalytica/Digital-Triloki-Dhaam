@@ -62,34 +62,19 @@
     }
   ],
   "spots": [
-    [
-      9,
-      50
-    ],
-    [
-      22,
-      49
-    ],
-    [
-      34,
-      48
-    ],
-    [
-      46,
-      49
-    ],
-    [
-      58,
-      47
-    ],
-    [
-      71,
-      49
-    ],
-    [
-      85,
-      50
-    ]
+    [5, 54],
+    [10, 59],
+    [14, 53],
+    [19, 59],
+    [25, 55],
+    [32, 54],
+    [37, 59],
+    [45, 54],
+    [55, 55],
+    [64, 59],
+    [75, 58],
+    [86, 60],
+    [95, 60]
   ],
   "tasks": [
     {
@@ -167,6 +152,54 @@
   "murtis": [
     {
       "name": {
+        "nl": "Krishna",
+        "en": "Krishna",
+        "hi": "कृष्ण"
+      },
+      "body": {
+        "nl": "Een avatar van Vishnu, geliefd om zijn goddelijke spel, zijn fluit en zijn onderricht in de Bhagavad Gita.",
+        "en": "An avatar of Vishnu, loved for his divine play, his flute and his teaching in the Bhagavad Gita.",
+        "hi": "भगवान विष्णु के अवतार, जो अपनी लीला, बाँसुरी और भगवद्गीता की शिक्षा के लिए प्रिय हैं।"
+      }
+    },
+    {
+      "name": {
+        "nl": "Radha",
+        "en": "Radha",
+        "hi": "राधा"
+      },
+      "body": {
+        "nl": "Geliefde van Krishna en een beeld van liefde en toegewijde verbondenheid met het goddelijke.",
+        "en": "Beloved of Krishna and an image of love and devoted connection with the divine.",
+        "hi": "श्री कृष्ण की प्रिया और ईश्वर के प्रति प्रेम तथा समर्पित भक्ति की प्रतिमूर्ति।"
+      }
+    },
+    {
+      "name": {
+        "nl": "Ram",
+        "en": "Ram",
+        "hi": "राम"
+      },
+      "body": {
+        "nl": "Een avatar van Vishnu en de held van de Ramayana, vereerd als voorbeeld van rechtvaardigheid en trouw aan dharma.",
+        "en": "An avatar of Vishnu and the hero of the Ramayana, revered as an example of righteousness and devotion to dharma.",
+        "hi": "भगवान विष्णु के अवतार और रामायण के नायक, जिन्हें धर्म और मर्यादा के आदर्श के रूप में पूजा जाता है।"
+      }
+    },
+    {
+      "name": {
+        "nl": "Sita",
+        "en": "Sita",
+        "hi": "सीता"
+      },
+      "body": {
+        "nl": "De gemalin van Shri Ram en een centrale figuur in de Ramayana, vereerd om haar kracht en toewijding.",
+        "en": "The consort of Shri Ram and a central figure in the Ramayana, revered for her strength and devotion.",
+        "hi": "श्री राम की अर्धांगिनी और रामायण की प्रमुख पात्र, जिन्हें उनकी शक्ति और समर्पण के लिए पूजा जाता है।"
+      }
+    },
+    {
+      "name": {
         "nl": "Hanuman",
         "en": "Hanuman",
         "hi": "हनुमान"
@@ -203,14 +236,14 @@
     },
     {
       "name": {
-        "nl": "Kali",
-        "en": "Kali",
-        "hi": "काली"
+        "nl": "Durga",
+        "en": "Durga",
+        "hi": "दुर्गा"
       },
       "body": {
-        "nl": "De krachtige verschijning van de Goddelijke Moeder, die het kwaad en het ego vernietigt en haar toegewijden beschermt.",
-        "en": "The fierce form of the Divine Mother, who destroys evil and ego and protects her devotees.",
-        "hi": "जगत जननी का उग्र रूप, जो बुराई और अहंकार का नाश करती हैं और अपने भक्तों की रक्षा करती हैं।"
+        "nl": "De Goddelijke Moeder, vereerd om haar kracht en bescherming en haar overwinning op het kwaad.",
+        "en": "The Divine Mother, revered for her strength and protection and her victory over evil.",
+        "hi": "जगत जननी, जिन्हें उनकी शक्ति, संरक्षण और बुराई पर विजय के लिए पूजा जाता है।"
       }
     },
     {
@@ -247,6 +280,30 @@
         "nl": "De wegnemer van hindernissen en heer van wijsheid; hij wordt als eerste vereerd bij elke puja en elk nieuw begin.",
         "en": "The remover of obstacles and lord of wisdom; he is honoured first at every puja and every new beginning.",
         "hi": "विघ्नहर्ता और बुद्धि के देव; हर पूजा और हर नए आरंभ में सबसे पहले इनका पूजन होता है।"
+      }
+    },
+    {
+      "name": {
+        "nl": "Saraswati",
+        "en": "Saraswati",
+        "hi": "सरस्वती"
+      },
+      "body": {
+        "nl": "De godin van kennis, muziek en de kunsten, die vaak met een vina wordt afgebeeld.",
+        "en": "The goddess of knowledge, music and the arts, often depicted holding a veena.",
+        "hi": "ज्ञान, संगीत और कला की देवी, जिन्हें प्रायः वीणा के साथ दिखाया जाता है।"
+      }
+    },
+    {
+      "name": {
+        "nl": "Kali",
+        "en": "Kali",
+        "hi": "काली"
+      },
+      "body": {
+        "nl": "De krachtige verschijning van de Goddelijke Moeder, die het kwaad en het ego vernietigt en haar toegewijden beschermt.",
+        "en": "The fierce form of the Divine Mother, who destroys evil and ego and protects her devotees.",
+        "hi": "जगत जननी का उग्र रूप, जो बुराई और अहंकार का नाश करती हैं और अपने भक्तों की रक्षा करती हैं।"
       }
     }
   ]

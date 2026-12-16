@@ -1,5 +1,7 @@
 'use client';
 import { useState } from 'react';
+import Link from 'next/link';
+import { LESSON_BLOGS } from '@/lib/lesson-blogs';
 import { tr } from '@/lib/i18n';
 import type { Lang, Site } from '@/lib/types';
 import { ContactForm } from '../ContactForm';
@@ -38,6 +40,21 @@ export function Lessons({ lang, site }: { lang: Lang; site: Site }) {
           <p className="muted small">{T.t('les_child')}</p>
           <button className="btn">{T.t('les_send')}</button>
         </ContactForm>
+        <div className="student-corner" id="student-corner">
+          <p className="student-corner-label">{T.t('blog_label')}</p>
+          <h3>{T.t('blog_heading')}</h3>
+          <p>{T.t('blog_intro')}</p>
+          <div className="blog-cards">
+            {LESSON_BLOGS.map((blog) => (
+              <article className="blog-card" key={blog.slug}>
+                <p className="blog-card-date">{T.L(blog.date)}</p>
+                <h4>{T.L(blog.title)}</h4>
+                <p>{T.L(blog.summary)}</p>
+                <Link className="btn btn-line" href={`/${lang}/lessons/blog/${blog.slug}`}>{T.t('blog_read')}</Link>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

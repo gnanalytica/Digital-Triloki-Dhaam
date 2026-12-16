@@ -6,8 +6,8 @@ import type { Lang, Site, Tr } from '@/lib/types';
 import { G } from '../Gloss';
 import { Ph } from '../Ph';
 
-// The murtis on the altar, left to right, as named by the mandir (11 October 2026). The one-line descriptions are
-// general ones, written for newcomers; the pandit should confirm them, and will add a video for each.
+// The murtis are listed in the order supplied for the altar photograph. The general descriptions need the pandit's
+// check, and the pandit will add a video for each.
 const MURTIS = extras.murtis as { name: Tr; body: Tr }[];
 
 /** Inside the mandir: the altar with numbered murtis, the people, and how to get there. Mostly awaiting the temple's own content. */
@@ -20,13 +20,15 @@ export function Inside({ lang, site }: { lang: Lang; site: Site }) {
         <h2>{T.t('in_h')}</h2>
         <p className="lead" style={{ marginTop: 12 }}>{T.t('in_p')}</p>
         <div className="murtis">
-          <div className="murti-photo">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/altar.jpg" alt="Het altaar van Mandir Triloki Dhaam met de murti's op een rij" loading="lazy" />
-            <div>
-              {(extras.spots as number[][]).map((s, n) => (
-                <button key={n} type="button" className="spot" aria-pressed={n === spot} aria-label={T.L(MURTIS[n].name)} style={{ left: s[0] + '%', top: s[1] + '%' }} onClick={() => setSpot(n)}>{n + 1}</button>
-              ))}
+          <div className="murti-photo" role="region" aria-label={T.t('altar_alt')} tabIndex={0}>
+            <div className="murti-map">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/assets/altar.jpg" alt={T.t('altar_alt')} width={3840} height={1640} loading="lazy" />
+              <div>
+                {(extras.spots as number[][]).map((s, n) => (
+                  <button key={n} type="button" className="spot" aria-pressed={n === spot} aria-label={T.L(MURTIS[n].name)} style={{ left: s[0] + '%', top: s[1] + '%' }} onClick={() => setSpot(n)}>{n + 1}</button>
+                ))}
+              </div>
             </div>
           </div>
           <div id="murti-info" aria-live="polite">

@@ -1,6 +1,8 @@
 import strings from '@/data/strings.json';
 import type { Festival, Lang, Tr } from './types';
 
+export const BRAND_SLOGAN = 'The Sanatan Dharma Mandir of Eindhoven since 2002';
+
 // Copy that only exists on the real site (the mockups had no working forms).
 const EXTRA: Record<string, Tr> = {
   form_sending: { nl: 'Bezig met versturen…', en: 'Sending…', hi: 'भेजा जा रहा है…' },
@@ -12,6 +14,7 @@ const EXTRA: Record<string, Tr> = {
   seva_join: { nl: 'Ik help', en: 'I will help', hi: 'सेवा करूँ' },
   seva_mine: { nl: 'U helpt', en: 'Helping', hi: 'आप जुड़े हैं' },
   nav_home: { nl: 'Home', en: 'Home', hi: 'मुखपृष्ठ' },
+  hero_alt: { nl: 'Het altaar van Mandir Triloki Dhaam', en: 'The altar at Mandir Triloki Dhaam', hi: 'मंदिर त्रिलोकी धाम की वेदी' },
   no_service: { nl: 'Geen zondagdienst op {dates}: in die weken is er het avondprogramma.', en: 'No Sunday service on {dates}: the evening programme takes its place.', hi: '{dates} को रविवार सेवा नहीं होगी: उन सप्ताहों में संध्या कार्यक्रम है।' },
   nav_connect: { nl: 'Volg ons', en: 'Follow', hi: 'जुड़ें' },
   f_phone: { nl: 'Telefoonnummer', en: 'Phone number', hi: 'फ़ोन नंबर' },
@@ -30,6 +33,12 @@ const EXTRA: Record<string, Tr> = {
   prac_ov_p: { nl: 'Plan uw reis op 9292.nl naar', en: 'Plan your journey on 9292.nl to', hi: '9292.nl पर अपनी यात्रा की योजना बनाएँ:' },
   les_next: { nl: 'Volgende keer', en: 'Next session', hi: 'अगला सत्र' },
   les_theme: { nl: 'thema', en: 'theme', hi: 'विषय' },
+  blog_label: { nl: 'Studentenhoek', en: 'Student corner', hi: 'विद्यार्थी कोना' },
+  blog_heading: { nl: 'Verhalen uit de Hindiles', en: 'Stories from Hindi class', hi: 'हिंदी कक्षा की कहानियाँ' },
+  blog_intro: { nl: 'Elke eerste zondag van de maand komen we samen voor Hindiles in Mandir Triloki Dhaam. Lees mee en oefen thuis verder.', en: 'On the first Sunday of each month, we meet for Hindi lessons at Mandir Triloki Dhaam. Read our stories and keep learning at home.', hi: 'हर महीने के पहले रविवार को हम मंदिर त्रिलोकी धाम में हिंदी सीखने के लिए मिलते हैं। हमारी कहानियाँ पढ़ें और घर पर अभ्यास करें।' },
+  blog_read: { nl: 'Lees het verhaal', en: 'Read the story', hi: 'कहानी पढ़ें' },
+  blog_back: { nl: 'Terug naar de studentenhoek', en: 'Back to student corner', hi: 'विद्यार्थी कोने में वापस जाएँ' },
+  blog_language: { nl: 'Dit verhaal is voornamelijk in het Engels.', en: 'This story is primarily in English.', hi: 'यह कहानी मुख्य रूप से अंग्रेज़ी में है।' },
   wa_also: { nl: 'of', en: 'or', hi: 'या' },
   con_h: { nl: 'Blijf verbonden met de mandir', en: 'Stay connected with the mandir', hi: 'मंदिर से जुड़े रहें' },
   con_p: { nl: 'Kies hoe u de mandir wilt volgen of bereiken.', en: 'Choose how you would like to follow or reach the mandir.', hi: 'चुनें कि आप मंदिर से कैसे जुड़ना या संपर्क करना चाहते हैं।' },

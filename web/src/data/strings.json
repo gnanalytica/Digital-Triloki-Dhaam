@@ -705,9 +705,14 @@
     "hi": "मंदिर के भीतर"
   },
   "in_p": {
-    "nl": "Tik op een nummer om te zien wie er op het altaar staat.",
-    "en": "Tap a number to see who stands on the altar.",
-    "hi": "वेदी पर कौन विराजमान हैं, यह देखने के लिए किसी अंक पर टैप करें।"
+    "nl": "Tik op een nummer om te zien wie er op het altaar staat. Scroll de foto opzij om iedereen te zien.",
+    "en": "Tap a number to see who stands on the altar. Scroll the photo sideways to see everyone.",
+    "hi": "वेदी पर कौन विराजमान हैं, यह देखने के लिए किसी अंक पर टैप करें। सभी को देखने के लिए तस्वीर को बगल में स्क्रॉल करें।"
+  },
+  "altar_alt": {
+    "nl": "Het altaar van Mandir Triloki Dhaam met de murti's op een rij",
+    "en": "The altar at Mandir Triloki Dhaam, with the murtis in a row",
+    "hi": "मंदिर त्रिलोकी धाम की वेदी पर एक पंक्ति में विराजमान मूर्तियाँ"
   },
   "spot_t": {
     "nl": "Murti",

@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { tr } from '@/lib/i18n';
+import { BRAND_SLOGAN, tr } from '@/lib/i18n';
 import { PAGES } from '@/lib/pages';
 import { LANGS, type Lang, type Site } from '@/lib/types';
 
@@ -64,12 +64,13 @@ export function Header({ lang, site }: { lang: Lang; site: Site }) {
       <header className="top small" id="top">
         <div className="progress" aria-hidden="true" style={{ transform: `scaleX(${read})` }} />
         <div className="wrap top-row">
-          <Link className="brand" href={`/${lang}`} aria-label={site.temple.name}>
+          <Link className="brand" href={`/${lang}`}>
             <span className="logo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/logo.png" alt={site.temple.name} width={385} height={400} />
+              <img src="/assets/logo.png" alt={site.temple.name} width={1024} height={1024} />
               <span className="shine" aria-hidden="true" />
             </span>
+            <span className="brand-slogan" lang="en">{BRAND_SLOGAN}</span>
           </Link>
           <nav className="nav" aria-label="Main">
             <Link href={`/${lang}`} aria-current={home && !here ? 'page' : undefined} onClick={(ev) => { if (!home) return; ev.preventDefault(); window.history.replaceState(null, '', `/${lang}`); window.scrollTo({ top: 0 }); }}>{T.t('nav_home')}</Link>
