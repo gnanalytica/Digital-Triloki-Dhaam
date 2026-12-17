@@ -67,9 +67,22 @@ export function Inside({ lang, site }: { lang: Lang; site: Site }) {
 
         <h3 className="sub">{T.t('prac_h')}</h3>
         <div className="practical">
-          <div><h4>{T.t('prac_park')}</h4><p>{T.t('prac_park_p')}</p></div>
+          <div>
+            <h4>{T.t('prac_park')}</h4><p>{T.t('prac_park_p')}</p>
+            <a target="_blank" rel="noopener" href="https://maps.app.goo.gl/SR1n7n2FVQM8eQgu9?g_st=ac">{T.t('park_map')}</a>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="parking-image" src="/assets/parking.jpg" alt={T.t('park_image')} width={1600} height={1273} loading="lazy" />
+            <iframe className="practical-video" src="https://www.youtube-nocookie.com/embed/kGwoHtNhrU0" title={T.t('park_video')} loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen />
+            <a target="_blank" rel="noopener" href="https://www.youtube.com/shorts/kGwoHtNhrU0">{T.t('park_video')} (YouTube)</a>
+          </div>
           <div><h4>{T.t('prac_ov')}</h4><p>{T.t('prac_ov_p')} <b>{x.street}, {x.postal}</b>.</p><p style={{ marginTop: 10 }}><a target="_blank" rel="noopener" href="https://9292.nl/">9292.nl</a></p></div>
-          <Ph T={T} className="map"><p>{T.t('prac_map')}</p><p><b>{x.street}, {x.postal}</b></p><a className="btn btn-line" target="_blank" rel="noopener" href={x.maps}>{T.t('route')}</a></Ph>
+          <div className="map">
+            <p><b>{x.street}, {x.postal}</b></p>
+            <iframe className="practical-map" title={T.t('map_title')} src={`https://maps.google.com/maps?q=${encodeURIComponent(`${x.street}, ${x.postal}`)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <a className="btn btn-line" target="_blank" rel="noopener" href={x.maps}>{T.t('route')}</a>
+            <iframe className="practical-video" src="https://www.youtube-nocookie.com/embed/kYCeOv0Q8Jw" title={T.t('route_video')} loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen />
+            <a target="_blank" rel="noopener" href="https://www.youtube.com/shorts/kYCeOv0Q8Jw">{T.t('route_video')} (YouTube)</a>
+          </div>
         </div>
       </div>
     </section>

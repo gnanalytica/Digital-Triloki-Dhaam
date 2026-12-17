@@ -592,7 +592,12 @@
   .person.ph .face { background: none; border: 2px dashed #c9962a; color: #c9962a; }
   .practical { display: grid; grid-template-columns: repeat(3, 1fr) 1.4fr; gap: 20px; }
   .practical > div { background: #fff; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
-  .practical .map { background: repeating-linear-gradient(45deg, #f4eefb, #f4eefb 14px, #fff 14px, #fff 28px); align-items: flex-start; }
+  .practical .map { align-items: flex-start; }
+  .parking-image, .practical-map, .practical-video { display: block; width: 100%; height: auto; }
+  .practical-map, .practical-video { border: 0; aspect-ratio: 16 / 9; }
+  .schedule-list { margin-top: 32px; }
+  .schedule-list ul { padding-left: 1.4em; }
+  .schedule-list li { margin: .4em 0; }
 
   .moon-line { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center; margin-top: 30px; font-size: .96rem; }
   .moon-line i { display: inline-block; width: 13px; height: 13px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }

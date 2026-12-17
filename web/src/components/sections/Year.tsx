@@ -4,6 +4,7 @@ import heritage from '@/data/heritage.json';
 import knowledge from '@/data/knowledge.json';
 import { googleCalendarURL } from '@/lib/calendar';
 import { festivalsAt } from '@/lib/dates';
+import { festivalEventData, festivalOccurrences } from '@/lib/festival-events';
 import { day, daysBetween, startOf, tr, type T as Tx } from '@/lib/i18n';
 import { moonAt, moons } from '@/lib/moon';
 import { useNow } from '@/lib/useNow';
@@ -77,6 +78,8 @@ export function Year({ lang, site, today }: { lang: Lang; site: Site; today: str
   const chosen = fests.find((f) => f.id === (picked ?? next?.id)) ?? fests[fests.length - 1];
   const cd = day(chosen.date), sameMonthEnd = chosen.end && day(chosen.end).getMonth() === cd.getMonth();
   const daysTo = daysBetween(t0, cd), about = ABOUT.get(EXPLAIN[chosen.id] ?? ''), moon = moonAt(now);
+  const occurrences = festivalOccurrences(site.festivals);
+  const eventData = { '@context': 'https://schema.org', '@graph': festivalEventData(occurrences, site, T) };
 
   // Search matches the programme's own names and the other names people use for the same day (Divali, Deepavali, Holi…).
   function find(q: string) {
@@ -91,7 +94,7 @@ export function Year({ lang, site, today }: { lang: Lang; site: Site; today: str
   return (
     <section className="band band-year" id="jaar">
       <div className="wrap">
-        <h2>{T.t('year_h').replace('2026', String(site.year))}</h2>
+        <h2>{T.t('year_h')}</h2>
         <div className="find">
           <label htmlFor="fest-find">{T.t('find_label')}</label>
           <input type="text" id="fest-find" placeholder={T.t('find_ph')} autoComplete="off" onChange={(ev) => find(ev.target.value)} />
@@ -132,6 +135,15 @@ export function Year({ lang, site, today }: { lang: Lang; site: Site; today: str
             )}
           </div>
         </div>
+        <div className="schedule-list">
+          <h3>{T.t('schedule_list')}</h3>
+          <ul>
+            {occurrences.map((f) => <li key={f.id}>
+              <time dateTime={f.date}>{T.range(f)}, {site.year}</time>{' — '}{T.L(f.name)}: {T.hours(f)}{f.pending && ` (${T.t('to_confirm')})`}
+            </li>)}
+          </ul>
+        </div>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventData).replace(/</g, '\\u003c') }} />
         <div className="moon-line">
           <span><i className="moon-new" />{T.t('moon_new')}</span><span><i className="moon-full" />{T.t('moon_full')}</span>
           <span><b>{T.t('moon_today')}:</b> {T.t('moon_names').split('|')[moon.index]}, {moon.lit}% {T.t('moon_lit')}</span>

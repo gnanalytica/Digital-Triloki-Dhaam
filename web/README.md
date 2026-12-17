@@ -77,6 +77,11 @@ the Root Directory set to `web`, and the one that used to serve the static mocku
 The site tells search engines not to index it until `SITE_INDEXABLE=1` is set. Set `SITE_URL` to the public address
 at the same time.
 
+The 2027 programme is in `../content/festivals-2027.yml`. The festivals page renders every scheduled date as
+readable text and as schema.org Event data, including each evening of Navratri and each Shravan Monday. Times are
+in Europe/Amsterdam; an end time is included only when supplied. Structured data does not guarantee Google listings
+or update the temple's Google Business Profile opening hours: manage those separately in the profile.
+
 ### The domain
 
 `trilokidhaam.nl` stays registered at TransIP, and its DNS stays there too, so the mandir keeps control of it; do not

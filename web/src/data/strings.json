@@ -155,14 +155,14 @@
     "hi": "मंदिर में आगामी"
   },
   "festival_time_note": {
-    "nl": "Hoogtijdagen beginnen om 18:00, tenzij anders vermeld.",
-    "en": "Festivals start at 18:00 unless stated otherwise.",
-    "hi": "पर्व शाम 6 बजे शुरू होते हैं, जब तक अलग समय न लिखा हो।"
+    "nl": "Hoogtijdagen zijn vanaf 18:00, tenzij anders vermeld.",
+    "en": "Festivals are from 18:00 unless stated otherwise.",
+    "hi": "पर्व शाम 6 बजे से हैं, जब तक अलग समय न लिखा हो।"
   },
   "year_h": {
-    "nl": "Jaarprogramma 2026",
-    "en": "Festivals in 2026",
-    "hi": "वार्षिक कार्यक्रम 2026"
+    "nl": "Jaarprogramma 2027",
+    "en": "Festivals in 2027",
+    "hi": "वार्षिक कार्यक्रम 2027"
   },
   "past": {
     "nl": "Geweest",
@@ -670,9 +670,9 @@
     "hi": "पर्व खोजें, जैसे दिवाली या फगवा"
   },
   "find_none": {
-    "nl": "Niet gevonden in het programma van 2026.",
-    "en": "Not found in the 2026 programme.",
-    "hi": "2026 के कार्यक्रम में नहीं मिला।"
+    "nl": "Niet gevonden in het jaarprogramma.",
+    "en": "Not found in the annual programme.",
+    "hi": "वार्षिक कार्यक्रम में नहीं मिला।"
   },
   "find_label": {
     "nl": "Zoek een feest",
