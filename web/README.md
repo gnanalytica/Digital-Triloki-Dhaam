@@ -39,6 +39,15 @@ its own, for sharing and for search engines: `/visit` · `/festivals` · `/knowl
 `/connect` (all channels with QR codes) · `/donate`, plus `/calendar.ics` (the year as a calendar file). The list is in `src/lib/pages.ts`; everything
 is assembled from the sections in `src/components/sections/`.
 
+The student corner in Lessons links to the Hindi lesson stories at `/[lang]/lessons/blog/[slug]`. Each article
+is a separate HTML fragment in `src/data/lesson-blogs/`, named for its slug. Card translations and the list of
+published slugs are in `src/lib/lesson-blogs.ts`; photos are in `public/assets/blogs/`. The stories are primarily
+in English; the surrounding navigation is translated.
+
+The altar photo and the transparent logo are `public/assets/altar.jpg` and `public/assets/logo.png`. The altar
+markers and descriptions are in `src/data/extras.json`, in the left-to-right order supplied for the photograph;
+the descriptions should be checked by the pandit.
+
 Dates on a page (next service, next festival, lit lamps) are rendered on the server for "today in Amsterdam",
 refreshed hourly, and then follow the visitor's own clock in the browser.
 
@@ -67,6 +76,11 @@ the Root Directory set to `web`, and the one that used to serve the static mocku
 
 The site tells search engines not to index it until `SITE_INDEXABLE=1` is set. Set `SITE_URL` to the public address
 at the same time.
+
+The 2027 programme is in `../content/festivals-2027.yml`. The festivals page renders every scheduled date as
+readable text and as schema.org Event data, including each evening of Navratri and each Shravan Monday. Times are
+in Europe/Amsterdam; an end time is included only when supplied. Structured data does not guarantee Google listings
+or update the temple's Google Business Profile opening hours: manage those separately in the profile.
 
 ### The domain
 

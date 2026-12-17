@@ -39,17 +39,21 @@ let cache: Site | null = null;
 export function getSite(): Site {
   if (cache) return cache;
   const temple = load<TempleYml>('temple.yml');
-  const fest = load<FestivalsYml>('festivals-2026.yml');
+  const fest = load<FestivalsYml>('festivals-2027.yml');
   const courses = load<CoursesYml>('courses.yml');
   const wording = new Map(copy.festivals.map((f) => [f.id, f as { name: Tr; note?: Tr }]));
 
-  const festivals: Festival[] = fest.festivals.map((f) => {
-    const date = iso(f.date ?? f.dates?.[0]);
-    // An end date that is itself unconfirmed is not shown at all.
-    const end = f.dates ? iso(f.dates[f.dates.length - 1]) : f.end_date && !f.verify ? iso(f.end_date) : undefined;
-    const words = wording.get(f.id);
-    const nights = f.every_evening && end ? Math.round((Date.parse(end) - Date.parse(date)) / 864e5) + 1 : undefined;
-    return { id: f.id, date, end, time: f.start_time ?? fest.defaults.start_time, until: f.end_time, name: words?.name ?? f.name, note: words?.note ?? f.note, nights, pending: f.verify || undefined };
+  const festivals: Festival[] = fest.festivals.flatMap((f) => {
+    const dates = f.dates ?? (f.date ? [f.date] : []);
+    if (!dates.length) throw new Error(`Festival ${f.id} has no date`);
+    return dates.map((occurrence, index) => {
+      const date = iso(occurrence);
+      // An end date that is itself unconfirmed is not shown at all.
+      const end = f.end_date && !f.verify ? iso(f.end_date) : undefined;
+      const words = wording.get(f.id);
+      const nights = f.every_evening && end ? Math.round((Date.parse(end) - Date.parse(date)) / 864e5) + 1 : undefined;
+      return { id: index ? `${f.id}-${date}` : f.id, date, end, time: f.start_time ?? fest.defaults.start_time, until: f.end_time, name: { ...words?.name, ...f.name }, note: f.note, nights, pending: f.verify || undefined };
+    });
   }).sort((a, b) => a.date.localeCompare(b.date));
 
   const programme: ProgrammePart[] = temple.weekly_service.programme.map((p, n) => {
@@ -77,7 +81,7 @@ export function getSite(): Site {
       holder: temple.donations.account_holder,
       donateLink: temple.donations.online_link ?? null,
       amounts: temple.donations.suggested_amounts ?? [],
-      maps: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(temple.address.one_line),
+      maps: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(temple.address.one_line),
       youtube: temple.social.youtube,
       instagram: temple.social.instagram,
       facebook: temple.social.facebook_group_invite ?? temple.social.facebook_group,
