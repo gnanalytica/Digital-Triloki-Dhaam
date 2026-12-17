@@ -62,6 +62,16 @@ export function Inside({ lang, site }: { lang: Lang; site: Site }) {
             </>)}
             </div>
           </article>
+          <article className="person profile">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/krishna-didiji.jpg" alt="Pandita Krishna Didi Ji" width={1200} height={1600} loading="lazy" />
+            <div><h4>Pandita Krishna Didi Ji</h4><p>{T.t('ppl_krishna_bio')}</p></div>
+          </article>
+          <article className="person profile">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/raghav-panditji.jpg" alt="Pandit Raghav Narain" width={1200} height={1600} loading="lazy" />
+            <div><h4>Pandit Raghav Narain</h4><p>{T.t('ppl_raghav_bio')}</p></div>
+          </article>
           {[1, 2, 3].map((n) => <Ph key={n} T={T} as="article" className="person"><div className="face" aria-hidden="true">?</div><p>{T.t('ppl_ph')}</p></Ph>)}
         </div>
 

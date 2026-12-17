@@ -582,6 +582,10 @@
   .person.pandit { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 28px; align-items: start; }
   .person.pandit > img { width: 100%; height: auto; display: block; }
   .person.pandit > div { display: flex; flex-direction: column; gap: 6px; }
+  .person.profile { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .person.profile > img { width: 100%; height: auto; }
+  .person.profile p { margin-top: 8px; }
+  @media (max-width: 550px) { .person.profile { grid-template-columns: 1fr; } .person.profile > img { max-width: 300px; } }
   .pandit-links { list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px 20px; }
   .pandit-links a { display: flex; gap: 12px; align-items: flex-start; text-decoration: none; color: inherit; }
   .pandit-links svg { width: 28px; height: 28px; flex: none; }
@@ -909,6 +913,7 @@
   .screen-fade.on { opacity: 1; }
   html.screen .murtis { grid-template-columns: 1fr; }
   html.screen .people { grid-template-columns: minmax(0, 420px); }
+  html.screen .person.profile { grid-column: 1; }
 
   /* ---- after the mandir's first feedback (10 October 2026) ---- */
   .practical { grid-template-columns: 1fr 1fr 1.4fr; }
