@@ -730,6 +730,8 @@
   .word-what { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(240, 212, 138, .4); }
 
   @media (max-width: 920px) {
+    /* Clear the wrapped sticky header when returning from a lesson article. */
+    .student-corner { scroll-margin-top: calc(210px + env(safe-area-inset-top, 0px)); }
     .nav { order: 4; width: 100%; }
     .intro { grid-template-columns: 1fr; gap: 24px; padding: 40px 0 48px; }
     .film-toggle { right: 12px; bottom: 10px; padding: 6px 12px; font-size: .85rem; }
