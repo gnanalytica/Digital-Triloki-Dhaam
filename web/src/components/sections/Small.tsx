@@ -1,6 +1,7 @@
 import extras from '@/data/extras.json';
-import { tr } from '@/lib/i18n';
+import { LOCALE, tr } from '@/lib/i18n';
 import type { Lang, Site, Tr } from '@/lib/types';
+import type { WebsitePujaItem } from '@/lib/website-community';
 import { G } from '../Gloss';
 
 const WA_ICON = 'M12 3a9 9 0 0 0-7.7 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3zm0 1.800a7.200 7.200 0 1 1-3.700 13.400l-.3-.2-2.400.6.7-2.300-.2-.3A7.200 7.200 0 0 1 12 4.800zm-3 3.400c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.100s.9 2.500 1 2.600c.1.200 1.800 2.800 4.400 3.800 2.200.9 2.600.7 3.100.6.5 0 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.2-.2-.5-.3l-1.700-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.1-.3-.1-1.100-.4-2-1.300-.8-.7-1.300-1.500-1.400-1.800-.1-.2 0-.4.1-.5l.4-.5c.1-.1.2-.3.3-.5.1-.1 0-.3 0-.5l-.8-1.800c-.2-.4-.4-.4-.5-.4z';
@@ -21,7 +22,7 @@ export function WhatsApp({ site, T, text, label }: { site: Site; T: Tx; text: st
 }
 
 /** Items for a puja, by WhatsApp. The range itself has to come from the mandir. */
-export function Puja({ lang, site }: { lang: Lang; site: Site }) {
+export function Puja({ lang, site, items }: { lang: Lang; site: Site; items: WebsitePujaItem[] }) {
   const T = tr(lang);
   return (
     <section className="band band-shop" id="puja">
@@ -33,6 +34,18 @@ export function Puja({ lang, site }: { lang: Lang; site: Site }) {
             <WhatsApp site={site} T={T} text={T.t('shop_msg')} label={T.t('shop_btn')} />
             <p className="muted" style={{ marginTop: 10 }}>{T.t('shop_or')} <a href={`tel:${site.temple.tel}`}>{site.temple.phone}</a>{site.temple.tel2 && <> {T.t('wa_also')} <a href={`tel:${site.temple.tel2}`}>{site.temple.phone2}</a></>}</p>
           </div>
+          {items.length > 0 && <div className="community-section">
+            <p>{T.t('puja_check')}</p>
+            <div className="community-cards">
+              {items.map((item) => <article className="community-card" key={item.id}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={item.image} alt={T.L(item.name)} loading="lazy" />
+                <h3>{T.L(item.name)}</h3>
+                <p>{T.L(item.description)}</p>
+                <p><strong>{new Intl.NumberFormat(LOCALE[lang], { style: 'currency', currency: item.currency }).format(item.price)}</strong> · {T.t(item.available ? 'puja_available' : 'puja_unavailable')}</p>
+              </article>)}
+            </div>
+          </div>}
         </div>
       </div>
     </section>

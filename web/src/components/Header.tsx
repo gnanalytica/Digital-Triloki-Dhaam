@@ -8,7 +8,7 @@ import { LANGS, type Lang, type Site } from '@/lib/types';
 
 const NAMES: Record<Lang, string> = { nl: 'Nederlands', en: 'English', hi: 'हिंदी' };
 const NAV_ITEMS: { anchor: string; label: string; slug?: string }[] = [
-  PAGES[0], { anchor: 'sangam', label: 'voices_h' }, { anchor: 'binnen', label: 'nav_inside' }, PAGES[1], { anchor: 'photos-gallery', label: 'photos_gallery' }, PAGES[2], PAGES[3], PAGES[4],
+  PAGES[0], { anchor: 'sangam', label: 'sangam_title' }, { anchor: 'binnen', label: 'nav_inside' }, PAGES[1], { anchor: 'photos-gallery', label: 'photos_gallery' }, PAGES[2], PAGES[3], PAGES[4],
   PAGES[5], { anchor: 'puja', label: 'nav_puja' },
   { anchor: 'faq', label: 'nav_faq' }, PAGES[6],
 ];
@@ -80,7 +80,7 @@ export function Header({ lang, site, hasGallery }: { lang: Lang; site: Site; has
           <nav className="nav" aria-label="Main">
             <Link href={`/${lang}`} aria-current={home && !here ? 'page' : undefined} onClick={(ev) => { if (!home) return; ev.preventDefault(); window.history.replaceState(null, '', `/${lang}`); window.scrollTo({ top: 0 }); }}>{T.t('nav_home')}</Link>
             {NAV_ITEMS.filter((p) => p.anchor !== 'photos-gallery' || hasGallery).map((p) => (
-              <Link key={p.anchor} href={`/${lang}#${p.anchor}`} onClick={(ev) => jump(ev, p.anchor)} aria-current={(home ? here === p.anchor : p.slug && rest === `/${p.slug}`) ? 'page' : undefined}>{p.anchor === 'sangam' ? 'Sangam' : T.t(p.label)}</Link>
+              <Link key={p.anchor} href={`/${lang}#${p.anchor}`} onClick={(ev) => jump(ev, p.anchor)} aria-current={(home ? here === p.anchor : p.slug && rest === `/${p.slug}`) ? 'page' : undefined}>{T.t(p.label)}</Link>
             ))}
           </nav>
           <div className="icons">

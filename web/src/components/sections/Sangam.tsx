@@ -110,7 +110,7 @@ export function Sangam({ lang, site }: { lang: Lang; site: Site }) {
 
   return <section className="band" id="sangam">
     <div className="wrap voices">
-      <h2>Sangam — {T.t('voices_h')}</h2>
+      <h2>{T.t('sangam_title')} — {T.t('voices_h')}</h2>
       <div className="sangam-layout">
         <div>
           <div className="sangam-video" ref={container} />

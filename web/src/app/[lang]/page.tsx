@@ -16,6 +16,7 @@ import { ResourceCorner } from '@/components/sections/WebsiteFiles';
 import { pageContext, type PageProps } from '@/lib/page';
 import { getWebsiteFiles } from '@/lib/website-files';
 import { getWebsiteDonation } from '@/lib/website-donations';
+import { getWebsitePujaItems, getWebsiteVolunteers } from '@/lib/website-community';
 
 // Dates on the page (next service, next festival, lit lamps) are refreshed hourly on the server and live in the browser.
 export const revalidate = 3600;
@@ -39,9 +40,9 @@ export default async function Home(props: PageProps) {
       <Lessons lang={lang} site={site} />
       <ResourceCorner lang={lang} files={files} />
       <Mural image="shiva" variant="b" />
-      <Together {...all} />
+      <Together {...all} volunteers={getWebsiteVolunteers()} />
       <Follow {...all} />
-      <Puja lang={lang} site={site} />
+      <Puja lang={lang} site={site} items={getWebsitePujaItems()} />
       <Faq lang={lang} site={site} />
       <More {...all} />
       <Donate lang={lang} site={site} donation={getWebsiteDonation(site.temple)} />
