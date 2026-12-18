@@ -60,7 +60,7 @@ from this repo — only the WordPress login:
 - [ ] Send the open questions to the board.
 - [ ] Confirm the Divali date (9 vs 8 November) with the pandit.
 - [ ] Draft the twelve ceremony descriptions with the pandit. Prioritise
-      **antyeshti samskar** (funeral rites) — time-critical and needs a phone
+      **antyeshti sanskar** (funeral rites) — time-critical and needs a phone
       route, not an e-mail address.
 - [ ] Decide the 2026/2027 course dates, or mark 2025/2026 as finished. The
       published list currently ends 12 April 2026 and reads as abandoned.

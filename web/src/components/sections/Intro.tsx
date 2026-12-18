@@ -49,6 +49,7 @@ export function Intro({ lang, site, today }: { lang: Lang; site: Site; today: st
             </div>
             {off.length > 0 && <p className="sb-note">{T.t('no_service').replace('{dates}', offList)}</p>}
           </div>
+          <p style={{ marginTop: 16 }}><a className="btn btn-line" target="_blank" rel="noopener noreferrer" href={site.temple.youtube}>{T.t('ft_live_h')} · {T.t('ft_live_btn')}</a></p>
         </div>
       </div>
       {f?.nights && (

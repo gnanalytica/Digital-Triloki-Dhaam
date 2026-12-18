@@ -1,6 +1,7 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { tr } from '@/lib/i18n';
+import { flyerDetails } from '@/lib/flyer-details';
 import type { Lang } from '@/lib/types';
 import type { WebsiteFile, WebsiteFiles, WebsiteFolder } from '@/lib/website-files';
 
@@ -8,15 +9,17 @@ export function PhotoGallery({ files, lang }: { files: WebsiteFile[]; lang: Lang
   const T = tr(lang);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [viewing, setViewing] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(true);
   }, []);
   useEffect(() => {
-    if (!playing || files.length < 2) return;
+    if (!playing || viewing || files.length < 2) return;
     const timer = window.setInterval(() => setIndex((n) => (n + 1) % files.length), 5000);
     return () => window.clearInterval(timer);
-  }, [files.length, playing]);
+  }, [files.length, playing, viewing]);
 
   const current = index % files.length;
   const file = files[current];
@@ -24,9 +27,15 @@ export function PhotoGallery({ files, lang }: { files: WebsiteFile[]; lang: Lang
     <div className="gallery website-gallery" id="photos-gallery">
       <h3>{T.t('photos_gallery')}</h3>
       <figure>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={file.href} alt={file.title} />
-        <figcaption>{file.title}</figcaption>
+        <button type="button" className="website-gallery-frame" aria-label={`${T.t('photo_enlarge')}: ${file.title}`} onClick={() => {
+          if (!dialog.current) throw new Error('Photo dialog is unavailable');
+          dialog.current.showModal();
+          setViewing(true);
+        }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={file.href} alt="" />
+        </button>
+        <figcaption>{file.title} · {T.t('photo_enlarge')}</figcaption>
       </figure>
       {files.length > 1 && <div className="website-gallery-controls">
         <button type="button" onClick={() => setIndex((n) => (n + files.length - 1) % files.length)}>{T.t('photo_previous')}</button>
@@ -34,6 +43,16 @@ export function PhotoGallery({ files, lang }: { files: WebsiteFile[]; lang: Lang
         <button type="button" onClick={() => setIndex((n) => (n + 1) % files.length)}>{T.t('photo_next')}</button>
         <span>{current + 1} / {files.length}</span>
       </div>}
+      <dialog ref={dialog} className="photo-dialog" aria-label={`${T.t('photo_enlarge')}: ${file.title}`} onClose={() => setViewing(false)} onKeyDown={(event) => {
+        if (event.key === 'Escape') { event.preventDefault(); event.currentTarget.close(); }
+      }}>
+        <form method="dialog"><button className="btn btn-line">{T.t('photo_close')}</button></form>
+        <figure>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={file.href} alt={file.title} />
+          <figcaption>{file.title}</figcaption>
+        </figure>
+      </dialog>
     </div>
   );
 }
@@ -44,41 +63,63 @@ export function Flyers({ files, lang }: { files: WebsiteFile[]; lang: Lang }) {
     <div className="website-resources">
       <h3>{T.t('event_flyers')}</h3>
       <div className="website-flyers">
-        {files.map((file) => <figure key={file.href}>
-          <a href={file.href} target="_blank" rel="noopener noreferrer">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={file.href} alt={file.title} loading="lazy" />
-          </a>
-          <figcaption>{file.title}</figcaption>
-        </figure>)}
+        {files.map((file) => {
+          const details = flyerDetails(file);
+          return <article className="website-flyer" key={file.href}>
+            <a href={file.href} target="_blank" rel="noopener noreferrer" aria-label={`${T.t('flyer_open')}: ${details ? T.L(details.title) : file.title}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={file.href} alt="" loading="lazy" />
+            </a>
+            <div className="flyer-description">
+              <h4>{details ? T.L(details.title) : file.title}</h4>
+              {details ? <>
+                <p><time dateTime={details.date}>{T.fmt(details.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</time> · {details.hours}</p>
+                <p>{details.location}</p>
+                <ul>{details.programme.map((item) => <li key={item.time}><b>{item.time}</b> {T.L(item.description)}</li>)}</ul>
+              </> : <p>{T.t('flyer_details_pending')}</p>}
+              <a href={file.href} target="_blank" rel="noopener noreferrer">{T.t('flyer_open')}</a>
+            </div>
+          </article>;
+        })}
       </div>
     </div>
   );
 }
 
-const RESOURCE_CATEGORIES: { folder: WebsiteFolder; heading: string }[] = [
+const STUDENT_CATEGORIES: { folder: WebsiteFolder; heading: string }[] = [
   { folder: 'hindi-lessons', heading: 'hindi_materials' },
   { folder: 'hindu-basics', heading: 'hindu_materials' },
-  { folder: 'hindi-curriculum', heading: 'hindi_curriculum' },
+];
+const KNOWLEDGE_CATEGORIES: { folder: WebsiteFolder; heading: string }[] = [
   { folder: 'hindi-basics-books', heading: 'hindi_books' },
   { folder: 'hindu-dharma-books', heading: 'hindu_books' },
 ];
 
-export function ResourceCorner({ files, lang }: { files: WebsiteFiles; lang: Lang }) {
+function ResourceCards({ files, lang, categories }: { files: WebsiteFiles; lang: Lang; categories: typeof STUDENT_CATEGORIES }) {
   const T = tr(lang);
-  const items = RESOURCE_CATEGORIES.flatMap(({ folder, heading }) =>
+  const items = categories.flatMap(({ folder, heading }) =>
     files[folder].map((file) => ({ ...file, heading })));
   if (!items.length) return null;
+  return <div className="lessons">
+    {items.map((file) => <article className="lesson" key={file.href}>
+      <small>{T.t(file.heading)}</small>
+      <h3>{file.title.replace(/_/g, ' ')}</h3>
+      <a className="btn btn-line" href={file.href} target="_blank" rel="noopener noreferrer">{T.t('resource_open')}</a>
+    </article>)}
+  </div>;
+}
+
+export function StudentResources({ files, lang }: { files: WebsiteFiles; lang: Lang }) {
+  return <ResourceCards files={files} lang={lang} categories={STUDENT_CATEGORIES} />;
+}
+
+export function ResourceCorner({ files, lang }: { files: WebsiteFiles; lang: Lang }) {
+  if (!KNOWLEDGE_CATEGORIES.some(({ folder }) => files[folder].length)) return null;
+  const T = tr(lang);
   return <section className="band band-les" id="knowledge-corner">
     <div className="wrap">
       <h2>{T.t('knowledge_corner')}</h2>
-      <div className="lessons">
-        {items.map((file) => <article className="lesson" key={file.href}>
-          <small>{T.t(file.heading)}</small>
-          <h3>{file.title.replace(/_/g, ' ')}</h3>
-          <a className="btn btn-line" href={file.href} target="_blank" rel="noopener noreferrer">{T.t('resource_open')}</a>
-        </article>)}
-      </div>
+      <ResourceCards files={files} lang={lang} categories={KNOWLEDGE_CATEGORIES} />
     </div>
   </section>;
 }

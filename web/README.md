@@ -41,7 +41,12 @@ is assembled from the sections in `src/components/sections/`.
 
 Sangam plays the video IDs listed in `src/lib/sangam-videos.ts` in order and loops back to the first video.
 Update that list when the playlist changes. YouTube must allow each video to be embedded; the viewer can skip
-an unavailable video with the next or previous button.
+an unavailable video with the next or previous button. The student videos and their starting offsets and
+translated descriptions are maintained in `src/components/sections/Lessons.tsx`; both use the same player.
+
+The annual programme groups the existing festival occurrences by month. All occurrences remain in the page
+HTML and confirmed events retain their JSON-LD markup; indexing and search-result display are decided by search
+engines. The mobile navigation is opened with the Menu button.
 
 The student corner in Lessons links to the Hindi lesson stories at `/[lang]/lessons/blog/[slug]`. Each article
 is a separate HTML fragment in `src/data/lesson-blogs/`, named for its slug. Card translations and the list of
@@ -50,6 +55,14 @@ manually authored Dutch and Hindi translations in `src/lib/blog-translations.ts`
 tables and passages are preserved. When editing an English fragment, update its matching translation entries;
 a missing source entry fails rather than silently displaying stale text. Have translations reviewed by a
 native speaker and the pandit.
+
+The 2027 Hindi lesson dates and proposed topics are in `src/lib/hindi-sessions.ts`. The topics adapt the original
+eight-week sample to 11 sessions and need the teacher's confirmation. The original PDF is still a sample with
+its own weekly timetable, not the 2027 schedule; the OneDrive sync can replace it.
+Each date links to `hindi-curriculum/Hindi_Lesson_YYYY-MM-DD.pdf`. These files initially contain copies of the
+sample and are labelled accordingly until replaced. Keep each filename exactly the same when uploading its
+real lesson PDF. When OneDrive sync is enabled, put the files in the matching OneDrive folder as well: otherwise
+the next sync removes them from the website. A missing file is shown as unavailable rather than a broken link.
 
 The altar photo and the transparent logo are `public/assets/altar.jpg` and `public/assets/logo.png`. The altar
 markers and descriptions are in `src/data/extras.json`, in the left-to-right order supplied for the photograph;
@@ -140,9 +153,16 @@ the JPGs, and commit. Once automatic sync is enabled, its OneDrive folders becom
 
 The website uses each filename without its extension as the title. For example,
 `Holi celebration.jpg` appears as “Holi celebration”; learning-resource cards replace underscores with spaces.
+Gallery photos are displayed in a square 10 cm frame (smaller on narrow screens); clicking a photo opens a
+larger view on the same page. The slideshow pauses while that view is open.
 Rename files to change their titles. Titles are not
 automatically translated, and a filename alone does not provide structured event dates. Empty sections are
 hidden. All copied files become publicly accessible; publish only content you have permission to share.
+Hindi lesson materials and Hindu Basics materials appear in Student Corner; session curricula are linked from
+the lesson schedule, and the two book categories appear in Knowledge Corner.
+Flyer descriptions are maintained in `src/lib/flyer-details.ts` for specific image filenames and SHA-256 hashes.
+When adding or replacing a flyer, update its translated details and hash (`sha256sum` on the image); until then,
+the site shows its filename and links to the flyer rather than guessing event details.
 
 The supported folders under `web/public/website/` are:
 

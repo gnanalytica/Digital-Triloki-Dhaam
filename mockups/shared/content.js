@@ -77,10 +77,10 @@ window.MTD_DATA = {
 
   // content/services.yml. Only puja and yagya have an approved description.
   ceremonies: [
-    { id: 'antyeshti', urgent: true, name: { nl: 'Antyeshti samskar', en: 'Antyeshti samskar', hi: 'अंत्येष्टि संस्कार' }, gloss: { nl: 'uitvaartrituelen', en: 'funeral rites', hi: 'अंतिम संस्कार' } },
+    { id: 'antyeshti', urgent: true, name: { nl: 'Antyeshti sanskar', en: 'Antyeshti sanskar', hi: 'अंत्येष्टि संस्कार' }, gloss: { nl: 'uitvaartrituelen', en: 'funeral rites', hi: 'अंतिम संस्कार' } },
     { id: 'shradh', name: { nl: 'Shradh', en: 'Shradh', hi: 'श्राद्ध' }, gloss: { nl: 'rituelen voor overledenen', en: 'rites for the departed', hi: 'दिवंगतों के लिए' } },
-    { id: 'vivah', name: { nl: 'Vivah samskar', en: 'Vivah samskar', hi: 'विवाह संस्कार' }, gloss: { nl: 'huwelijk', en: 'marriage', hi: 'विवाह' } },
-    { id: 'mundan', name: { nl: 'Mundan samskar', en: 'Mundan samskar', hi: 'मुंडन संस्कार' }, gloss: { nl: 'eerste haarknipbeurt', en: 'first haircut', hi: 'पहला मुंडन' } },
+    { id: 'vivah', name: { nl: 'Vivah sanskar', en: 'Vivah sanskar', hi: 'विवाह संस्कार' }, gloss: { nl: 'huwelijk', en: 'marriage', hi: 'विवाह' } },
+    { id: 'mundan', name: { nl: 'Mundan sanskar', en: 'Mundan sanskar', hi: 'मुंडन संस्कार' }, gloss: { nl: 'eerste haarknipbeurt', en: 'first haircut', hi: 'पहला मुंडन' } },
     { id: 'griha-pravesh', name: { nl: 'Griha Pravesh', en: 'Griha Pravesh', hi: 'गृह प्रवेश' }, gloss: { nl: 'intrek in een nieuw huis', en: 'moving into a new home', hi: 'नए घर में प्रवेश' } },
     { id: 'puja', name: { nl: 'Puja', en: 'Puja', hi: 'पूजा' },
       desc: { nl: 'Een Vedische ceremonie van enkele uren, bedoeld om hindernissen weg te nemen of positieve tendensen te bevorderen. Uitgevoerd door een daartoe opgeleide pandit die de mantra’s uit de Veda’s reciteert.', en: 'A Vedic ceremony lasting a few hours, performed to clear obstacles or strengthen positive tendencies, by a trained pandit who recites the mantras from the Vedas.', hi: 'कुछ घंटों का वैदिक अनुष्ठान, बाधाएँ दूर करने या शुभ प्रवृत्तियों को बढ़ाने के लिए। प्रशिक्षित पंडित वेदों के मंत्रों का पाठ करते हैं।' } },
@@ -180,9 +180,9 @@ window.MTD_STR = {
   calendar_why: { nl: 'De mandir volgt de Vedische kalender zoals die voor Nederland wordt berekend. Daardoor kan een datum een dag afwijken van kalenders uit India.', en: 'The mandir follows the Vedic calendar as calculated for the Netherlands, so a date can fall a day apart from calendars made for India.', hi: 'मंदिर नीदरलैंड के लिए गणना किए गए वैदिक पंचांग का पालन करता है, इसलिए कोई तिथि भारत के पंचांग से एक दिन अलग हो सकती है।' },
 
   cer_h: { nl: 'Rituelen en ceremoniën voor uw familie', en: 'Rituals and ceremonies for your family', hi: 'आपके परिवार के लिए अनुष्ठान और संस्कार' },
-  cer_p: { nl: 'Pandit Vinay Narain verzorgt samskars en rituelen voor families. Neem contact op, dan bespreken we wat er nodig is.', en: 'Pandit Vinay Narain performs samskars and rituals for families. Get in touch and we will talk through what is needed.', hi: 'पंडित विनय नारायण परिवारों के लिए संस्कार और अनुष्ठान कराते हैं। संपर्क करें, हम आवश्यकता पर बात करेंगे।' },
+  cer_p: { nl: 'Pandit Vinay Narain verzorgt sanskars en rituelen voor families. Neem contact op, dan bespreken we wat er nodig is.', en: 'Pandit Vinay Narain performs sanskars and rituals for families. Get in touch and we will talk through what is needed.', hi: 'पंडित विनय नारायण परिवारों के लिए संस्कार और अनुष्ठान कराते हैं। संपर्क करें, हम आवश्यकता पर बात करेंगे।' },
   cer_urgent_h: { nl: 'Is er iemand overleden?', en: 'Has someone passed away?', hi: 'क्या किसी का देहांत हुआ है?' },
-  cer_urgent_p: { nl: 'Bel ons voor antyeshti samskar. Wacht niet op een antwoord per e-mail.', en: 'Call us for antyeshti samskar. Do not wait for an e-mail reply.', hi: 'अंत्येष्टि संस्कार के लिए हमें फ़ोन करें। ई-मेल के उत्तर की प्रतीक्षा न करें।' },
+  cer_urgent_p: { nl: 'Bel ons voor antyeshti sanskar. Wacht niet op een antwoord per e-mail.', en: 'Call us for antyeshti sanskar. Do not wait for an e-mail reply.', hi: 'अंत्येष्टि संस्कार के लिए हमें फ़ोन करें। ई-मेल के उत्तर की प्रतीक्षा न करें।' },
   cer_request: { nl: 'Vraag een ritueel aan', en: 'Request a ceremony', hi: 'अनुष्ठान का अनुरोध करें' },
 
   care_h: { nl: 'Levensvragen', en: 'Questions of life', hi: 'जीवन के प्रश्न' },

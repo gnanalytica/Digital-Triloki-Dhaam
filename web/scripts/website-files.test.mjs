@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { after, test } from 'node:test';
 import { getWebsiteFiles } from '../src/lib/website-files.ts';
+import { flyerDetails } from '../src/lib/flyer-details.ts';
 
 const root = mkdtempSync(path.join(os.tmpdir(), 'mandir-website-files-'));
 after(() => rmSync(root, { recursive: true, force: true }));
@@ -27,11 +28,21 @@ test('lists supported files with filename titles and encoded links', () => {
 
   const files = getWebsiteFiles(root);
   assert.deepEqual(files.gallery, [{ title: 'Holi #1', href: '/website/gallery/Holi%20%231.JPG' }]);
-  assert.deepEqual(files.flyers, [{ title: 'दीपावली', href: `/website/flyers/${encodeURIComponent('दीपावली.jpeg')}` }]);
+  assert.equal(files.flyers[0].title, 'दीपावली');
+  assert.equal(files.flyers[0].href, `/website/flyers/${encodeURIComponent('दीपावली.jpeg')}`);
+  assert.match(files.flyers[0].contentHash, /^[a-f0-9]{64}$/);
   assert.deepEqual(files['hindi-curriculum'].map((file) => file.title), ['Lesson 2', 'Lesson 10']);
   for (const folder of ['hindi-lessons', 'hindu-basics', 'hindi-basics-books', 'hindu-dharma-books']) {
     assert.deepEqual(files[folder], [{ title: 'A book', href: `/website/${folder}/A%20book.pdf` }]);
   }
+});
+
+test('flyer descriptions match the image, not just its filename', () => {
+  const href = '/website/flyers/Geeta%20Jayanti%20Program.jpg';
+  const contentHash = '4220df173d64372b9e7ede71955fd9e47028bef8e0bbd745ac978533bfe87505';
+  assert.equal(flyerDetails({ title: 'Geeta Jayanti Program', href, contentHash })?.date, '2026-12-20');
+  assert.equal(flyerDetails({ title: 'Geeta Jayanti Program', href, contentHash: 'replaced' }), undefined);
+  assert.equal(flyerDetails({ title: 'New event', href: '/website/flyers/new.jpg', contentHash }), undefined);
 });
 
 test('surfaces filesystem errors other than a missing folder', () => {

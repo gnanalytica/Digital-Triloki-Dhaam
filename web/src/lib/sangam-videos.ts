@@ -5,5 +5,9 @@ export const SANGAM_VIDEOS = [
 ] as const;
 
 export function adjacentSangamIndex(index: number, direction: -1 | 1): number {
-  return (index + direction + SANGAM_VIDEOS.length) % SANGAM_VIDEOS.length;
+  return adjacentVideoIndex(index, direction, SANGAM_VIDEOS.length);
+}
+
+export function adjacentVideoIndex(index: number, direction: -1 | 1, length: number): number {
+  return (index + direction + length) % length;
 }

@@ -9,9 +9,9 @@ import { G } from '../Gloss';
 // check, and the pandit will add a video for each.
 const MURTIS = extras.murtis as { name: Tr; body: Tr }[];
 
-/** Inside the mandir: the altar with numbered murtis, the people, and how to get there. Mostly awaiting the temple's own content. */
+/** Inside the mandir: the altar with numbered murtis and the people. */
 export function Inside({ lang, site }: { lang: Lang; site: Site }) {
-  const T = tr(lang), x = site.temple;
+  const T = tr(lang);
   const [spot, setSpot] = useState(0);
   return (
     <section className="band band-in" id="binnen">
@@ -73,7 +73,17 @@ export function Inside({ lang, site }: { lang: Lang; site: Site }) {
           </article>
         </div>
 
-        <h3 className="sub">{T.t('prac_h')}</h3>
+      </div>
+    </section>
+  );
+}
+
+export function GettingThere({ lang, site }: { lang: Lang; site: Site }) {
+  const T = tr(lang), x = site.temple;
+  return (
+    <section className="band" id="getting-there">
+      <div className="wrap">
+        <h2>{T.t('prac_h')}</h2>
         <div className="practical">
           <div>
             <h4>{T.t('prac_park')}</h4><p>{T.t('prac_park_p')}</p>

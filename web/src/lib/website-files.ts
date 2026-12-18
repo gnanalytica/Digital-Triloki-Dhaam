@@ -1,4 +1,5 @@
-import { readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
 const extensions = {
@@ -12,7 +13,7 @@ const extensions = {
 } as const;
 
 export type WebsiteFolder = keyof typeof extensions;
-export type WebsiteFile = { title: string; href: string };
+export type WebsiteFile = { title: string; href: string; contentHash?: string };
 export type WebsiteFiles = Record<WebsiteFolder, WebsiteFile[]>;
 
 export function getWebsiteFiles(root = path.join(process.cwd(), 'public', 'website')): WebsiteFiles {
@@ -32,6 +33,7 @@ export function getWebsiteFiles(root = path.join(process.cwd(), 'public', 'websi
       .map((entry) => ({
         title: entry.name.slice(0, -path.extname(entry.name).length),
         href: `/website/${folder}/${encodeURIComponent(entry.name)}`,
+        ...(folder === 'flyers' || folder === 'hindi-curriculum' ? { contentHash: createHash('sha256').update(readFileSync(path.join(root, folder, entry.name))).digest('hex') } : {}),
       }))
       .sort((a, b) => a.title.localeCompare(b.title, 'nl', { numeric: true }));
   }

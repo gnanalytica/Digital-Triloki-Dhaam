@@ -1,4 +1,4 @@
-# Rituals, samskars and ceremonies the mandir performs for families.
+# Rituals, sanskars and ceremonies the mandir performs for families.
 #
 # SOURCE
 # The twelve names come from the legacy "Rituelen en Ceremoniën" page
@@ -17,7 +17,7 @@
 # Descriptions marked `source: legacy` are recovered from the temple's own
 # 2015 pages and are safe to publish. Those marked `needs_drafting: true` must
 # be written with the pandit — do not invent them, and do not let an AI tool
-# generate them. Getting a samskar's description wrong is a matter of respect,
+# generate them. Getting a sanskar's description wrong is a matter of respect,
 # not just accuracy.
 
 contact_for_all:
@@ -125,16 +125,16 @@ services:
     name:
       nl: Shradh
       en: Shradh
-    category: samskar
+    category: sanskar
     occasion: rites for the departed
     sensitive: true
     needs_drafting: true
 
-  - id: vivah-samskar
+  - id: vivah-sanskar
     name:
-      nl: Vivah samskar
-      en: Vivah samskar
-    category: samskar
+      nl: Vivah sanskar
+      en: Vivah sanskar
+    category: sanskar
     occasion: marriage
     needs_drafting: true
     note: >-
@@ -142,11 +142,11 @@ services:
       page: what the ceremony involves, capacity of the mandir, what the
       family provides, lead time, and whether the pandit travels to a venue.
 
-  - id: antyeshti-samskar
+  - id: antyeshti-sanskar
     name:
-      nl: Antyeshti samskar
-      en: Antyeshti samskar
-    category: samskar
+      nl: Antyeshti sanskar
+      en: Antyeshti sanskar
+    category: sanskar
     occasion: funeral rites
     sensitive: true
     time_critical: true
@@ -155,11 +155,11 @@ services:
       Highest priority of the twelve. A bereaved family needs a phone number
       and a lead time, immediately and in both languages.
 
-  - id: mundan-samskar
+  - id: mundan-sanskar
     name:
-      nl: Mundan samskar
-      en: Mundan samskar
-    category: samskar
+      nl: Mundan sanskar
+      en: Mundan sanskar
+    category: sanskar
     occasion: first haircut
     needs_drafting: true
 
