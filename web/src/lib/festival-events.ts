@@ -13,6 +13,17 @@ export function festivalOccurrences(festivals: Festival[]): Festival[] {
   }).sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
 }
 
+export function festivalMonths(occurrences: Festival[]): { month: string; events: Festival[] }[] {
+  const groups = new Map<string, Festival[]>();
+  for (const event of occurrences) {
+    const month = event.date.slice(0, 7);
+    const events = groups.get(month) ?? [];
+    events.push(event);
+    groups.set(month, events);
+  }
+  return [...groups].map(([month, events]) => ({ month, events }));
+}
+
 function amsterdamDateTime(date: string, time: string): string {
   const zone = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Amsterdam', timeZoneName: 'shortOffset' })
     .formatToParts(new Date(`${date}T12:00:00Z`)).find((p) => p.type === 'timeZoneName')?.value;

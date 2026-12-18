@@ -19,11 +19,18 @@ const ROUTES = [
   { id: 'talk', label: 'd_talk', icon: 'M4 5h16v11h-9l-4 4v-4H4zM24 11h4v11h-3v4l-4-4h-8v-2' },
 ] as const;
 type RouteId = (typeof ROUTES)[number]['id'];
+export type RouteGroup = 'visit' | 'contact' | 'help' | 'learn';
+const GROUPS: Record<RouteGroup, readonly RouteId[]> = {
+  visit: ['first', 'date'],
+  contact: ['ritual', 'talk'],
+  help: ['help'],
+  learn: ['learn'],
+};
 
-/** "What brings you here today?": six reasons for coming, each with its own answer and, where it helps, a form. */
-export function RouteTabs({ lang, site, today }: { lang: Lang; site: Site; today: string }) {
+export function RouteTabs({ lang, site, today, group = 'visit' }: { lang: Lang; site: Site; today: string; group?: RouteGroup }) {
   const T = tr(lang), now = useNow(today), x = site.temple;
-  const [pick, setPick] = useState<RouteId>('first');
+  const [pick, setPick] = useState<RouteId>(GROUPS[group][0]);
+  const routes = ROUTES.filter((r) => GROUPS[group].includes(r.id));
   const tabs = useRef<HTMLDivElement>(null);
   const hours = `${site.service.start} – ${site.service.end}`;
   const form = { lang, phone: x.phone, email: x.email };
@@ -31,18 +38,22 @@ export function RouteTabs({ lang, site, today }: { lang: Lang; site: Site; today
   // Other pages can link straight to one of the routes (/nl?route=help#wegwijs), and sections on the same page
   // can ask for one with a "mtd:route" event.
   useEffect(() => {
-    const open = (want: string | null) => { if (want && ROUTES.some((r) => r.id === want)) setPick(want as RouteId); };
+    const open = (want: string | null) => { const route = ROUTES.find((r) => r.id === want && GROUPS[group].includes(r.id)); if (route) setPick(route.id); };
     open(new URLSearchParams(window.location.search).get('route'));
-    const onAsk = (ev: Event) => open((ev as CustomEvent<string>).detail);
+    const onAsk = (ev: Event) => {
+      const want = (ev as CustomEvent<string>).detail;
+      open(want);
+      if (ROUTES.some((r) => r.id === want && GROUPS[group].includes(r.id))) setTimeout(() => document.getElementById(group === 'visit' ? 'wegwijs' : `route-${group}`)?.scrollIntoView(), 80);
+    };
     window.addEventListener('mtd:route', onAsk);
     return () => window.removeEventListener('mtd:route', onAsk);
-  }, []);
+  }, [group]);
 
   function onKey(ev: React.KeyboardEvent) {
     if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
     ev.preventDefault();
-    const i = ROUTES.findIndex((r) => r.id === pick);
-    const next = ROUTES[(i + (ev.key === 'ArrowRight' ? 1 : ROUTES.length - 1)) % ROUTES.length].id;
+    const i = routes.findIndex((r) => r.id === pick);
+    const next = routes[(i + (ev.key === 'ArrowRight' ? 1 : routes.length - 1)) % routes.length].id;
     setPick(next);
     tabs.current?.querySelector<HTMLButtonElement>(`[data-route="${next}"]`)?.focus();
   }
@@ -132,7 +143,7 @@ export function RouteTabs({ lang, site, today }: { lang: Lang; site: Site; today
         <div>
           <h3>{T.t('courses_h')}</h3>
           <ul className="list">
-            {site.courses.map((c) => <li key={c.id}><span><b>{T.L(c.name)}</b><br /><span className="muted">{T.L(c.desc)} {T.t(c.fixed ? 'courses_fixed' : 'courses_gated')}</span></span>{c.time && <span className="t">{c.time}</span>}</li>)}
+            {site.courses.map((c) => <li key={c.id}><span><b>{T.L(c.name)}</b><br /><span className="muted">{T.L(c.desc)} {T.t(c.id === 'hindi' ? 'hindi_dates_note' : c.fixed ? 'courses_fixed' : 'courses_gated')}</span></span>{c.time && <span className="t">{c.time}</span>}</li>)}
           </ul>
         </div>
         <div>
@@ -151,25 +162,35 @@ export function RouteTabs({ lang, site, today }: { lang: Lang; site: Site; today
             <WhoFields lang={lang} />
             <button className="btn">{T.t('care_cta')}</button>
           </ContactForm>
+          <details>
+            <summary>{T.t('ft_ask_h')}</summary>
+            <p>{T.t('ft_ask_p')}</p>
+            <ContactForm {...form} kind="question">
+              <label><span>{T.t('ft_ask_q')}</span><textarea name="question" required /></label>
+              <label><span>{T.t('ft_ask_c')}</span><input type="text" name="contact" /></label>
+              <button className="btn">{T.t('ft_ask_btn')}</button>
+            </ContactForm>
+            <p className="feat-empty">{T.t('ft_ask_none')}</p>
+          </details>
         </div>
       </>
     );
   }
 
   return (
-    <section className="band" id="wegwijs">
+    <section className="band" id={group === 'visit' ? 'wegwijs' : `route-${group}`}>
       <Rangoli variant="a" />
       <div className="wrap">
-        <h2>{T.t('d_ask')}</h2>
-        <div className="arcade" role="tablist" ref={tabs} onKeyDown={onKey}>
-          {ROUTES.map((r) => (
-            <button key={r.id} className="niche" role="tab" data-route={r.id} aria-selected={r.id === pick} tabIndex={r.id === pick ? 0 : -1} onClick={() => setPick(r.id)}>
+        <h2>{T.t(group === 'visit' ? 'nav_visit' : group === 'contact' ? 'route_contact' : group === 'help' ? 'nav_join' : 'les_h')}</h2>
+        {routes.length > 1 && <div className="arcade" role="tablist" ref={tabs} onKeyDown={onKey}>
+          {routes.map((r) => (
+            <button key={r.id} id={`route-tab-${r.id}`} className="niche" role="tab" data-route={r.id} aria-selected={r.id === pick} aria-controls={`route-panel-${group}`} tabIndex={r.id === pick ? 0 : -1} onClick={() => setPick(r.id)}>
               <svg viewBox="0 0 32 32" aria-hidden="true"><path className="i" d={r.icon} /></svg>{T.t(r.label)}
             </button>
           ))}
-        </div>
-        <div className="panel" role="tabpanel" tabIndex={0} key={pick}>{panel}</div>
-        <p className="muted center" style={{ marginTop: 18 }}>{T.t('hours_note')}</p>
+        </div>}
+        <div id={`route-panel-${group}`} className="panel" role={routes.length > 1 ? 'tabpanel' : undefined} aria-labelledby={routes.length > 1 ? `route-tab-${pick}` : undefined} tabIndex={routes.length > 1 ? 0 : undefined} key={pick}>{panel}</div>
+        {group === 'visit' && <p className="muted center" style={{ marginTop: 18 }}>{T.t('hours_note')}</p>}
       </div>
     </section>
   );

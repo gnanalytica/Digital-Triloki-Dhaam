@@ -2,11 +2,11 @@ import { Garland } from '@/components/Ornament';
 import { Donate } from '@/components/sections/Donate';
 import { Follow } from '@/components/sections/Follow';
 import { Hero } from '@/components/sections/Hero';
-import { Inside } from '@/components/sections/Inside';
+import { GettingThere, Inside } from '@/components/sections/Inside';
 import { Intro } from '@/components/sections/Intro';
 import { Knowledge } from '@/components/sections/Knowledge';
 import { Lessons } from '@/components/sections/Lessons';
-import { More } from '@/components/sections/More';
+import { KidsCorner, More } from '@/components/sections/More';
 import { RouteTabs } from '@/components/sections/RouteTabs';
 import { Sangam } from '@/components/sections/Sangam';
 import { Faq, Mural, Puja } from '@/components/sections/Small';
@@ -32,19 +32,24 @@ export default async function Home(props: PageProps) {
       <Intro {...all} />
       <Garland />
       <RouteTabs {...all} />
+      <GettingThere lang={lang} site={site} />
+      <RouteTabs {...all} group="contact" />
       <Sangam lang={lang} site={site} />
       <Inside lang={lang} site={site} />
       <Mural image="altar" />
       <Year {...all} gallery={files.gallery} flyers={files.flyers} />
       <Knowledge lang={lang} today={today} />
-      <Lessons lang={lang} site={site} />
       <ResourceCorner lang={lang} files={files} />
+      <KidsCorner lang={lang} />
+      <Lessons lang={lang} site={site} files={files} />
+      <RouteTabs {...all} group="learn" />
       <Mural image="shiva" variant="b" />
       <Together {...all} volunteers={getWebsiteVolunteers()} />
+      <RouteTabs {...all} group="help" />
       <Follow {...all} />
       <Puja lang={lang} site={site} items={getWebsitePujaItems()} />
-      <Faq lang={lang} site={site} />
       <More {...all} />
+      <Faq lang={lang} site={site} />
       <Donate lang={lang} site={site} donation={getWebsiteDonation(site.temple)} />
     </main>
   );

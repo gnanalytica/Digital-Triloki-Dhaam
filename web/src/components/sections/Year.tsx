@@ -4,7 +4,7 @@ import heritage from '@/data/heritage.json';
 import knowledge from '@/data/knowledge.json';
 import { googleCalendarURL } from '@/lib/calendar';
 import { festivalsAt } from '@/lib/dates';
-import { festivalEventData, festivalOccurrences } from '@/lib/festival-events';
+import { festivalEventData, festivalMonths, festivalOccurrences } from '@/lib/festival-events';
 import { day, daysBetween, startOf, tr, type T as Tx } from '@/lib/i18n';
 import { moonAt, moons } from '@/lib/moon';
 import { useNow } from '@/lib/useNow';
@@ -76,10 +76,13 @@ export function Year({ lang, site, today, gallery, flyers }: { lang: Lang; site:
   const T = tr(lang), now = useNow(today), t0 = startOf(now);
   const fests = festivalsAt(site.festivals, now), next = fests.find((f) => !f.past);
   const [picked, setPicked] = useState<string | null>(null), [status, setStatus] = useState('');
+  const [scheduleMonth, setScheduleMonth] = useState<string | null>(null);
   const chosen = fests.find((f) => f.id === (picked ?? next?.id)) ?? fests[fests.length - 1];
   const cd = day(chosen.date), sameMonthEnd = chosen.end && day(chosen.end).getMonth() === cd.getMonth();
   const daysTo = daysBetween(t0, cd), about = ABOUT.get(EXPLAIN[chosen.id] ?? ''), moon = moonAt(now);
   const occurrences = festivalOccurrences(site.festivals);
+  const months = festivalMonths(occurrences);
+  const activeMonth = scheduleMonth && months.some(({ month }) => month === scheduleMonth) ? scheduleMonth : months[0]?.month;
   const eventData = { '@context': 'https://schema.org', '@graph': festivalEventData(occurrences, site, T) };
 
   // Search matches the programme's own names and the other names people use for the same day (Divali, Deepavali, Holi…).
@@ -138,11 +141,21 @@ export function Year({ lang, site, today, gallery, flyers }: { lang: Lang; site:
         </div>
         <div className="schedule-list">
           <h3>{T.t('schedule_list')}</h3>
-          <ul>
-            {occurrences.map((f) => <li key={f.id}>
-              <time dateTime={f.date}>{T.range(f)}, {site.year}</time>{' — '}{T.L(f.name)}: {T.hours(f)}{f.pending && ` (${T.t('to_confirm')})`}
-            </li>)}
-          </ul>
+          <div className="schedule-months" role="group" aria-label={T.t('schedule_month')}>
+            {months.map(({ month }) => <button key={month} type="button" className="chip" aria-pressed={month === activeMonth} onClick={() => setScheduleMonth(month)}>
+              {T.fmt(day(`${month}-01`), { month: 'short' })}
+            </button>)}
+          </div>
+          {months.map(({ month, events }) => <div key={month} hidden={month !== activeMonth}>
+            <table className="schedule-table">
+              <thead><tr><th scope="col">{T.t('schedule_date')}</th><th scope="col">{T.t('schedule_event')}</th><th scope="col">{T.t('schedule_time')}</th></tr></thead>
+              <tbody>{events.map((f) => <tr key={f.id}>
+                <td><time dateTime={f.date}>{T.range(f)}, {site.year}</time></td>
+                <td>{T.L(f.name)}{f.pending && ` (${T.t('to_confirm')})`}</td>
+                <td>{T.hours(f)}</td>
+              </tr>)}</tbody>
+            </table>
+          </div>)}
         </div>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventData).replace(/</g, '\\u003c') }} />
         <div className="moon-line">

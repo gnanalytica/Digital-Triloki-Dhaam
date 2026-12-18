@@ -140,11 +140,11 @@ reaches the website as text.
 ### B2 — Twelve ceremonies listed, zero explained
 
 `/diensten/` lists Havan, Grah Shanti, Griha Pravesh, Puja, Hindoe Horoscoop,
-Shradh, Vivah samskar, **Antyeshti samskar**, Mundan samskar, Sundarkand path,
+Shradh, Vivah sanskar, **Antyeshti sanskar**, Mundan sanskar, Sundarkand path,
 Kirtan/bhajan and Lezingen. Each is a heading with an **empty** description
 body. No explanation, no lead time, no indication of cost, no way to book.
 
-Antyeshti samskar is funeral rites. A family that has just lost someone is
+Antyeshti sanskar is funeral rites. A family that has just lost someone is
 searching for how to reach a pandit *now*, and the page gives them a word.
 Fixing this is the highest-value content work on the site, and it needs the
 pandit, not a copywriter. Captured with open questions in

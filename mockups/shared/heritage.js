@@ -76,8 +76,8 @@ window.MTD_HERITAGE = {
     murtis: { nl: 'Godenbeelden.', en: 'Images of the deities.' },
     yagya: { nl: 'Vuurritueel voor het welzijn van een persoon, familie of gemeenschap.', en: 'A fire ritual for the wellbeing of a person, family or community.' },
     kirtan: { nl: 'Samenzang waarbij een voorzanger wordt nagezongen.', en: 'Call-and-response singing led by one voice.' },
-    samskar: { nl: 'Ritueel bij een overgang in het leven, zoals geboorte, huwelijk of overlijden.', en: 'A rite at a turning point in life, such as birth, marriage or death.' },
-    samskars: { nl: 'Rituelen bij overgangen in het leven, zoals geboorte, huwelijk of overlijden.', en: 'Rites at turning points in life, such as birth, marriage or death.' }
+    sanskar: { nl: 'Ritueel bij een overgang in het leven, zoals geboorte, huwelijk of overlijden.', en: 'A rite at a turning point in life, such as birth, marriage or death.' },
+    sanskars: { nl: 'Rituelen bij overgangen in het leven, zoals geboorte, huwelijk of overlijden.', en: 'Rites at turning points in life, such as birth, marriage or death.' }
   }
 };
 

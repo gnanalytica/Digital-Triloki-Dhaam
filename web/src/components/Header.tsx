@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { tr } from '@/lib/i18n';
 import { PAGES } from '@/lib/pages';
 import { LANGS, type Lang, type Site } from '@/lib/types';
@@ -17,7 +17,19 @@ export function Header({ lang, site, hasGallery }: { lang: Lang; site: Site; has
   const T = tr(lang), path = usePathname() || `/${lang}`;
   const rest = path.replace(/^\/(nl|en|hi)(?=\/|$)/, '');
   const home = rest === '';
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
   const [read, setRead] = useState(0), [far, setFar] = useState(false), [here, setHere] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!header.current) return;
+    const observer = new ResizeObserver(([entry]) => {
+      document.documentElement.style.setProperty('--header-height', `${entry.target.getBoundingClientRect().height}px`);
+    });
+    observer.observe(header.current);
+    return () => { observer.disconnect(); document.documentElement.style.removeProperty('--header-height'); };
+  }, []);
 
   // The gold line under the header tracks how far down the page the reader is.
   useEffect(() => {
@@ -39,7 +51,9 @@ export function Header({ lang, site, hasGallery }: { lang: Lang; site: Site; has
   useEffect(() => {
     const id = home ? decodeURIComponent(window.location.hash.slice(1)) : '';
     if (!id) return;
-    const go = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+    const route = new URLSearchParams(window.location.search).get('route');
+    const routeAnchor = route === 'ritual' || route === 'talk' ? 'route-contact' : route === 'help' ? 'route-help' : route === 'learn' ? 'route-learn' : id;
+    const go = () => document.getElementById(id === 'wegwijs' ? routeAnchor : id)?.scrollIntoView({ behavior: 'instant' });
     const timers = [setTimeout(go, 80), setTimeout(go, 600)];
     return () => timers.forEach(clearTimeout);
   }, [home, path]);
@@ -57,16 +71,17 @@ export function Header({ lang, site, hasGallery }: { lang: Lang; site: Site; has
 
   // On the home page the menu scrolls rather than navigates, whatever else is in the address (?route=…).
   function jump(ev: React.MouseEvent, anchor: string) {
+    setMenuOpen(false);
     const el = home ? document.getElementById(anchor) : null;
     if (!el) return;
     ev.preventDefault();
     window.history.pushState(null, '', `/${lang}#${anchor}`);
-    el.scrollIntoView();
+    requestAnimationFrame(() => requestAnimationFrame(() => el.scrollIntoView()));
   }
 
   return (
     <>
-      <header className="top small" id="top">
+      <header ref={header} className="top small" id="top" onKeyDown={(ev) => { if (ev.key === 'Escape' && menuOpen) { setMenuOpen(false); menuButton.current?.focus(); } }}>
         <div className="progress" aria-hidden="true" style={{ transform: `scaleX(${read})` }} />
         <div className="wrap top-row">
           <Link className="brand" href={`/${lang}`}>
@@ -77,8 +92,9 @@ export function Header({ lang, site, hasGallery }: { lang: Lang; site: Site; has
             </span>
             <span className="brand-slogan" lang={lang}>{T.t('brand_slogan')}</span>
           </Link>
-          <nav className="nav" aria-label="Main">
-            <Link href={`/${lang}`} aria-current={home && !here ? 'page' : undefined} onClick={(ev) => { if (!home) return; ev.preventDefault(); window.history.replaceState(null, '', `/${lang}`); window.scrollTo({ top: 0 }); }}>{T.t('nav_home')}</Link>
+          <button ref={menuButton} type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen((open) => !open)}>{T.t(menuOpen ? 'menu_close' : 'menu_open')}</button>
+          <nav id="main-nav" className={'nav' + (menuOpen ? ' nav-open' : '')} aria-label={T.t('nav_main')}>
+            <Link href={`/${lang}`} aria-current={home && !here ? 'page' : undefined} onClick={(ev) => { setMenuOpen(false); if (!home) return; ev.preventDefault(); window.history.replaceState(null, '', `/${lang}`); window.scrollTo({ top: 0 }); }}>{T.t('nav_home')}</Link>
             {NAV_ITEMS.filter((p) => p.anchor !== 'photos-gallery' || hasGallery).map((p) => (
               <Link key={p.anchor} href={`/${lang}#${p.anchor}`} onClick={(ev) => jump(ev, p.anchor)} aria-current={(home ? here === p.anchor : p.slug && rest === `/${p.slug}`) ? 'page' : undefined}>{T.t(p.label)}</Link>
             ))}

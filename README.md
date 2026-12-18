@@ -87,7 +87,7 @@ the whole problem, and it is editorial rather than technical:
   publishes each year cannot be searched, indexed, translated, screen-read or
   added to a calendar. It is now structured data in `content/festivals-2026.yml`.
 - **Twelve ceremonies are listed with empty descriptions** — including
-  antyeshti samskar, funeral rites. A bereaved family gets a word and no phone
+  antyeshti sanskar, funeral rites. A bereaved family gets a word and no phone
   number.
 - **The best content on the site is unreachable.** 72 of 82 pages are orphaned
   by successive redesigns, and the longest, most careful writing is all in
@@ -112,4 +112,4 @@ people who know the subject.
   confirm it. **Nothing marked `verify: true` gets published.**
 - Never invent devotional, ritual or biographical content. Where the pandit's
   input is needed, the field is marked `needs_drafting: true` and left empty.
-  Getting a samskar's description wrong is a matter of respect, not accuracy.
+  Getting a sanskar's description wrong is a matter of respect, not accuracy.
