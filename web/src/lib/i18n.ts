@@ -7,6 +7,7 @@ const EXTRA: Record<string, Tr> = {
   nav_inside: { nl: 'De mandir', en: 'The mandir', hi: 'मंदिर' },
   nav_puja: { nl: 'Puja-artikelen', en: 'Puja items', hi: 'पूजा सामग्री' },
   nav_faq: { nl: 'Veelgestelde vragen', en: 'FAQ', hi: 'अक्सर पूछे जाने वाले प्रश्न' },
+  sangam_title: { nl: 'Samenkomst', en: 'Sangam', hi: 'संगम' },
   sangam_desc: { nl: 'Bekijk verhalen van toegewijden in onze YouTube-afspeellijst.', en: 'Watch devotees’ stories in our YouTube playlist.', hi: 'हमारी YouTube प्लेलिस्ट में भक्तों की कहानियाँ देखें।' },
   sangam_story_h: { nl: 'Ervaringen van toegewijden', en: 'Devotees’ experiences', hi: 'भक्तों के अनुभव' },
   sangam_story_p: { nl: 'Iedere ervaring vertelt iets unieks over geloof, verbondenheid en de betekenis van de mandir. Luister naar persoonlijke verhalen en deel, als u dat wilt, ook uw eigen verhaal met onze gemeenschap.', en: 'Every experience offers a personal perspective on faith, belonging and what the mandir means to our community. Listen to the stories and, if you wish, share your own.', hi: 'हर अनुभव आस्था, अपनापन और हमारे समुदाय के लिए मंदिर के महत्व पर एक व्यक्तिगत दृष्टि देता है। इन कहानियों को सुनें और चाहें तो अपना अनुभव भी साझा करें।' },
