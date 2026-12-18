@@ -145,19 +145,19 @@
   .sanctum .mandala { left: auto; right: -280px; top: -240px; width: 820px; height: 820px; opacity: .4; color: var(--haldi-soft); }
   .sanctum .wrap { position: relative; }
   .sanctum .muted { color: #b9bad6; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 32px 0 8px; }
-  .chip { border: 0; background: none; color: #b9bad6; font: 500 1.05rem/1.3 var(--body); padding: 6px 0; cursor: pointer; border-bottom: 2px solid transparent; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0 8px; }
+  .chip { border: 1px solid #c9c9e2; background: rgba(255, 255, 255, .08); color: #fff; font: 500 1.05rem/1.3 var(--body); padding: 7px 14px; cursor: pointer; }
   .chip:hover { color: #fff; }
-  .chip[aria-pressed="true"] { color: var(--haldi-soft); border-color: var(--haldi); }
+  .chip[aria-pressed="true"] { color: var(--indigo); background: var(--haldi-soft); border-color: var(--haldi-soft); }
   .sanctum :focus-visible { outline-color: var(--haldi-soft); }
   .library { columns: 3; column-gap: 44px; margin-top: 16px; }
-  .entry { break-inside: avoid; padding: 26px 0 30px; border-top: 1px solid rgba(240, 212, 138, .35); }
+  .entry { break-inside: avoid; padding: 22px; margin-bottom: 16px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(240, 212, 138, .45); }
   .entry small { color: var(--haldi-soft); font-size: .92rem; font-weight: 500; }
   .entry h3 { margin: 2px 0 12px; color: #fff; }
   .verse { font: 400 1.5rem/1.7 var(--display); color: var(--haldi-soft); white-space: pre-line; margin-bottom: 8px; }
   .verse.one { font-size: 5rem; line-height: 1.1; }
   .roman { font: italic 400 1rem/1.5 var(--display); color: #b9bad6; margin-bottom: 12px; }
-  .entry p { font-size: 1rem; }
+  .entry p { font-size: 1rem; color: #fff; }
 
   /* together */
   .trio { display: grid; grid-template-columns: 1.15fr 1fr 1fr; margin-top: 44px; }
@@ -225,6 +225,7 @@
 
   .give { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
   .iban { font: 400 clamp(1.5rem, 3vw, 2.1rem)/1.2 var(--display); font-variant-numeric: tabular-nums; }
+  .donation-qr { width: min(220px, 100%); height: auto; margin-top: 16px; }
 
   footer { padding: 24px 0 88px; text-align: center; }
   footer .credit { margin: 28px auto 0; text-align: center; font-size: .9rem; opacity: .85; }
@@ -241,7 +242,7 @@
      Gold stays ornament only. Body text is a warm near-black; small labels are set in the display italic. */
   ::selection { background: var(--haldi-soft); color: var(--ink); }
   h1, h2 { color: var(--maroon); }
-  .sanctum h2 { color: var(--haldi-soft); }
+  .sanctum h2 { color: #fff; }
   a { color: var(--maroon); text-decoration-color: var(--haldi); text-decoration-thickness: 1.5px; }
   a:hover { color: var(--sindoor); }
   .intro p, .band h2 + p { color: var(--lead); }
@@ -466,7 +467,7 @@
   .band-year .lamp .fl { stroke: rgba(122, 21, 40, .45); }
   .band-year .lamp span { color: #5a3a14; }
 
-  .sanctum { background: linear-gradient(180deg, rgba(27, 31, 110, 0), #1b1f6e 300px, #241a63 calc(100% - 300px), rgba(36, 26, 99, 0)); }
+  .sanctum { background: linear-gradient(180deg, #1b1f6e, #241a63); }
   .sanctum::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cpath d='M0 24A24 24 0 0 1 48 24M-24 24A24 24 0 0 1 24 24M24 24A24 24 0 0 1 72 24M12 24A12 12 0 0 1 36 24' fill='none' stroke='%23f0d48a' stroke-width='1'/%3E%3C/svg%3E") center / 48px 24px; opacity: .16; }
   .sanctum .mandala { z-index: 0; }
 
@@ -615,6 +616,7 @@
   .moon-line .muted { flex-basis: 100%; }
   .gallery { margin-top: 40px; }
   .gallery h3 { color: var(--maroon); margin-bottom: 18px; }
+  .website-gallery { scroll-margin-top: 150px; }
   .website-gallery figure, .website-flyers figure { margin: 0; }
   .website-gallery img { width: 100%; max-height: 600px; object-fit: contain; }
   .website-gallery figcaption, .website-flyers figcaption { margin-top: 8px; }
@@ -743,12 +745,12 @@
 
   @media (max-width: 920px) {
     /* Clear the wrapped sticky header when returning from a lesson article. */
-    .student-corner { scroll-margin-top: calc(210px + env(safe-area-inset-top, 0px)); }
+    .student-corner, .website-gallery { scroll-margin-top: calc(210px + env(safe-area-inset-top, 0px)); }
     .nav { order: 4; width: 100%; }
     .intro { grid-template-columns: 1fr; gap: 24px; padding: 40px 0 48px; }
     .film-toggle { right: 12px; bottom: 10px; padding: 6px 12px; font-size: .85rem; }
     .top .logo, .top.small .logo { height: 46px; }
-    main .sanctum { padding-block: 250px 240px; background: linear-gradient(180deg, rgba(26, 28, 78, 0), var(--indigo) 210px, var(--indigo) calc(100% - 210px), rgba(26, 28, 78, 0)); }
+    main .sanctum { padding-block: 250px 240px; }
     main .band-year, main .band-her, main .social, main .band-give, main #wegwijs, main #samen { padding-block: 100px; }
     main h2::before { width: 56px; height: 56px; background-size: 28px, auto, auto; }
     main .band-in, main .band-wish, main .band-les, main .band-shop { padding-block: 100px; }
@@ -815,7 +817,7 @@
   .nav a[aria-current="page"] { border-color: var(--haldi); color: var(--maroon); }
   .langs a { padding: 4px 0; font: 500 1rem/1.2 var(--body); color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; }
   .langs a[aria-current="true"] { color: var(--maroon); border-color: var(--haldi); font-weight: 600; }
-  main > section.sanctum:first-child { padding-top: 210px; background: linear-gradient(180deg, rgba(27, 31, 110, 0), #1b1f6e 180px, #241a63 calc(100% - 300px), rgba(36, 26, 99, 0)); }
+  main > section.sanctum:first-child { padding-top: 210px; }
   main > section.sanctum:first-child .mandala { top: -40px; }
   .page-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -938,7 +940,12 @@
   #samen .trio form { margin-top: 14px; }
   #samen .voices { margin-top: 56px; padding-top: 40px; }
   #samen .voices h3 { color: var(--maroon); font-size: 1.7rem; margin-bottom: 8px; }
+  .sangam-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 48px; align-items: start; margin-top: 24px; }
+  .sangam-story h3 { color: var(--maroon); margin-bottom: 12px; }
+  .sangam-story p + p { margin-top: 16px; }
   .sangam-video { display: block; width: min(100%, 720px); min-height: 200px; aspect-ratio: 16 / 9; border: 0; margin: 18px 0 8px; }
+  .sangam-video iframe { width: 100%; height: 100%; border: 0; }
+  @media (max-width: 760px) { .sangam-layout { grid-template-columns: 1fr; } }
   #sangam { scroll-margin-top: 210px; }
   .amounts { margin-top: 22px; }
   .amounts h3 { font-size: 1.2rem; margin-bottom: 10px; }

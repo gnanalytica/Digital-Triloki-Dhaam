@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { tr } from '@/lib/i18n';
 import type { Lang } from '@/lib/types';
-import type { WebsiteFile } from '@/lib/website-files';
+import type { WebsiteFile, WebsiteFiles, WebsiteFolder } from '@/lib/website-files';
 
 export function PhotoGallery({ files, lang }: { files: WebsiteFile[]; lang: Lang }) {
   const T = tr(lang);
@@ -21,7 +21,7 @@ export function PhotoGallery({ files, lang }: { files: WebsiteFile[]; lang: Lang
   const current = index % files.length;
   const file = files[current];
   return (
-    <div className="gallery website-gallery">
+    <div className="gallery website-gallery" id="photos-gallery">
       <h3>{T.t('photos_gallery')}</h3>
       <figure>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -56,10 +56,29 @@ export function Flyers({ files, lang }: { files: WebsiteFile[]; lang: Lang }) {
   );
 }
 
-export function FileLinks({ files, lang, heading }: { files: WebsiteFile[]; lang: Lang; heading: string }) {
-  if (!files.length) return null;
-  return <div className="website-resources">
-    <h3>{tr(lang).t(heading)}</h3>
-    <ul>{files.map((file) => <li key={file.href}><a href={file.href} target="_blank" rel="noopener noreferrer">{file.title}</a></li>)}</ul>
-  </div>;
+const RESOURCE_CATEGORIES: { folder: WebsiteFolder; heading: string }[] = [
+  { folder: 'hindi-lessons', heading: 'hindi_materials' },
+  { folder: 'hindu-basics', heading: 'hindu_materials' },
+  { folder: 'hindi-curriculum', heading: 'hindi_curriculum' },
+  { folder: 'hindi-basics-books', heading: 'hindi_books' },
+  { folder: 'hindu-dharma-books', heading: 'hindu_books' },
+];
+
+export function ResourceCorner({ files, lang }: { files: WebsiteFiles; lang: Lang }) {
+  const T = tr(lang);
+  const items = RESOURCE_CATEGORIES.flatMap(({ folder, heading }) =>
+    files[folder].map((file) => ({ ...file, heading })));
+  if (!items.length) return null;
+  return <section className="band band-les" id="knowledge-corner">
+    <div className="wrap">
+      <h2>{T.t('knowledge_corner')}</h2>
+      <div className="lessons">
+        {items.map((file) => <article className="lesson" key={file.href}>
+          <small>{T.t(file.heading)}</small>
+          <h3>{file.title.replace(/_/g, ' ')}</h3>
+          <a className="btn btn-line" href={file.href} target="_blank" rel="noopener noreferrer">{T.t('resource_open')}</a>
+        </article>)}
+      </div>
+    </div>
+  </section>;
 }

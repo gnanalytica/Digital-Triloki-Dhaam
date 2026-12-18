@@ -28,7 +28,6 @@ export function Together({ lang, site, today }: { lang: Lang; site: Site; today:
   const T = tr(lang), now = useNow(today);
   const [seva, setSeva] = useStored<Record<string, boolean>>('seva', {});
   const [diyas, setDiyas] = useStored('diyas', 0);
-  const [voice, setVoice] = useState(false);
   const navratri = festivalsAt(site.festivals, now).find((f) => f.nights && !f.past);
   return (
     <section className="band" id="samen">
@@ -68,6 +67,7 @@ export function Together({ lang, site, today }: { lang: Lang; site: Site; today:
           {navratri && (
             <div className="seva-board">
               <h3>{T.t('seva_h')}</h3>
+              <p>{T.L(navratri.name)} · {T.range(navratri)} · {navratri.date.slice(0, 4)}</p>
               <p><G lang={lang}>{T.t('seva_p')}</G></p>
               <Ph T={T} className="seva-scroll">
                 <table>
@@ -79,7 +79,7 @@ export function Together({ lang, site, today }: { lang: Lang; site: Site; today:
                         <tr key={i}>
                           <th scope="row">{T.fmt(d, { weekday: 'short', day: 'numeric', month: 'short' })}</th>
                           {TASKS.map((_, n) => {
-                            const key = `${navratri.id}-${i}-${n}`, mine = !!seva[key];
+                            const key = `${navratri.id}-${navratri.date}-${i}-${n}`, mine = !!seva[key];
                             return <td key={n}><button type="button" className="seva-btn" aria-pressed={mine} onClick={() => setSeva({ ...seva, [key]: !mine })}>{T.t(mine ? 'seva_mine' : 'seva_join')}</button></td>;
                           })}
                         </tr>
@@ -102,20 +102,6 @@ export function Together({ lang, site, today }: { lang: Lang; site: Site; today:
           </div>
         </div>
 
-        <div className="voices" id="sangam">
-          <h3>Sangam — {T.t('voices_h')}</h3>
-          <p>{T.t('sangam_desc')}</p>
-          <iframe className="sangam-video" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLYeHI8BWQAeo" title={T.t('sangam_playlist')} loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen />
-          <p><a href="https://www.youtube.com/playlist?list=PLYeHI8BWQAeo" target="_blank" rel="noopener">{T.t('sangam_playlist')}</a></p>
-          <p><button type="button" className="btn" aria-expanded={voice} aria-controls="voice-form" onClick={() => setVoice(!voice)}>{T.t('voices_cta')}</button></p>
-          <ContactForm lang={lang} kind="story" phone={site.temple.phone} email={site.temple.email} id="voice-form" hidden={!voice}>
-            <label><span>{T.t('f_name')}</span><input type="text" name="name" required autoComplete="name" /></label>
-            <label><span>{T.t('f_contact')}</span><input type="text" name="contact" required /></label>
-            <label><span>{T.t('f_message')}</span><textarea name="message" required /></label>
-            <div className="checks"><label><input type="checkbox" name="consent" value="yes" required /><span>{T.t('voices_consent')}</span></label></div>
-            <button className="btn">{T.t('f_send')}</button>
-          </ContactForm>
-        </div>
       </div>
     </section>
   );

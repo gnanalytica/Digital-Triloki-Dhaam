@@ -8,11 +8,14 @@ import { Knowledge } from '@/components/sections/Knowledge';
 import { Lessons } from '@/components/sections/Lessons';
 import { More } from '@/components/sections/More';
 import { RouteTabs } from '@/components/sections/RouteTabs';
+import { Sangam } from '@/components/sections/Sangam';
 import { Faq, Mural, Puja } from '@/components/sections/Small';
 import { Together } from '@/components/sections/Together';
 import { Year } from '@/components/sections/Year';
+import { ResourceCorner } from '@/components/sections/WebsiteFiles';
 import { pageContext, type PageProps } from '@/lib/page';
 import { getWebsiteFiles } from '@/lib/website-files';
+import { getWebsiteDonation } from '@/lib/website-donations';
 
 // Dates on the page (next service, next festival, lit lamps) are refreshed hourly on the server and live in the browser.
 export const revalidate = 3600;
@@ -28,18 +31,20 @@ export default async function Home(props: PageProps) {
       <Intro {...all} />
       <Garland />
       <RouteTabs {...all} />
+      <Sangam lang={lang} site={site} />
       <Inside lang={lang} site={site} />
       <Mural image="altar" />
       <Year {...all} gallery={files.gallery} flyers={files.flyers} />
-      <Knowledge lang={lang} today={today} books={files['hindu-dharma-books']} />
-      <Lessons lang={lang} site={site} files={files} />
+      <Knowledge lang={lang} today={today} />
+      <Lessons lang={lang} site={site} />
+      <ResourceCorner lang={lang} files={files} />
       <Mural image="shiva" variant="b" />
       <Together {...all} />
       <Follow {...all} />
       <Puja lang={lang} site={site} />
       <Faq lang={lang} site={site} />
       <More {...all} />
-      <Donate lang={lang} site={site} />
+      <Donate lang={lang} site={site} donation={getWebsiteDonation(site.temple)} />
     </main>
   );
 }

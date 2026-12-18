@@ -6,7 +6,7 @@ set -euo pipefail
 RCLONE_BIN="${RCLONE_BIN:-rclone}"
 SOURCE_ROOT="${SOURCE_ROOT%/}"
 
-folders=(gallery flyers hindi-lessons hindu-basics hindi-curriculum hindi-basics-books hindu-dharma-books)
+folders=(gallery flyers hindi-lessons hindu-basics hindi-curriculum hindi-basics-books hindu-dharma-books donations)
 
 # Check every source folder before changing any destination.
 for folder in "${folders[@]}"; do
@@ -18,6 +18,7 @@ for folder in "${folders[@]}"; do
     gallery) extensions='{jpg,jpeg,png}' ;;
     flyers) extensions='{jpg,jpeg}' ;;
     hindi-lessons|hindu-basics) extensions='{pdf,jpg,jpeg,png}' ;;
+    donations) extensions='{json,jpg,jpeg,png}' ;;
     *) extensions='pdf' ;;
   esac
   "$RCLONE_BIN" sync "$SOURCE_ROOT/$folder" "$DESTINATION_ROOT/$folder" \

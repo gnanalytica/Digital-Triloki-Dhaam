@@ -5,11 +5,9 @@ import { LESSON_BLOGS } from '@/lib/lesson-blogs';
 import { tr } from '@/lib/i18n';
 import type { Lang, Site } from '@/lib/types';
 import { ContactForm } from '../ContactForm';
-import { FileLinks } from './WebsiteFiles';
-import type { WebsiteFiles } from '@/lib/website-files';
 
 /** Lessons and courses: choose one or more, then sign up with one form. */
-export function Lessons({ lang, site, files }: { lang: Lang; site: Site; files: WebsiteFiles }) {
+export function Lessons({ lang, site }: { lang: Lang; site: Site }) {
   const T = tr(lang);
   const [picked, setPicked] = useState<Record<string, boolean>>({});
   const toggle = (id: string) => setPicked((p) => ({ ...p, [id]: !p[id] }));
@@ -42,12 +40,8 @@ export function Lessons({ lang, site, files }: { lang: Lang; site: Site; files: 
           <p className="muted small">{T.t('les_child')}</p>
           <button className="btn">{T.t('les_send')}</button>
         </ContactForm>
-        <FileLinks files={files['hindi-lessons']} lang={lang} heading="hindi_materials" />
-        <FileLinks files={files['hindu-basics']} lang={lang} heading="hindu_materials" />
-        <FileLinks files={files['hindi-curriculum']} lang={lang} heading="hindi_curriculum" />
-        <FileLinks files={files['hindi-basics-books']} lang={lang} heading="hindi_books" />
         <div className="student-corner" id="student-corner">
-          <p className="student-corner-label">{T.t('blog_label')}</p>
+          <h2>{T.t('blog_label')}</h2>
           <h3>{T.t('blog_heading')}</h3>
           <p>{T.t('blog_intro')}</p>
           <div className="blog-cards">
