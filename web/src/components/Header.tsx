@@ -7,6 +7,7 @@ import { PAGES } from '@/lib/pages';
 import { LANGS, type Lang, type Site } from '@/lib/types';
 
 const NAMES: Record<Lang, string> = { nl: 'Nederlands', en: 'English', hi: 'हिंदी' };
+const SHORT_NAMES: Record<Lang, string> = { nl: 'NL', en: 'EN', hi: 'हिं' };
 const NAV_ITEMS: { anchor: string; label: string; slug?: string }[] = [
   PAGES[0], { anchor: 'sangam', label: 'sangam_title' }, { anchor: 'binnen', label: 'nav_inside' }, PAGES[1], { anchor: 'photos-gallery', label: 'photos_gallery' }, PAGES[2], PAGES[3], PAGES[4],
   PAGES[5], { anchor: 'puja', label: 'nav_puja' },
@@ -72,17 +73,14 @@ export function Header({ lang, site, hasGallery }: { lang: Lang; site: Site; has
           <Link className="brand" href={`/${lang}`}>
             <span className="logo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/logo.png" alt={site.temple.name} width={1024} height={1024} />
+              <img src="/assets/logo.png" alt="" width={1024} height={1024} />
               <span className="shine" aria-hidden="true" />
             </span>
-            <span className="brand-slogan" lang={lang}>{T.t('brand_slogan')}</span>
+            <span className="brand-copy">
+              <span className="brand-name">{site.temple.name}</span>
+              <span className="brand-slogan" lang={lang}>{T.t('brand_slogan')}</span>
+            </span>
           </Link>
-          <nav className="nav" aria-label="Main">
-            <Link href={`/${lang}`} aria-current={home && !here ? 'page' : undefined} onClick={(ev) => { if (!home) return; ev.preventDefault(); window.history.replaceState(null, '', `/${lang}`); window.scrollTo({ top: 0 }); }}>{T.t('nav_home')}</Link>
-            {NAV_ITEMS.filter((p) => p.anchor !== 'photos-gallery' || hasGallery).map((p) => (
-              <Link key={p.anchor} href={`/${lang}#${p.anchor}`} onClick={(ev) => jump(ev, p.anchor)} aria-current={(home ? here === p.anchor : p.slug && rest === `/${p.slug}`) ? 'page' : undefined}>{T.t(p.label)}</Link>
-            ))}
-          </nav>
           <div className="icons">
             <a href={site.temple.youtube} aria-label="YouTube"><svg><use href="#ic-yt-red" /></svg></a>
             <a href={site.temple.instagram} aria-label="Instagram"><svg><use href="#ic-ig-color" /></svg></a>
@@ -91,8 +89,16 @@ export function Header({ lang, site, hasGallery }: { lang: Lang; site: Site; has
             {site.temple.whatsappGroup && <a href={site.temple.whatsappGroup} aria-label="WhatsApp"><svg><use href="#ic-wa-color" /></svg></a>}
           </div>
           <div className="langs" role="group" aria-label="Taal / Language / भाषा">
-            {LANGS.map((l) => <Link key={l} href={`/${l}${rest}`} lang={l} hrefLang={l} aria-current={l === lang ? 'true' : undefined}>{NAMES[l]}</Link>)}
+            {LANGS.map((l) => <Link key={l} href={`/${l}${rest}`} lang={l} hrefLang={l} aria-label={NAMES[l]} aria-current={l === lang ? 'true' : undefined}><span className="lang-full">{NAMES[l]}</span><span className="lang-short" aria-hidden="true">{SHORT_NAMES[l]}</span></Link>)}
           </div>
+        </div>
+        <div className="nav-shell">
+          <nav className="nav wrap" aria-label={T.t('nav_main')}>
+            <Link href={`/${lang}`} aria-current={home && !here ? 'page' : undefined} onClick={(ev) => { if (!home) return; ev.preventDefault(); window.history.replaceState(null, '', `/${lang}`); window.scrollTo({ top: 0 }); }}>{T.t('nav_home')}</Link>
+            {NAV_ITEMS.filter((p) => p.anchor !== 'photos-gallery' || hasGallery).map((p) => (
+              <Link key={p.anchor} href={`/${lang}#${p.anchor}`} onClick={(ev) => jump(ev, p.anchor)} aria-current={(home ? here === p.anchor : p.slug && rest === `/${p.slug}`) ? 'page' : undefined}>{T.t(p.label)}</Link>
+            ))}
+          </nav>
         </div>
       </header>
       <button className="to-top" type="button" hidden={!far} aria-label={T.t('to_top')} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />

@@ -36,17 +36,17 @@ export function Together({ lang, site, today, volunteers }: { lang: Lang; site: 
       <div className="wrap">
         <h2>{T.t('join_h')}</h2>
         <p className="muted" style={{ marginTop: 12, fontSize: '1.15rem' }}><G lang={lang}>{T.t('join_p')}</G></p>
-        {volunteers.length > 0 && <div className="community-section">
+        <div className="community-section">
           <h3>{T.t('volunteers_h')}</h3>
-          <div className="community-cards">
+          {volunteers.length > 0 ? <div className="community-cards">
             {volunteers.map((volunteer) => <article className="community-card" key={`${volunteer.name}-${volunteer.photo}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={volunteer.photo} alt={volunteer.name} loading="lazy" />
               <h4>{volunteer.name}</h4>
               <p>{T.L(volunteer.description)}</p>
             </article>)}
-          </div>
-        </div>}
+          </div> : <p style={{ marginTop: 12 }}>{T.t('volunteers_empty')}</p>}
+        </div>
         <div className="trio">
           <div>
             <h3>{T.t('join_fix_h')}</h3>

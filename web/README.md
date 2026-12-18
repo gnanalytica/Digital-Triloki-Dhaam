@@ -186,7 +186,8 @@ when not displayed; do not put private information or unapproved photos there.
 
 `volunteers.json` contains `items` with `name`, `photo` (file name), and translated `description`.
 Publish pictures and descriptions only with each person's permission, including parental permission where
-appropriate. `inventory.json` contains `items`
+appropriate. The volunteer heading remains visible when there are no profiles; no example profiles are shown.
+`inventory.json` contains `items`
 with `id`, translated `name` and `description`, `image` (file name), `price`, `currency` and `available`.
 Each translation needs `nl`; `en` and `hi` are optional and fall back to Dutch. Images must be regular local
 JPG or PNG files in the same folder. Replace the example data and remove `_example` to display the cards;
