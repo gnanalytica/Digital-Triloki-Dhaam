@@ -596,6 +596,11 @@
   .pandit-links a > span { display: flex; flex-direction: column; }
   .person small { color: var(--sindoor); font: italic 400 1rem/1.3 var(--display); }
   .person p { font-size: .96rem; }
+  .community-section { margin-top: 40px; }
+  .community-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px; margin-top: 18px; }
+  .community-card { min-width: 0; background: #fff; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .community-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .community-card h4 { margin: 0; font: 400 1.25rem/1.25 var(--display); color: var(--maroon); }
   .face { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 8px; background: var(--maroon); color: var(--haldi-soft); font: 400 1.7rem/1 var(--display); }
   .person.ph .face { background: none; border: 2px dashed #c9962a; color: #c9962a; }
   .practical { display: grid; grid-template-columns: repeat(3, 1fr) 1.4fr; gap: 20px; }

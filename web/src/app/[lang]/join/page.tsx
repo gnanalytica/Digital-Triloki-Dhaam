@@ -3,6 +3,7 @@ import { Puja } from '@/components/sections/Small';
 import { Together } from '@/components/sections/Together';
 import { Sangam } from '@/components/sections/Sangam';
 import { pageContext, titled, type PageProps } from '@/lib/page';
+import { getWebsitePujaItems, getWebsiteVolunteers } from '@/lib/website-community';
 
 export const revalidate = 3600;
 export const generateMetadata = titled('join_h');
@@ -12,9 +13,9 @@ export default async function Page(props: PageProps) {
   return (
     <main id="main">
       <Sangam lang={lang} site={site} />
-      <Together lang={lang} site={site} today={today} />
+      <Together lang={lang} site={site} today={today} volunteers={getWebsiteVolunteers()} />
       <More lang={lang} site={site} today={today} />
-      <Puja lang={lang} site={site} />
+      <Puja lang={lang} site={site} items={getWebsitePujaItems()} />
     </main>
   );
 }

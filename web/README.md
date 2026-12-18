@@ -57,14 +57,15 @@ the descriptions should be checked by the pandit.
 
 ## Publishing OneDrive files
 
-The `Sync OneDrive website files` GitHub Actions workflow can copy gallery images, flyers, learning materials and donation files
+The `Sync OneDrive website files` GitHub Actions workflow can copy gallery images, flyers, learning materials, donation files,
+volunteer profiles and puja inventory
 from the OneDrive owner's account into `web/public/website/` and deploy the default branch. It runs every hour
 and can also be started manually. It must first be merged to the default branch and configured as below;
 until then, the website does not read OneDrive automatically.
 
 The workflow mirrors the supported file types: **removing a file from OneDrive removes it from the website**
 on the next successful sync, including files originally copied manually into the corresponding folders. If
-any of the eight OneDrive folders is missing or inaccessible, the run fails without committing changes. Check
+any of the ten OneDrive folders is missing or inaccessible, the run fails without committing changes. Check
 the Actions run for failures. The workflow triggers a Vercel deployment after every successful run, even when
 files have not changed, so that a previous failed deployment can be retried.
 
@@ -77,7 +78,7 @@ files have not changed, so that a previous failed deployment can be retried.
    unrelated options. Sign in as the OneDrive owner and select their drive. Check the Microsoft consent screen
    before accepting: the read permission applies to the account's OneDrive, not just the `website` folder.
    The config file contains tokens; keep it private and do not commit it or share it in chat.
-3. Ensure the eight folders listed below exist directly under the OneDrive `website` folder, even if empty.
+3. Ensure the ten supported folders listed below exist directly under the OneDrive `website` folder, even if empty.
    Run `rclone --config "$HOME/mandir-website-rclone.conf" lsd "mandir:"` and browse the path as needed to
    determine the `website` folder's path relative to the drive root.
 4. In GitHub, open repository **Settings → Secrets and variables → Actions**. Add the entire dedicated rclone
@@ -154,12 +155,14 @@ hindi-curriculum/     Hindi lesson curriculum (PDF)
 hindi-basics-books/   Hindi Basics digital books (PDF)
 hindu-dharma-books/   Hindu Dharma digital books (PDF)
 donations/            donations.json and donation QR image (JPG, JPEG or PNG)
+volunteers/           volunteers.json and volunteer photos (JPG, JPEG or PNG)
+puja-inventory/       inventory.json and item images (JPG, JPEG or PNG)
 ```
 
 Only files directly inside those folders are displayed; subfolders and other formats are ignored. The gallery
 advances automatically unless the visitor prefers reduced motion, and includes controls to pause and navigate.
 
-The separate OneDrive `website` folder can also contain these additional categories:
+The OneDrive `website` folder may also contain `people/`, which is not currently synchronized:
 
 ```text
 Digital Mandir Triloki Dham/
@@ -177,15 +180,21 @@ Digital Mandir Triloki Dham/
     puja-inventory/       product images and inventory.json
 ```
 
-The `people`, `volunteers` and `puja-inventory` JSON files are not read by the site. Do not copy
-their example data to the public content folders. Donation files marked `"_example": true` are ignored.
+The `people` JSON file is not read by the site. Donation, volunteer and inventory files marked
+`"_example": true` are ignored by the page. Files in `public/website/` are still publicly accessible even
+when not displayed; do not put private information or unapproved photos there.
 
-`people.json` and `volunteers.json` should contain `items` with `name`, `photo` (file name), and `description`
-objects with `nl`, `en` and `hi` values. Publish pictures and descriptions only with each person's permission,
-including parental permission where appropriate. `inventory.json` should contain `items`
+`volunteers.json` contains `items` with `name`, `photo` (file name), and translated `description`.
+Publish pictures and descriptions only with each person's permission, including parental permission where
+appropriate. `inventory.json` contains `items`
 with `id`, translated `name` and `description`, `image` (file name), `price`, `currency` and `available`.
-A public folder should not be treated as a trusted payment or inventory authority without validation and an
-appropriate approval process. Do not put credentials, private contact details or unpublished material in the share.
+Each translation needs `nl`; `en` and `hi` are optional and fall back to Dutch. Images must be regular local
+JPG or PNG files in the same folder. Replace the example data and remove `_example` to display the cards;
+invalid entries or missing images fail the build. Unavailable items remain visible with an unavailable label.
+Prices and stock are informational and visitors are asked to confirm with the mandir. The website does not
+process orders or payments. Do not put credentials, private contact details or unpublished material in the share.
+The sync copies only `volunteers.json` and `inventory.json` by those names, plus supported images; missing
+source folders cause the entire sync to fail before any folder is changed.
 
 ### Publishing donation details and QR
 

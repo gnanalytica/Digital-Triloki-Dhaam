@@ -6,6 +6,7 @@ import { day, tr } from '@/lib/i18n';
 import { festivalsAt } from '@/lib/dates';
 import { useNow } from '@/lib/useNow';
 import type { Lang, Site, Tr } from '@/lib/types';
+import type { WebsiteVolunteer } from '@/lib/website-community';
 import { ContactForm } from '../ContactForm';
 import { G } from '../Gloss';
 import { LampSVG, Rangoli } from '../Ornament';
@@ -24,7 +25,7 @@ function useStored<V>(key: string, initial: V): [V, (v: V) => void] {
 }
 
 /** Taking part: report a mistake, offer help, help translate; the seva board for Navratri; light a diya. */
-export function Together({ lang, site, today }: { lang: Lang; site: Site; today: string }) {
+export function Together({ lang, site, today, volunteers }: { lang: Lang; site: Site; today: string; volunteers: WebsiteVolunteer[] }) {
   const T = tr(lang), now = useNow(today);
   const [seva, setSeva] = useStored<Record<string, boolean>>('seva', {});
   const [diyas, setDiyas] = useStored('diyas', 0);
@@ -35,6 +36,17 @@ export function Together({ lang, site, today }: { lang: Lang; site: Site; today:
       <div className="wrap">
         <h2>{T.t('join_h')}</h2>
         <p className="muted" style={{ marginTop: 12, fontSize: '1.15rem' }}><G lang={lang}>{T.t('join_p')}</G></p>
+        {volunteers.length > 0 && <div className="community-section">
+          <h3>{T.t('volunteers_h')}</h3>
+          <div className="community-cards">
+            {volunteers.map((volunteer) => <article className="community-card" key={`${volunteer.name}-${volunteer.photo}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={volunteer.photo} alt={volunteer.name} loading="lazy" />
+              <h4>{volunteer.name}</h4>
+              <p>{T.L(volunteer.description)}</p>
+            </article>)}
+          </div>
+        </div>}
         <div className="trio">
           <div>
             <h3>{T.t('join_fix_h')}</h3>
