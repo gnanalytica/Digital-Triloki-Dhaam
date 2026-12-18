@@ -1,0 +1,14 @@
+{
+  "_example": true,
+  "items": [
+    {
+      "name": "EXAMPLE volunteer",
+      "photo": "EXAMPLE-volunteer.jpg",
+      "description": {
+        "nl": "Voorbeeld van een beschrijving voor een vrijwilliger.",
+        "en": "Example of a volunteer description.",
+        "hi": "किसी स्वयंसेवक के परिचय का उदाहरण।"
+      }
+    }
+  ]
+}
