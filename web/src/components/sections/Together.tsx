@@ -65,34 +65,32 @@ export function Together({ lang, site, today }: { lang: Lang; site: Site; today:
         </div>
 
         <div className="duo">
-          <div>
-            {navratri && (
-              <>
-                <h3>{T.t('seva_h')}</h3>
-                <p><G lang={lang}>{T.t('seva_p')}</G></p>
-                <Ph T={T} className="seva-scroll">
-                  <table>
-                    <thead><tr><td />{TASKS.map((task) => <th key={task.nl} scope="col">{T.L(task)}</th>)}</tr></thead>
-                    <tbody>
-                      {Array.from({ length: navratri.nights! }, (_, i) => {
-                        const d = day(navratri.date); d.setDate(d.getDate() + i);
-                        return (
-                          <tr key={i}>
-                            <th scope="row">{T.fmt(d, { weekday: 'short', day: 'numeric', month: 'short' })}</th>
-                            {TASKS.map((_, n) => {
-                              const key = `${navratri.id}-${i}-${n}`, mine = !!seva[key];
-                              return <td key={n}><button type="button" className="seva-btn" aria-pressed={mine} onClick={() => setSeva({ ...seva, [key]: !mine })}>{T.t(mine ? 'seva_mine' : 'seva_join')}</button></td>;
-                            })}
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </Ph>
-                <p className="muted small">{T.t('seva_note')}</p>
-              </>
-            )}
-          </div>
+          {navratri && (
+            <div className="seva-board">
+              <h3>{T.t('seva_h')}</h3>
+              <p><G lang={lang}>{T.t('seva_p')}</G></p>
+              <Ph T={T} className="seva-scroll">
+                <table>
+                  <thead><tr><td />{TASKS.map((task) => <th key={task.nl} scope="col">{T.L(task)}</th>)}</tr></thead>
+                  <tbody>
+                    {Array.from({ length: navratri.nights! }, (_, i) => {
+                      const d = day(navratri.date); d.setDate(d.getDate() + i);
+                      return (
+                        <tr key={i}>
+                          <th scope="row">{T.fmt(d, { weekday: 'short', day: 'numeric', month: 'short' })}</th>
+                          {TASKS.map((_, n) => {
+                            const key = `${navratri.id}-${i}-${n}`, mine = !!seva[key];
+                            return <td key={n}><button type="button" className="seva-btn" aria-pressed={mine} onClick={() => setSeva({ ...seva, [key]: !mine })}>{T.t(mine ? 'seva_mine' : 'seva_join')}</button></td>;
+                          })}
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </Ph>
+              <p className="muted small">{T.t('seva_note')}</p>
+            </div>
+          )}
           <div>
             <h3>{T.t('diya_h')}</h3>
             <p>{T.t('diya_p')}</p>
@@ -104,11 +102,11 @@ export function Together({ lang, site, today }: { lang: Lang; site: Site; today:
           </div>
         </div>
 
-        <div className="voices">
-          <h3>{T.t('voices_h')}</h3>
-          <p>{T.t('voices_p')}</p>
-          {/* Nobody's words are invented: the slots stay empty until people tell their own story. */}
-          <div className="slots">{[1, 2, 3].map((n) => <div key={n} className="slot">{T.t('voices_empty')}</div>)}</div>
+        <div className="voices" id="sangam">
+          <h3>Sangam — {T.t('voices_h')}</h3>
+          <p>{T.t('sangam_desc')}</p>
+          <iframe className="sangam-video" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLYeHI8BWQAeo" title={T.t('sangam_playlist')} loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen />
+          <p><a href="https://www.youtube.com/playlist?list=PLYeHI8BWQAeo" target="_blank" rel="noopener">{T.t('sangam_playlist')}</a></p>
           <p><button type="button" className="btn" aria-expanded={voice} aria-controls="voice-form" onClick={() => setVoice(!voice)}>{T.t('voices_cta')}</button></p>
           <ContactForm lang={lang} kind="story" phone={site.temple.phone} email={site.temple.email} id="voice-form" hidden={!voice}>
             <label><span>{T.t('f_name')}</span><input type="text" name="name" required autoComplete="name" /></label>

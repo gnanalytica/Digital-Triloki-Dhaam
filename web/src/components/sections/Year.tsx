@@ -11,8 +11,9 @@ import { useNow } from '@/lib/useNow';
 import type { FestivalNow, KnowledgeItem, Lang, Site, Tr } from '@/lib/types';
 import { G } from '../Gloss';
 import { ContactForm, WhoFields } from '../ContactForm';
-import { Ph } from '../Ph';
 import { LampRow } from './Lamps';
+import { Flyers, PhotoGallery } from './WebsiteFiles';
+import type { WebsiteFile } from '@/lib/website-files';
 
 const ALIASES = heritage.aliases as Record<string, string[]>;
 const ALIAS_NOTE = heritage.aliasNote as Record<string, Tr>;
@@ -71,7 +72,7 @@ function Ring({ year, fests, next, chosen, now, T, onPick }: { year: number; fes
   );
 }
 
-export function Year({ lang, site, today }: { lang: Lang; site: Site; today: string }) {
+export function Year({ lang, site, today, gallery, flyers }: { lang: Lang; site: Site; today: string; gallery: WebsiteFile[]; flyers: WebsiteFile[] }) {
   const T = tr(lang), now = useNow(today), t0 = startOf(now);
   const fests = festivalsAt(site.festivals, now), next = fests.find((f) => !f.past);
   const [picked, setPicked] = useState<string | null>(null), [status, setStatus] = useState('');
@@ -149,11 +150,9 @@ export function Year({ lang, site, today }: { lang: Lang; site: Site; today: str
           <span><b>{T.t('moon_today')}:</b> {T.t('moon_names').split('|')[moon.index]}, {moon.lit}% {T.t('moon_lit')}</span>
           <span className="muted">{T.t('moon_note')}</span>
         </div>
-        <div className="gallery">
-          <h3>{T.t('gal_h')}: {T.L(chosen.name)}</h3>
-          <Ph T={T} className="frames">{[1, 2, 3, 4].map((n) => <div key={n} className="frame" />)}<p>{T.t('gal_ph')}</p></Ph>
-        </div>
         <p className="muted" style={{ marginTop: 28, maxWidth: '80ch', fontSize: '.98rem' }}>{T.t('festival_time_note')} {T.t('calendar_why')}</p>
+        {flyers.length > 0 && <Flyers files={flyers} lang={lang} />}
+        {gallery.length > 0 && <PhotoGallery files={gallery} lang={lang} />}
       </div>
     </section>
   );

@@ -199,7 +199,10 @@
   .card-media { padding: 0 0 18px; }
   .card-media small, .card-media h3 { padding-inline: 22px; }
   .card-media .video, .card-media iframe, .card-media .gram { margin-bottom: 14px; }
-  .card-media iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; }
+  .card-media iframe { width: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; display: block; }
+  .media-link { padding: 8px 22px 0; }
+  .media-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 22px 0; }
+  .media-controls button { border: 1px solid currentColor; background: transparent; color: inherit; padding: 6px 10px; cursor: pointer; font: inherit; }
   .card-media .gram span { margin-bottom: 0; }
   .feed-more { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 40px 0 8px; color: var(--muted); font-weight: 500; min-height: 96px; text-align: center; }
   .spin { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--haldi-soft); border-top-color: var(--sindoor); animation: spin .8s linear infinite; }
@@ -568,10 +571,10 @@
   #wensen h2 { --emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%237a1528' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19h24c0 5-5 8-12 8S4 24 4 19zM16 16c-3.5-3-1.5-6 0-10 1.5 4 3.5 7 0 10z'/%3E%3C/svg%3E"); }
   .murtis { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 36px; align-items: center; margin-top: 32px; }
   .murti-photo { min-width: 0; overflow-x: auto; border: 5px solid; border-image: linear-gradient(135deg, #8a5a00, #e9bd4f 22%, #fff3c4 40%, #d9a021 62%, #7a4e00) 1; background: #fff; }
-  .murti-map { position: relative; min-width: 720px; }
+  .murti-map { position: relative; width: 100%; }
   .murti-photo img { width: 100%; height: auto; }
   .spot { position: absolute; width: 38px; height: 38px; margin: -19px; border-radius: 50%; border: 2px solid #fff; background: var(--maroon); color: #fff; font: 600 1rem/1 var(--body); cursor: pointer; box-shadow: 0 0 0 0 rgba(255, 255, 255, .8); animation: ping 2.4s ease-out infinite; }
-  .murti-map .spot { width: 30px; height: 30px; margin: -15px; font-size: .85rem; }
+  .murti-map .spot { --marker-size: clamp(14px, 2.5vw, 30px); width: var(--marker-size); height: var(--marker-size); margin: calc(var(--marker-size) / -2); font-size: clamp(.55rem, 1vw, .85rem); }
   .spot[aria-pressed="true"] { background: var(--saffron); animation: none; transform: scale(1.15); }
   @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .75); } 70%, 100% { box-shadow: 0 0 0 14px rgba(255, 255, 255, 0); } }
   #murti-info .ph { background: #fff; padding: 26px; }
@@ -612,6 +615,15 @@
   .moon-line .muted { flex-basis: 100%; }
   .gallery { margin-top: 40px; }
   .gallery h3 { color: var(--maroon); margin-bottom: 18px; }
+  .website-gallery figure, .website-flyers figure { margin: 0; }
+  .website-gallery img { width: 100%; max-height: 600px; object-fit: contain; }
+  .website-gallery figcaption, .website-flyers figcaption { margin-top: 8px; }
+  .website-gallery-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+  .website-gallery-controls button { border: 1px solid currentColor; background: transparent; color: inherit; padding: 6px 10px; font: inherit; cursor: pointer; }
+  .website-resources { margin-top: 40px; }
+  .website-resources h3 { color: var(--maroon); margin-bottom: 14px; }
+  .website-flyers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px; }
+  .website-flyers img { width: 100%; max-height: 420px; object-fit: contain; }
   .frames { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 16px; background: rgba(255, 255, 255, .55); }
   .frame { aspect-ratio: 4 / 3; background: repeating-linear-gradient(45deg, #ffe9b0, #ffe9b0 12px, #fff3d2 12px, #fff3d2 24px); }
   .frames p { grid-column: 1 / -1; font-size: .96rem; }
@@ -907,7 +919,7 @@
   html.screen .page-links, html.screen .ph-tag, html.screen #wensen, html.screen #faq, html.screen #puja .frames { display: none !important; }
   /* Content the mandir has not supplied yet is not shown to an audience at all. */
   html.screen .ph, html.screen .gallery, html.screen .spot,
-  html.screen #binnen .lead, html.screen .duo > div:first-child, html.screen .voices, html.screen .concept { display: none !important; }
+  html.screen #binnen .lead, html.screen .seva-board, html.screen .voices, html.screen .concept { display: none !important; }
   html.screen .top-row { justify-content: center; }
   html.screen .brand { margin: 0; }
   html.screen .top .logo { height: 84px; }
@@ -919,12 +931,15 @@
 
   /* ---- after the mandir's first feedback (10 October 2026) ---- */
   .practical { grid-template-columns: 1fr 1fr 1.4fr; }
+  .shop { grid-template-columns: 1fr; }
   @media (max-width: 920px) { .practical { grid-template-columns: 1fr; } }
   .sb-note { margin-top: 12px; padding: 10px 14px; background: #fbefcf; border-left: 3px solid var(--saffron); font-size: .98rem; max-width: none; }
   .les-next { flex: none !important; color: var(--maroon); }
   #samen .trio form { margin-top: 14px; }
   #samen .voices { margin-top: 56px; padding-top: 40px; }
   #samen .voices h3 { color: var(--maroon); font-size: 1.7rem; margin-bottom: 8px; }
+  .sangam-video { display: block; width: min(100%, 720px); min-height: 200px; aspect-ratio: 16 / 9; border: 0; margin: 18px 0 8px; }
+  #sangam { scroll-margin-top: 210px; }
   .amounts { margin-top: 22px; }
   .amounts h3 { font-size: 1.2rem; margin-bottom: 10px; }
   .amount-row { display: flex; flex-wrap: wrap; gap: 8px; }

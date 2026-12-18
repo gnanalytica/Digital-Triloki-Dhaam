@@ -25,8 +25,8 @@ Rules the site keeps, taken from the repository's own:
 
 - A festival marked `verify: true` in the YAML is shown as "date to be confirmed", has no calendar button and is
   left out of the calendar file. An unconfirmed end date is not shown at all.
-- Content the mandir has not supplied yet (murti names, board members, recordings, photographs, the QR code) is
-  wrapped in `<Ph>` and visibly marked as a placeholder. Remove the wrapper when the real content is in.
+- Empty content the mandir has not supplied yet is not displayed. The local-only seva board is marked as a
+  placeholder because its selections are not shared with other visitors.
 - No testimonials, follower counts, ANBI claim, or invented devotional text. Funeral rites get a phone number.
 - Hindi, and the English of the recovered Dutch texts, are drafts that need a native speaker's and the pandit's check.
 
@@ -42,11 +42,165 @@ is assembled from the sections in `src/components/sections/`.
 The student corner in Lessons links to the Hindi lesson stories at `/[lang]/lessons/blog/[slug]`. Each article
 is a separate HTML fragment in `src/data/lesson-blogs/`, named for its slug. Card translations and the list of
 published slugs are in `src/lib/lesson-blogs.ts`; photos are in `public/assets/blogs/`. The stories are primarily
-in English; the surrounding navigation is translated.
+in English; the surrounding navigation and article titles and dates are translated. Existing multilingual
+material is preserved; the articles do not have automatic translation.
 
 The altar photo and the transparent logo are `public/assets/altar.jpg` and `public/assets/logo.png`. The altar
 markers and descriptions are in `src/data/extras.json`, in the left-to-right order supplied for the photograph;
 the descriptions should be checked by the pandit.
+
+## Publishing OneDrive files
+
+The `Sync OneDrive website files` GitHub Actions workflow can copy gallery images, flyers and learning materials
+from the OneDrive owner's account into `web/public/website/` and deploy the default branch. It runs every hour
+and can also be started manually. It must first be merged to the default branch and configured as below;
+until then, the website does not read OneDrive automatically.
+
+The workflow mirrors the supported file types: **removing a file from OneDrive removes it from the website**
+on the next successful sync, including files originally copied manually into the corresponding folders. If
+any of the seven OneDrive folders is missing or inaccessible, the run fails without committing changes. Check
+the Actions run for failures. The workflow triggers a Vercel deployment after every successful run, even when
+files have not changed, so that a previous failed deployment can be retried.
+
+### One-time sync setup
+
+1. Install [rclone](https://rclone.org/downloads/) on a computer with a browser. Create a dedicated config:
+   `rclone --config "$HOME/mandir-website-rclone.conf" config`. Create a remote named `mandir`, choose
+   **Microsoft OneDrive**, and leave the client ID and secret blank to use rclone's shared app.
+2. Select advanced configuration. At `access_scopes`, enter `Files.Read offline_access`; accept defaults for
+   unrelated options. Sign in as the OneDrive owner and select their drive. Check the Microsoft consent screen
+   before accepting: the read permission applies to the account's OneDrive, not just the `website` folder.
+   The config file contains tokens; keep it private and do not commit it or share it in chat.
+3. Ensure the seven folders listed below exist directly under the OneDrive `website` folder, even if empty.
+   Run `rclone --config "$HOME/mandir-website-rclone.conf" lsd "mandir:"` and browse the path as needed to
+   determine the `website` folder's path relative to the drive root.
+4. In GitHub, open repository **Settings → Secrets and variables → Actions**. Add the entire dedicated rclone
+   config file as the repository secret `ONEDRIVE_RCLONE_CONFIG`. Under **Variables**, add
+   `ONEDRIVE_WEBSITE_PATH` as that relative path, for example `Digital Mandir Triloki Dham/website`.
+5. Create a fine-grained GitHub personal access token restricted to this repository with **Secrets: read and
+   write** permission. Save it as the repository secret `SYNC_SECRETS_TOKEN`. The workflow uses it to update
+   the rclone config secret when Microsoft rotates its token. Renew the GitHub token before it expires; an
+   organization may require approval. Do not send the token in chat.
+6. In the Vercel project's **Settings → Git → Deploy Hooks**, create a hook for the repository's default
+   production branch. Store its URL as the repository secret `VERCEL_DEPLOY_HOOK`. Treat the URL as a secret.
+7. Enable Actions, merge the workflow to the default branch, then run **Actions → Sync OneDrive website files →
+   Run workflow** on that branch. Check that the run and Vercel deployment succeed. The workflow needs
+   permission to push to the default branch; branch protection or organization policy may block it. Resolve
+   that with the repository administrator rather than disabling protections blindly.
+
+Rclone uses a shared Microsoft app, so access can be revoked in the Microsoft account's app permissions.
+Microsoft or GitHub may revoke tokens; failures require reauthorization or updating the corresponding secret.
+GitHub schedules can be delayed or disabled, and the workflow is not a real-time feed.
+
+### Optional: register your own Microsoft Graph app
+
+The workflow above already accesses Microsoft Graph through rclone's shared app; it does **not** require your
+own app registration. The following steps prepare a separate app for a future direct Graph integration. The
+website does not yet have a direct Graph connector or a token-storage mechanism, so registering the app alone
+will not make the website sync.
+
+1. Make sure you have an Azure account and an Entra tenant where you are allowed to register applications.
+   Microsoft's [registration prerequisites](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app)
+   include an active Azure subscription and an appropriate role. Check the subscription terms before signing up.
+   If your Outlook account reports that it must be added as an external user, switch to a tenant where you have
+   access or ask that tenant's administrator for the required access and application-registration permission.
+2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/), select the appropriate tenant,
+   then open **Entra ID → App registrations → New registration**.
+3. Name the app, for example `Mandir OneDrive Reader`. Under **Supported account types**, choose **Personal
+   Microsoft accounts only** for the Outlook OneDrive account. Leave the redirect URI blank for device-code
+   authentication and select **Register**.
+4. On **Overview**, save the **Application (client) ID**. It identifies the app and is not a password.
+5. Open **API permissions → Add a permission → Microsoft Graph → Delegated permissions**. Add **Files.Read**.
+   This read permission covers the signed-in user's OneDrive, not only the `website` folder. Do not select
+   application permissions or write permissions for this read-only setup.
+6. Under **Authentication → Advanced settings**, set **Allow public client flows** to **Yes**, then save.
+   The planned device-code flow does not need a client secret or redirect URI. A future sign-in helper must
+   request `Files.Read offline_access` and have the OneDrive owner sign in and consent.
+7. A direct connector must still be implemented and configured to store and rotate refresh tokens securely,
+   handle reauthorization, and read the actual folder from the owner's drive. Keep tokens out of source control,
+   public files and chat. The `Files.Read` setup above assumes the owner signs in and reads their own drive;
+   accessing another person's shared folder may require different permissions.
+
+Standard OneDrive read calls are not listed among Microsoft's
+[metered Graph APIs](https://learn.microsoft.com/en-us/graph/metered-api-list), though usage limits and
+separate storage or hosting charges can apply. See also Microsoft's
+[device-code flow](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-device-code) and
+[folder-listing permissions](https://learn.microsoft.com/en-us/graph/api/driveitem-list-children?view=graph-rest-1.0).
+
+As an alternative, copy files into `web/public/website/` in this repository and commit, push and deploy
+manually. On GitHub, for example, open `web/public/website/flyers/`, select **Add file → Upload files**, upload
+the JPGs, and commit. Once automatic sync is enabled, its OneDrive folders become the source of truth.
+
+The website uses each filename without its extension as the title, exactly as written. For example,
+`Holi celebration.jpg` appears as “Holi celebration”. Rename files to change their titles. Titles are not
+automatically translated, and a filename alone does not provide structured event dates. Empty sections are
+hidden. All copied files become publicly accessible; publish only content you have permission to share.
+
+The supported folders under `web/public/website/` are:
+
+```text
+gallery/              gallery images (JPG, JPEG or PNG)
+flyers/               event and lesson flyers (JPG or JPEG)
+hindi-lessons/        Hindi lesson materials (PDF, JPG, JPEG or PNG)
+hindu-basics/         Hindu Basics materials (PDF, JPG, JPEG or PNG)
+hindi-curriculum/     Hindi lesson curriculum (PDF)
+hindi-basics-books/   Hindi Basics digital books (PDF)
+hindu-dharma-books/   Hindu Dharma digital books (PDF)
+```
+
+Only files directly inside those folders are displayed; subfolders and other formats are ignored. The gallery
+advances automatically unless the visitor prefers reduced motion, and includes controls to pause and navigate.
+
+The separate OneDrive `website` folder can also contain these planned categories:
+
+```text
+Digital Mandir Triloki Dham/
+  website/
+    gallery/              gallery images (JPG or PNG)
+    flyers/               event and lesson flyers (JPG images)
+    hindi-lessons/        Hindi lesson materials
+    hindu-basics/         Hindu Basics materials
+    hindi-curriculum/     Hindi lesson curriculum (PDF)
+    hindi-basics-books/   Hindi Basics digital books (PDF)
+    hindu-dharma-books/   Hindu Dharma digital books (PDF)
+    people/               photos (JPG or PNG) and people.json
+    volunteers/           photos (JPG or PNG) and volunteers.json
+    donations/            donation QR image and donations.json
+    puja-inventory/       product images and inventory.json
+```
+
+The `people`, `volunteers`, `donations` and `puja-inventory` JSON files are not read by the site. Do not copy
+their example data to the public content folders.
+
+`people.json` and `volunteers.json` should contain `items` with `name`, `photo` (file name), and `description`
+objects with `nl`, `en` and `hi` values. Publish pictures and descriptions only with each person's permission,
+including parental permission where appropriate. `donations.json` should contain `accountHolder`, `iban` and
+`qrImage` (file name), checked against the bank account before publishing. `inventory.json` should contain `items`
+with `id`, translated `name` and `description`, `image` (file name), `price`, `currency` and `available`.
+A public folder should not be treated as a trusted payment or inventory authority without validation and an
+appropriate approval process. Do not put credentials, private contact details or unpublished material in the share.
+
+Example `people.json` or `volunteers.json`:
+
+```json
+{"items":[{"name":"Name","photo":"photo.jpg","description":{"nl":"Beschrijving","en":"Description","hi":"परिचय"}}]}
+```
+
+Example `donations.json` and `inventory.json` (replace all example values with verified information):
+
+```json
+{"accountHolder":"Account holder","iban":"Verified IBAN","qrImage":"donation-qr.png"}
+```
+
+```json
+{"items":[{"id":"diya","name":{"nl":"Diya","en":"Diya","hi":"दीया"},"description":{"nl":"Beschrijving","en":"Description","hi":"विवरण"},"image":"diya.jpg","price":2.5,"currency":"EUR","available":true}]}
+```
+
+The YouTube and Instagram video selectors use the existing, manually maintained items in `src/data/site.json`;
+they are not automatic feeds. Embedding individual posts depends on the platform and the post's permissions.
+Automatic Instagram, TikTok and Facebook feeds require authorized platform API access; a public account or group
+link alone does not grant API permission. The Sangam player uses the supplied YouTube playlist link; playback and
+playlist availability must be checked from a network that can reach YouTube.
 
 Dates on a page (next service, next festival, lit lamps) are rendered on the server for "today in Amsterdam",
 refreshed hourly, and then follow the visitor's own clock in the browser.

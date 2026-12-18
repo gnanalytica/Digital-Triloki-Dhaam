@@ -4,7 +4,6 @@ import extras from '@/data/extras.json';
 import { tr } from '@/lib/i18n';
 import type { Lang, Site, Tr } from '@/lib/types';
 import { G } from '../Gloss';
-import { Ph } from '../Ph';
 
 // The murtis are listed in the order supplied for the altar photograph. The general descriptions need the pandit's
 // check, and the pandit will add a video for each.
@@ -72,7 +71,6 @@ export function Inside({ lang, site }: { lang: Lang; site: Site }) {
             <img src="/assets/raghav-panditji.jpg" alt="Pandit Raghav Narain" width={1200} height={1600} loading="lazy" />
             <div><h4>Pandit Raghav Narain</h4><p>{T.t('ppl_raghav_bio')}</p></div>
           </article>
-          {[1, 2, 3].map((n) => <Ph key={n} T={T} as="article" className="person"><div className="face" aria-hidden="true">?</div><p>{T.t('ppl_ph')}</p></Ph>)}
         </div>
 
         <h3 className="sub">{T.t('prac_h')}</h3>

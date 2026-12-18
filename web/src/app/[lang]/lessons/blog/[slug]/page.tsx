@@ -28,7 +28,10 @@ export default async function BlogPage({ params }: Props) {
       <div className="wrap">
         <Link className="blog-back" href={`/${lang}/lessons#student-corner`}>← {T.t('blog_back')}</Link>
         <p className="blog-language">{T.t('blog_language')}</p>
-        <article className="blog-content" lang="en" dangerouslySetInnerHTML={{ __html: content }} />
+        <article className="blog-content">
+          <header><h1>{T.L(blog.title)}</h1><div className="badge">{T.L(blog.date)}{blog.startTime && ` · ${T.t('from')} ${blog.startTime}`}</div></header>
+          <div lang="en" dangerouslySetInnerHTML={{ __html: content }} />
+        </article>
       </div>
     </main>
   );
