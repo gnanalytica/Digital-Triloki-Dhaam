@@ -1,10 +1,27 @@
 import strings from '@/data/strings.json';
 import type { Festival, Lang, Tr } from './types';
 
-export const BRAND_SLOGAN = 'The Sanatan Dharma Mandir of Eindhoven since 2002';
-
 // Copy that only exists on the real site (the mockups had no working forms).
 const EXTRA: Record<string, Tr> = {
+  brand_slogan: { nl: 'De Sanatan Dharma-mandir van Eindhoven sinds 2002', en: 'The Sanatan Dharma Mandir of Eindhoven since 2002', hi: '2002 से आइंडहोवन का सनातन धर्म मंदिर' },
+  nav_inside: { nl: 'De mandir', en: 'The mandir', hi: 'मंदिर' },
+  nav_puja: { nl: 'Puja-artikelen', en: 'Puja items', hi: 'पूजा सामग्री' },
+  nav_faq: { nl: 'Veelgestelde vragen', en: 'FAQ', hi: 'अक्सर पूछे जाने वाले प्रश्न' },
+  sangam_desc: { nl: 'Bekijk verhalen van toegewijden in onze YouTube-afspeellijst.', en: 'Watch devotees’ stories in our YouTube playlist.', hi: 'हमारी YouTube प्लेलिस्ट में भक्तों की कहानियाँ देखें।' },
+  sangam_playlist: { nl: 'Sangam-afspeellijst op YouTube', en: 'Sangam playlist on YouTube', hi: 'YouTube पर संगम प्लेलिस्ट' },
+  video_previous: { nl: 'Vorige video', en: 'Previous video', hi: 'पिछला वीडियो' },
+  video_next: { nl: 'Volgende video', en: 'Next video', hi: 'अगला वीडियो' },
+  photos_gallery: { nl: 'Fotogalerij', en: 'Photos Gallery', hi: 'फोटो गैलरी' },
+  photo_previous: { nl: 'Vorige foto', en: 'Previous photo', hi: 'पिछली फोटो' },
+  photo_next: { nl: 'Volgende foto', en: 'Next photo', hi: 'अगली फोटो' },
+  photo_pause: { nl: 'Pauzeer diavoorstelling', en: 'Pause slideshow', hi: 'स्लाइड शो रोकें' },
+  photo_play: { nl: 'Start diavoorstelling', en: 'Play slideshow', hi: 'स्लाइड शो चलाएँ' },
+  event_flyers: { nl: 'Flyers voor activiteiten', en: 'Event flyers', hi: 'कार्यक्रम के फ्लायर' },
+  hindi_materials: { nl: 'Materiaal voor Hindiles', en: 'Hindi lesson materials', hi: 'हिंदी पाठ सामग्री' },
+  hindu_materials: { nl: 'Hindu Basics-lesmateriaal', en: 'Hindu Basics materials', hi: 'हिंदू धर्म की मूल जानकारी' },
+  hindi_curriculum: { nl: 'Leerplan Hindiles', en: 'Hindi lesson curriculum', hi: 'हिंदी पाठ्यक्रम' },
+  hindi_books: { nl: 'Hindi Basics-boeken', en: 'Hindi Basics books', hi: 'हिंदी की शुरुआती पुस्तकें' },
+  hindu_books: { nl: 'Boeken over hindoeïsme', en: 'Hindu Dharma books', hi: 'हिंदू धर्म की पुस्तकें' },
   form_sending: { nl: 'Bezig met versturen…', en: 'Sending…', hi: 'भेजा जा रहा है…' },
   form_ok: { nl: 'Verstuurd. De mandir neemt contact met u op.', en: 'Sent. The mandir will be in touch.', hi: 'भेज दिया गया। मंदिर आपसे संपर्क करेगा।' },
   form_fail: { nl: 'Versturen is niet gelukt. Probeer het opnieuw, of bel of mail de mandir.', en: 'Sending failed. Please try again, or phone or e-mail the mandir.', hi: 'भेजा नहीं जा सका। कृपया फिर प्रयास करें, या मंदिर को फ़ोन या ईमेल करें।' },

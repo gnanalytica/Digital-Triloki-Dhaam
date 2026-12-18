@@ -6,7 +6,8 @@ import { useNow } from '@/lib/useNow';
 import type { KnowledgeItem, Lang, Tr } from '@/lib/types';
 import { G } from '../Gloss';
 import { Mandala } from '../Ornament';
-import { Ph } from '../Ph';
+import { FileLinks } from './WebsiteFiles';
+import type { WebsiteFile } from '@/lib/website-files';
 
 const ITEMS = knowledge.items as KnowledgeItem[];
 const CATS = knowledge.cats as { id: string; name: Tr }[];
@@ -18,7 +19,7 @@ function Verse({ item }: { item: KnowledgeItem }) {
 }
 
 /** Knowledge from the mandir's own archive: a mantra of the day, then mantras, aartis, scriptures, principles and festivals by subject. */
-export function Knowledge({ lang, today }: { lang: Lang; today: string }) {
+export function Knowledge({ lang, today, books }: { lang: Lang; today: string; books: WebsiteFile[] }) {
   const T = tr(lang), now = useNow(today);
   const [cat, setCat] = useState('mantra'), [copied, setCopied] = useState(false);
   // The same mantra for everybody on a given date.
@@ -42,7 +43,6 @@ export function Knowledge({ lang, today }: { lang: Lang; today: string }) {
             <div className="roman" lang="sa-Latn">{daily.roman}</div>
             {daily.body && <p>{T.L(daily.body)}</p>}
             <p style={{ marginTop: 18 }}><button type="button" className="btn btn-soft" onClick={copy}>{T.t(copied ? 'copied' : 'copy')}</button></p>
-            <Ph T={T} className="player"><button type="button" disabled aria-label={T.t('audio_ph')} /><div className="wave" aria-hidden="true">{Array.from({ length: 28 }, (_, n) => <i key={n} />)}</div><span>{T.t('audio_ph')}</span></Ph>
           </div>
         </div>
         <div className="chips" role="group">
@@ -58,6 +58,7 @@ export function Knowledge({ lang, today }: { lang: Lang; today: string }) {
             </article>
           ))}
         </div>
+        <FileLinks files={books} lang={lang} heading="hindu_books" />
       </div>
     </section>
   );

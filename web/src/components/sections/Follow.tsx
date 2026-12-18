@@ -5,7 +5,8 @@ import knowledge from '@/data/knowledge.json';
 import { festivalsAt } from '@/lib/dates';
 import { tr } from '@/lib/i18n';
 import { useNow } from '@/lib/useNow';
-import type { KnowledgeItem, Lang, Site } from '@/lib/types';
+import type { KnowledgeItem, Lang, Reel, Site, Video as SiteVideo } from '@/lib/types';
+import type { T as Tx } from '@/lib/i18n';
 import { Feathers } from '../Ornament';
 import { WhatsAppIcon } from './Small';
 
@@ -14,12 +15,30 @@ const KINDS = ['fest', 'verse', 'video', 'ig'] as const;
 type Kind = (typeof KINDS)[number];
 const BATCH = 6;
 
-/** A YouTube thumbnail that becomes the player when pressed, so nothing is loaded from YouTube until the visitor asks. */
-function Video({ id, label }: { id: string; label: string }) {
+/** Embeds are loaded only after the visitor selects play. */
+function MediaCarousel({ items, platform, T }: { items: { id: string; label: string }[]; platform: 'youtube' | 'instagram'; T: Tx }) {
+  const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
-  if (playing) return <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen title={label} />;
-  // eslint-disable-next-line @next/next/no-img-element
-  return <button className="video" aria-label={label} onClick={() => setPlaying(true)}><img loading="lazy" alt="" src={`/assets/yt-${id}.jpg`} /></button>;
+  const item = items[index];
+  const url = platform === 'youtube' ? `https://www.youtube.com/watch?v=${item.id}` : `https://www.instagram.com/reel/${item.id}/`;
+  const embed = platform === 'youtube' ? `https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1` : `${url}embed/`;
+  return (
+    <article className="card card-media">
+      {playing
+        ? <iframe key={item.id} src={embed} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen title={item.label} />
+        : <button type="button" className="video" aria-label={`${T.t('s_play')}: ${item.label}`} onClick={() => setPlaying(true)}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img loading="lazy" alt="" src={`/assets/${platform === 'youtube' ? 'yt' : 'ig'}-${item.id}.jpg`} />
+          </button>}
+      <small>{platform === 'youtube' ? 'YouTube' : 'Instagram'}</small><h3>{item.label}</h3>
+      <p className="media-link"><a href={url} target="_blank" rel="noopener">{platform === 'youtube' ? 'YouTube' : T.t('s_ig_open')}</a></p>
+      {items.length > 1 && <div className="media-controls">
+        <button type="button" onClick={() => setIndex((n) => (n + items.length - 1) % items.length)}>{T.t('video_previous')}</button>
+        <span aria-live="polite">{index + 1} / {items.length}</span>
+        <button type="button" onClick={() => setIndex((n) => (n + 1) % items.length)}>{T.t('video_next')}</button>
+      </div>}
+    </article>
+  );
 }
 
 /** Everything the mandir publishes, in one feed: festivals (what is coming first), mantras, videos and Instagram posts. */
@@ -43,21 +62,8 @@ export function Follow({ lang, site, today }: { lang: Lang; site: Site; today: s
         <div className={'verse' + (k.verse!.length < 3 ? ' one' : '')} lang="sa">{k.verse}</div><div className="roman" lang="sa-Latn">{k.roman}</div>
       </article>
     )),
-    video: site.videos.map((v) => (
-      <article key={v.id} className="card card-media"><Video id={v.id} label={`${T.t('s_play')}: ${T.L(v.title)}`} /><small>YouTube</small><h3>{T.L(v.title)}</h3></article>
-    )),
-    ig: site.reels.map((g) => {
-      const when = T.fmt(g.date, { day: 'numeric', month: 'long', year: 'numeric' });
-      return (
-        <article key={g.id} className="card card-media">
-          <a className="gram" target="_blank" rel="noopener" href={`https://www.instagram.com/reel/${g.id}/`} aria-label={`${T.t('s_ig_open')}: ${when}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <span><img loading="lazy" alt="" src={`/assets/ig-${g.id}.jpg`} /></span>
-          </a>
-          <small>Instagram</small><h3>{when}</h3>
-        </article>
-      );
-    }),
+    video: site.videos.length ? [<MediaCarousel key="youtube" platform="youtube" T={T} items={site.videos.map((v: SiteVideo) => ({ id: v.id, label: T.L(v.title) }))} />] : [],
+    ig: site.reels.length ? [<MediaCarousel key="instagram" platform="instagram" T={T} items={site.reels.map((g: Reel) => ({ id: g.id, label: T.fmt(g.date, { day: 'numeric', month: 'long', year: 'numeric' }) }))} />] : [],
   };
   // Mixed: one of each kind in turn until every kind runs out. It never repeats or pads itself to look endless.
   let items: React.ReactNode[] = [];

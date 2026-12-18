@@ -12,6 +12,7 @@ import { Faq, Mural, Puja } from '@/components/sections/Small';
 import { Together } from '@/components/sections/Together';
 import { Year } from '@/components/sections/Year';
 import { pageContext, type PageProps } from '@/lib/page';
+import { getWebsiteFiles } from '@/lib/website-files';
 
 // Dates on the page (next service, next festival, lit lamps) are refreshed hourly on the server and live in the browser.
 export const revalidate = 3600;
@@ -20,6 +21,7 @@ export const revalidate = 3600;
 export default async function Home(props: PageProps) {
   const { lang, site, today } = await pageContext(props);
   const all = { lang, site, today };
+  const files = getWebsiteFiles();
   return (
     <main id="main">
       <Hero lang={lang} />
@@ -28,9 +30,9 @@ export default async function Home(props: PageProps) {
       <RouteTabs {...all} />
       <Inside lang={lang} site={site} />
       <Mural image="altar" />
-      <Year {...all} />
-      <Knowledge lang={lang} today={today} />
-      <Lessons lang={lang} site={site} />
+      <Year {...all} gallery={files.gallery} flyers={files.flyers} />
+      <Knowledge lang={lang} today={today} books={files['hindu-dharma-books']} />
+      <Lessons lang={lang} site={site} files={files} />
       <Mural image="shiva" variant="b" />
       <Together {...all} />
       <Follow {...all} />

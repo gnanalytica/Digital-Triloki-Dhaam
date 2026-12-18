@@ -30,7 +30,7 @@ const LEGACY: Record<string, string[]> = {
 const config: NextConfig = {
   // content/ lives one level up, beside this app; it is read at build time by src/lib/content.ts.
   outputFileTracingRoot: new URL('..', import.meta.url).pathname,
-  outputFileTracingIncludes: { '/*/lessons/blog/*': ['./src/data/lesson-blogs/*.html'] },
+  outputFileTracingIncludes: { '/*': ['./public/website/**/*'], '/*/lessons/blog/*': ['./src/data/lesson-blogs/*.html'] },
   async redirects() {
     return [
       // Dutch is the default language (content/temple.yml -> web.default_language).

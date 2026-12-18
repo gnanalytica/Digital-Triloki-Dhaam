@@ -2,11 +2,16 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { BRAND_SLOGAN, tr } from '@/lib/i18n';
+import { tr } from '@/lib/i18n';
 import { PAGES } from '@/lib/pages';
 import { LANGS, type Lang, type Site } from '@/lib/types';
 
 const NAMES: Record<Lang, string> = { nl: 'Nederlands', en: 'English', hi: 'हिंदी' };
+const NAV_ITEMS: { anchor: string; label: string; slug?: string }[] = [
+  PAGES[0], { anchor: 'binnen', label: 'nav_inside' }, PAGES[1], PAGES[2], PAGES[3], PAGES[4],
+  { anchor: 'sangam', label: 'voices_h' }, PAGES[5], { anchor: 'puja', label: 'nav_puja' },
+  { anchor: 'faq', label: 'nav_faq' }, PAGES[6],
+];
 
 export function Header({ lang, site }: { lang: Lang; site: Site }) {
   const T = tr(lang), path = usePathname() || `/${lang}`;
@@ -46,7 +51,7 @@ export function Header({ lang, site }: { lang: Lang; site: Site }) {
     const spy = new IntersectionObserver((entries) => {
       for (const en of entries) if (en.isIntersecting) setHere(en.target.id);
     }, { rootMargin: '-45% 0px -50% 0px' });
-    for (const p of PAGES) { const el = document.getElementById(p.anchor); if (el) spy.observe(el); }
+    for (const p of NAV_ITEMS) { const el = document.getElementById(p.anchor); if (el) spy.observe(el); }
     return () => spy.disconnect();
   }, [home, path]);
 
@@ -70,12 +75,12 @@ export function Header({ lang, site }: { lang: Lang; site: Site }) {
               <img src="/assets/logo.png" alt={site.temple.name} width={1024} height={1024} />
               <span className="shine" aria-hidden="true" />
             </span>
-            <span className="brand-slogan" lang="en">{BRAND_SLOGAN}</span>
+            <span className="brand-slogan" lang={lang}>{T.t('brand_slogan')}</span>
           </Link>
           <nav className="nav" aria-label="Main">
             <Link href={`/${lang}`} aria-current={home && !here ? 'page' : undefined} onClick={(ev) => { if (!home) return; ev.preventDefault(); window.history.replaceState(null, '', `/${lang}`); window.scrollTo({ top: 0 }); }}>{T.t('nav_home')}</Link>
-            {PAGES.map((p) => (
-              <Link key={p.slug} href={`/${lang}#${p.anchor}`} onClick={(ev) => jump(ev, p.anchor)} aria-current={(home ? here === p.anchor : rest === `/${p.slug}`) ? 'page' : undefined}>{T.t(p.label)}</Link>
+            {NAV_ITEMS.map((p) => (
+              <Link key={p.anchor} href={`/${lang}#${p.anchor}`} onClick={(ev) => jump(ev, p.anchor)} aria-current={(home ? here === p.anchor : p.slug && rest === `/${p.slug}`) ? 'page' : undefined}>{p.anchor === 'sangam' ? 'Sangam' : T.t(p.label)}</Link>
             ))}
           </nav>
           <div className="icons">

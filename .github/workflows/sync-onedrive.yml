@@ -1,0 +1,113 @@
+name: Sync OneDrive website files
+
+on:
+  schedule:
+    - cron: '15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: onedrive-website-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check required configuration
+        env:
+          ONEDRIVE_CONFIG: ${{ secrets.ONEDRIVE_RCLONE_CONFIG }}
+          ROTATION_TOKEN: ${{ secrets.SYNC_SECRETS_TOKEN }}
+          DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+          WEBSITE_PATH: ${{ vars.ONEDRIVE_WEBSITE_PATH }}
+        run: |
+          set -euo pipefail
+          for name in ONEDRIVE_CONFIG ROTATION_TOKEN DEPLOY_HOOK WEBSITE_PATH; do
+            if [ -z "$(printenv "$name")" ]; then
+              echo "::error::$name is not configured"
+              exit 1
+            fi
+          done
+          case "$WEBSITE_PATH" in
+            /*|.|..) echo "::error::ONEDRIVE_WEBSITE_PATH must be a relative folder path"; exit 1 ;;
+          esac
+
+      - name: Check out default branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Install pinned rclone
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --silent --show-error --retry 3 \
+            https://github.com/rclone/rclone/releases/download/v1.76.1/rclone-v1.76.1-linux-amd64.zip \
+            --output rclone.zip
+          echo '76e009a1d5d9325eeec3f9e0f6140c48f7b06a8cc66cec4d8ce8f1024ffa6c31  rclone.zip' | sha256sum --check
+          unzip -q rclone.zip rclone-v1.76.1-linux-amd64/rclone
+          echo "$RUNNER_TEMP/rclone-v1.76.1-linux-amd64" >> "$GITHUB_PATH"
+
+      - name: Configure OneDrive
+        id: configure
+        env:
+          ONEDRIVE_CONFIG: ${{ secrets.ONEDRIVE_RCLONE_CONFIG }}
+          RCLONE_CONFIG: ${{ runner.temp }}/mandir-rclone.conf
+        run: |
+          set -euo pipefail
+          umask 077
+          printf '%s\n' "$ONEDRIVE_CONFIG" > "$RCLONE_CONFIG"
+          rclone config dump | node -e '
+            const fs = require("node:fs");
+            let config;
+            try { config = JSON.parse(fs.readFileSync(0, "utf8")); }
+            catch { console.error("::error::Invalid rclone configuration"); process.exit(1); }
+            const remote = config.mandir;
+            const scopes = typeof remote?.access_scopes === "string" ? remote.access_scopes.trim().split(/\s+/) : [];
+            if (Object.keys(config).length !== 1 || remote?.type !== "onedrive" ||
+                scopes.length !== 2 || !scopes.includes("Files.Read") || !scopes.includes("offline_access")) {
+              console.error("::error::Use a dedicated mandir OneDrive remote with Files.Read offline_access scopes");
+              process.exit(1);
+            }
+          '
+
+      - name: Synchronize supported files
+        env:
+          WEBSITE_PATH: ${{ vars.ONEDRIVE_WEBSITE_PATH }}
+          RCLONE_CONFIG: ${{ runner.temp }}/mandir-rclone.conf
+        run: |
+          set -euo pipefail
+          export SOURCE_ROOT="mandir:$WEBSITE_PATH"
+          export DESTINATION_ROOT="$GITHUB_WORKSPACE/web/public/website"
+          bash web/scripts/sync-onedrive.sh
+
+      - name: Save refreshed Microsoft token
+        if: always() && steps.configure.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_SECRETS_TOKEN }}
+          RCLONE_CONFIG: ${{ runner.temp }}/mandir-rclone.conf
+        run: gh secret set ONEDRIVE_RCLONE_CONFIG --repo "$GITHUB_REPOSITORY" < "$RCLONE_CONFIG"
+
+      - name: Commit and push updates
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          git add -- web/public/website
+          if git diff --cached --quiet; then
+            echo 'No file changes.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Sync website files from OneDrive' -m 'Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>'
+          git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"
+
+      - name: Trigger Vercel deployment
+        env:
+          DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: curl --fail --silent --show-error --retry 3 --request POST --output /dev/null "$DEPLOY_HOOK"

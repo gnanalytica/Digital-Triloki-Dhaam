@@ -1,7 +1,7 @@
 'use client';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { BRAND_SLOGAN, tr } from '@/lib/i18n';
+import { tr } from '@/lib/i18n';
 import { LANGS, type Lang, type Site } from '@/lib/types';
 
 /**
@@ -92,7 +92,7 @@ export function ScreenMode({ lang, site }: { lang: Lang; site: Site }) {
       <div className="screen-end">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/assets/logo.png" alt="" />
-        <span className="brand-slogan" lang="en">{BRAND_SLOGAN}</span>
+        <span className="brand-slogan" lang={lang}>{T.t('brand_slogan')}</span>
         <h2>{T.t('con_h')}</h2>
         <p>{T.t('screen_scan')}</p>
         <div className="screen-codes">

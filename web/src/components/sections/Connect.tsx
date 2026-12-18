@@ -1,6 +1,5 @@
 import { tr } from '@/lib/i18n';
 import type { Lang, Site } from '@/lib/types';
-import { Ph } from '../Ph';
 import { whatsappURL } from './Small';
 
 /**
@@ -31,9 +30,6 @@ export function Connect({ lang, site }: { lang: Lang; site: Site }) {
               <a className={'btn' + (c.icon === 'wa-color' ? ' btn-wa' : '')} target="_blank" rel="noopener" href={c.url}>{c.cta}</a>
               {c.call && <a className="channel-call" href={`tel:${c.call}`}>{T.t('cta_call')} {c.handle}</a>}
             </article>
-          ))}
-          {[...(x.whatsappGroup ? [] : [T.t('con_group')]), ...(x.tiktok ? [] : ['TikTok'])].map((name) => (
-            <Ph key={name} T={T} as="article" className="channel"><div className="channel-head"><div><h3>{name}</h3><p>{T.t('con_soon')}</p></div></div></Ph>
           ))}
         </div>
       </div>
