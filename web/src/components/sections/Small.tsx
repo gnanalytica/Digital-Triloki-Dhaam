@@ -34,7 +34,7 @@ export function Puja({ lang, site, items }: { lang: Lang; site: Site; items: Web
             <WhatsApp site={site} T={T} text={T.t('shop_msg')} label={T.t('shop_btn')} />
             <p className="muted" style={{ marginTop: 10 }}>{T.t('shop_or')} <a href={`tel:${site.temple.tel}`}>{site.temple.phone}</a>{site.temple.tel2 && <> {T.t('wa_also')} <a href={`tel:${site.temple.tel2}`}>{site.temple.phone2}</a></>}</p>
           </div>
-          {items.length > 0 && <div className="community-section">
+          {items.length > 0 ? <div className="community-section">
             <p>{T.t('puja_check')}</p>
             <div className="community-cards">
               {items.map((item) => <article className="community-card" key={item.id}>
@@ -45,7 +45,7 @@ export function Puja({ lang, site, items }: { lang: Lang; site: Site; items: Web
                 <p><strong>{new Intl.NumberFormat(LOCALE[lang], { style: 'currency', currency: item.currency }).format(item.price)}</strong> · {T.t(item.available ? 'puja_available' : 'puja_unavailable')}</p>
               </article>)}
             </div>
-          </div>}
+          </div> : <p className="muted">{T.t('puja_empty')}</p>}
         </div>
       </div>
     </section>

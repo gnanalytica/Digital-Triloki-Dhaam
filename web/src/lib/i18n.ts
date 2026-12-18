@@ -4,6 +4,7 @@ import type { Festival, Lang, Tr } from './types';
 // Copy that only exists on the real site (the mockups had no working forms).
 const EXTRA: Record<string, Tr> = {
   brand_slogan: { nl: 'De Sanatan Dharma mandir van Eindhoven sinds 2002', en: 'The Sanatan Dharma Mandir of Eindhoven since 2002', hi: '2002 से आइंडहोवन का सनातन धर्म मंदिर' },
+  nav_main: { nl: 'Hoofdnavigatie', en: 'Main navigation', hi: 'मुख्य नेविगेशन' },
   nav_inside: { nl: 'De mandir', en: 'The mandir', hi: 'मंदिर' },
   nav_puja: { nl: 'Puja-artikelen', en: 'Puja items', hi: 'पूजा सामग्री' },
   nav_faq: { nl: 'Veelgestelde vragen', en: 'FAQ', hi: 'अक्सर पूछे जाने वाले प्रश्न' },
@@ -31,9 +32,11 @@ const EXTRA: Record<string, Tr> = {
   knowledge_corner: { nl: 'Kennishoek', en: 'Knowledge Corner', hi: 'ज्ञान कोना' },
   resource_open: { nl: 'Open het bestand', en: 'Open resource', hi: 'सामग्री खोलें' },
   volunteers_h: { nl: 'Onze vrijwilligers', en: 'Our volunteers', hi: 'हमारे स्वयंसेवक' },
+  volunteers_empty: { nl: 'Vrijwilligersprofielen verschijnen hier zodra ze met toestemming zijn gedeeld.', en: 'Volunteer profiles will appear here when shared with permission.', hi: 'सहमति से साझा किए जाने पर स्वयंसेवकों का परिचय यहाँ दिखाई देगा।' },
   puja_available: { nl: 'Beschikbaar', en: 'Available', hi: 'उपलब्ध' },
   puja_unavailable: { nl: 'Niet beschikbaar', en: 'Unavailable', hi: 'उपलब्ध नहीं' },
   puja_check: { nl: 'Vraag de mandir naar de actuele prijs en beschikbaarheid.', en: 'Please check current price and availability with the mandir.', hi: 'वर्तमान मूल्य और उपलब्धता के लिए मंदिर से संपर्क करें।' },
+  puja_empty: { nl: 'Er zijn nog geen artikelen gepubliceerd. Neem contact op met de mandir voor het actuele aanbod.', en: 'No items have been published yet. Please contact the mandir for the current selection.', hi: 'अभी कोई सामग्री प्रकाशित नहीं हुई है। उपलब्ध सामग्री के लिए मंदिर से संपर्क करें।' },
   donation_qr: { nl: 'QR-code voor donaties', en: 'Donation QR code', hi: 'दान के लिए क्यूआर कोड' },
   form_sending: { nl: 'Bezig met versturen…', en: 'Sending…', hi: 'भेजा जा रहा है…' },
   form_ok: { nl: 'Verstuurd. De mandir neemt contact met u op.', en: 'Sent. The mandir will be in touch.', hi: 'भेज दिया गया। मंदिर आपसे संपर्क करेगा।' },
