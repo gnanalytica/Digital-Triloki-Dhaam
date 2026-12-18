@@ -16,7 +16,7 @@ npm run dev
 
 | What | Where | Notes |
 | --- | --- | --- |
-| Facts: address, phone, e-mail, IBAN, service times, festival dates | `../content/*.yml` | Read at build time by `src/lib/content.ts`. If a fact is wrong, fix the YAML, never the site. |
+| Facts: address, phone, e-mail, default IBAN, service times, festival dates | `../content/*.yml` | Read at build time by `src/lib/content.ts`. A donation file can override the default account. |
 | Wording and translations | `src/data/*.json` | Standardised spellings, Hindi, notes, the knowledge section, heritage, FAQ. Imported once from the mockups by `npm run import-mockup-data`; edit the JSON directly from now on. |
 | Interface strings | `src/data/strings.json`, plus a few in `src/lib/i18n.ts` | One key, three languages. |
 | Design | `src/app/globals.css`, `src/components/Ornament.tsx` | The theme's stylesheet and its drawn ornament. |
@@ -39,11 +39,17 @@ its own, for sharing and for search engines: `/visit` · `/festivals` · `/knowl
 `/connect` (all channels with QR codes) · `/donate`, plus `/calendar.ics` (the year as a calendar file). The list is in `src/lib/pages.ts`; everything
 is assembled from the sections in `src/components/sections/`.
 
+Sangam plays the video IDs listed in `src/lib/sangam-videos.ts` in order and loops back to the first video.
+Update that list when the playlist changes. YouTube must allow each video to be embedded; the viewer can skip
+an unavailable video with the next or previous button.
+
 The student corner in Lessons links to the Hindi lesson stories at `/[lang]/lessons/blog/[slug]`. Each article
 is a separate HTML fragment in `src/data/lesson-blogs/`, named for its slug. Card translations and the list of
-published slugs are in `src/lib/lesson-blogs.ts`; photos are in `public/assets/blogs/`. The stories are primarily
-in English; the surrounding navigation and article titles and dates are translated. Existing multilingual
-material is preserved; the articles do not have automatic translation.
+published slugs are in `src/lib/lesson-blogs.ts`; photos are in `public/assets/blogs/`. The articles use
+manually authored Dutch and Hindi translations in `src/lib/blog-translations.ts`. Existing multilingual
+tables and passages are preserved. When editing an English fragment, update its matching translation entries;
+a missing source entry fails rather than silently displaying stale text. Have translations reviewed by a
+native speaker and the pandit.
 
 The altar photo and the transparent logo are `public/assets/altar.jpg` and `public/assets/logo.png`. The altar
 markers and descriptions are in `src/data/extras.json`, in the left-to-right order supplied for the photograph;
@@ -51,14 +57,14 @@ the descriptions should be checked by the pandit.
 
 ## Publishing OneDrive files
 
-The `Sync OneDrive website files` GitHub Actions workflow can copy gallery images, flyers and learning materials
+The `Sync OneDrive website files` GitHub Actions workflow can copy gallery images, flyers, learning materials and donation files
 from the OneDrive owner's account into `web/public/website/` and deploy the default branch. It runs every hour
 and can also be started manually. It must first be merged to the default branch and configured as below;
 until then, the website does not read OneDrive automatically.
 
 The workflow mirrors the supported file types: **removing a file from OneDrive removes it from the website**
 on the next successful sync, including files originally copied manually into the corresponding folders. If
-any of the seven OneDrive folders is missing or inaccessible, the run fails without committing changes. Check
+any of the eight OneDrive folders is missing or inaccessible, the run fails without committing changes. Check
 the Actions run for failures. The workflow triggers a Vercel deployment after every successful run, even when
 files have not changed, so that a previous failed deployment can be retried.
 
@@ -71,7 +77,7 @@ files have not changed, so that a previous failed deployment can be retried.
    unrelated options. Sign in as the OneDrive owner and select their drive. Check the Microsoft consent screen
    before accepting: the read permission applies to the account's OneDrive, not just the `website` folder.
    The config file contains tokens; keep it private and do not commit it or share it in chat.
-3. Ensure the seven folders listed below exist directly under the OneDrive `website` folder, even if empty.
+3. Ensure the eight folders listed below exist directly under the OneDrive `website` folder, even if empty.
    Run `rclone --config "$HOME/mandir-website-rclone.conf" lsd "mandir:"` and browse the path as needed to
    determine the `website` folder's path relative to the drive root.
 4. In GitHub, open repository **Settings → Secrets and variables → Actions**. Add the entire dedicated rclone
@@ -131,8 +137,9 @@ As an alternative, copy files into `web/public/website/` in this repository and 
 manually. On GitHub, for example, open `web/public/website/flyers/`, select **Add file → Upload files**, upload
 the JPGs, and commit. Once automatic sync is enabled, its OneDrive folders become the source of truth.
 
-The website uses each filename without its extension as the title, exactly as written. For example,
-`Holi celebration.jpg` appears as “Holi celebration”. Rename files to change their titles. Titles are not
+The website uses each filename without its extension as the title. For example,
+`Holi celebration.jpg` appears as “Holi celebration”; learning-resource cards replace underscores with spaces.
+Rename files to change their titles. Titles are not
 automatically translated, and a filename alone does not provide structured event dates. Empty sections are
 hidden. All copied files become publicly accessible; publish only content you have permission to share.
 
@@ -146,12 +153,13 @@ hindu-basics/         Hindu Basics materials (PDF, JPG, JPEG or PNG)
 hindi-curriculum/     Hindi lesson curriculum (PDF)
 hindi-basics-books/   Hindi Basics digital books (PDF)
 hindu-dharma-books/   Hindu Dharma digital books (PDF)
+donations/            donations.json and donation QR image (JPG, JPEG or PNG)
 ```
 
 Only files directly inside those folders are displayed; subfolders and other formats are ignored. The gallery
 advances automatically unless the visitor prefers reduced motion, and includes controls to pause and navigate.
 
-The separate OneDrive `website` folder can also contain these planned categories:
+The separate OneDrive `website` folder can also contain these additional categories:
 
 ```text
 Digital Mandir Triloki Dham/
@@ -169,16 +177,28 @@ Digital Mandir Triloki Dham/
     puja-inventory/       product images and inventory.json
 ```
 
-The `people`, `volunteers`, `donations` and `puja-inventory` JSON files are not read by the site. Do not copy
-their example data to the public content folders.
+The `people`, `volunteers` and `puja-inventory` JSON files are not read by the site. Do not copy
+their example data to the public content folders. Donation files marked `"_example": true` are ignored.
 
 `people.json` and `volunteers.json` should contain `items` with `name`, `photo` (file name), and `description`
 objects with `nl`, `en` and `hi` values. Publish pictures and descriptions only with each person's permission,
-including parental permission where appropriate. `donations.json` should contain `accountHolder`, `iban` and
-`qrImage` (file name), checked against the bank account before publishing. `inventory.json` should contain `items`
+including parental permission where appropriate. `inventory.json` should contain `items`
 with `id`, translated `name` and `description`, `image` (file name), `price`, `currency` and `available`.
 A public folder should not be treated as a trusted payment or inventory authority without validation and an
 appropriate approval process. Do not put credentials, private contact details or unpublished material in the share.
+
+### Publishing donation details and QR
+
+The donation folder is mirrored hourly. Its `donations.json` must contain `accountHolder`, `iban`, and the
+local `qrImage` filename. Remove `_example` only after replacing example data. The image must be a regular
+PNG or JPG file and the IBAN must have a valid checksum.
+If there is no donation JSON, or it is marked as an example, the existing YAML bank details remain visible;
+a `donation-qr.png` in the same folder is displayed with them automatically.
+
+No separate approval or hash is required. Manually uploaded files become visible after committing, pushing
+and deploying; OneDrive changes appear after the next successful hourly sync and deployment. Before uploading,
+scan the QR with a banking app and check its recipient and IBAN: the website cannot verify what the image
+contains. Invalid JSON, an invalid IBAN or a missing QR fails the build.
 
 Example `people.json` or `volunteers.json`:
 
@@ -198,6 +218,29 @@ Example `donations.json` and `inventory.json` (replace all example values with v
 
 The YouTube and Instagram video selectors use the existing, manually maintained items in `src/data/site.json`;
 they are not automatic feeds. Embedding individual posts depends on the platform and the post's permissions.
+
+## Daily panchang
+
+The festival section links to Drik Panchang for the daily panchang. Visitors should select Eindhoven and check
+the date there; the external site controls its own location, content and availability.
+
+### On-site calculation candidates
+
+[panchanga](https://github.com/SODIYAL/panchanga) is an MIT-licensed TypeScript candidate using the
+MIT-licensed Astronomy Engine. It documents sunrise-based tithi, nakshatra, yoga and karana for specified
+coordinates and IANA time zones, including DST. Its current release is pre-1.0; its own documentation lists
+known festival-date limitations. It is not installed or displayed: package access returned HTTP 403, and
+its Eindhoven results have not been independently checked. An integration needs Eindhoven coordinates,
+`Europe/Amsterdam`, the documented Lahiri/Smarta conventions and comparison against trusted Eindhoven
+timings, including DST transitions.
+
+The alternative [Drik Panchanga](https://github.com/bdsatish/drik-panchanga) is
+[AGPL-3.0-or-later](https://github.com/bdsatish/drik-panchanga/blob/master/LICENSE).
+[Swiss Ephemeris](https://github.com/aloistr/swisseph/blob/master/LICENSE), which it uses, has AGPL and
+professional-license options. A Swiss Ephemeris professional license alone does not remove Drik Panchanga's
+AGPL obligations. Review the licenses and deployment architecture before using either in a public service;
+this is not legal advice. No panchang is currently calculated on this site, and the site's approximate moon phase is not a
+substitute.
 Automatic Instagram, TikTok and Facebook feeds require authorized platform API access; a public account or group
 link alone does not grant API permission. The Sangam player uses the supplied YouTube playlist link; playback and
 playlist availability must be checked from a network that can reach YouTube.

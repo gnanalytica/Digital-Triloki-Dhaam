@@ -9,6 +9,7 @@ import { ScreenMode } from '@/components/ScreenMode';
 import { ScrollFlow } from '@/components/ScrollFlow';
 import { getSite } from '@/lib/content';
 import { tr } from '@/lib/i18n';
+import { getWebsiteFiles } from '@/lib/website-files';
 import { LANGS, isLang } from '@/lib/types';
 import '../globals.css';
 
@@ -43,7 +44,7 @@ export default async function Layout({ children, params }: { children: React.Rea
       <body>
         <a className="skip" href="#main">{T.t('skip')}</a>
         <Sprite />
-        <Header lang={lang} site={site} />
+        <Header lang={lang} site={site} hasGallery={getWebsiteFiles().gallery.length > 0} />
         {children}
         <Footer lang={lang} site={site} />
         <ScrollFlow />

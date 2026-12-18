@@ -3,15 +3,17 @@ import { useState } from 'react';
 import { tr } from '@/lib/i18n';
 import type { Lang, Site } from '@/lib/types';
 import { Rangoli } from '../Ornament';
+import type { WebsiteDonation } from '@/lib/website-donations';
 
 /** Giving: the IBAN and account holder from content/temple.yml. No ANBI claim is made until the board confirms the status. */
-export function Donate({ lang, site }: { lang: Lang; site: Site }) {
+export function Donate({ lang, site, donation }: { lang: Lang; site: Site; donation: WebsiteDonation | null }) {
   const T = tr(lang), [copied, setCopied] = useState(false);
   const [amount, setAmount] = useState<number | null>(null), [other, setOther] = useState(false);
   const link = site.temple.donateLink;
+  const details = donation ?? site.temple;
   function copy() {
     const done = () => setCopied(true);
-    if (navigator.clipboard) navigator.clipboard.writeText(site.temple.ibanRaw).then(done, done); else done();
+    if (navigator.clipboard) navigator.clipboard.writeText(details.ibanRaw).then(done, done); else done();
   }
   return (
     <section className="band band-give" id="doneren">
@@ -22,8 +24,9 @@ export function Donate({ lang, site }: { lang: Lang; site: Site }) {
           <p style={{ marginTop: 14 }}>{T.t('donate_p')}</p>
         </div>
         <div>
-          <div className="iban">{site.temple.iban}</div>
-          <p>{T.t('donate_holder')}: {site.temple.holder}</p>
+          <div className="iban">{details.iban}</div>
+          <p>{T.t('donate_holder')}: {details.holder}</p>
+          {donation && <img className="donation-qr" src={donation.qrImage} alt={T.t('donation_qr')} />}
           <p style={{ marginTop: 16 }}><button className="btn" onClick={copy}>{T.t(copied ? 'donate_copied' : 'donate_copy')}</button></p>
           {site.temple.amounts.length > 0 && (
             <div className="amounts">

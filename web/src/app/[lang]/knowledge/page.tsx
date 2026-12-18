@@ -1,5 +1,6 @@
 import { Knowledge } from '@/components/sections/Knowledge';
 import { Lessons } from '@/components/sections/Lessons';
+import { ResourceCorner } from '@/components/sections/WebsiteFiles';
 import { pageContext, titled, type PageProps } from '@/lib/page';
 import { getWebsiteFiles } from '@/lib/website-files';
 
@@ -11,8 +12,9 @@ export default async function Page(props: PageProps) {
   const files = getWebsiteFiles();
   return (
     <main id="main">
-      <Knowledge lang={lang} today={today} books={files['hindu-dharma-books']} />
-      <Lessons lang={lang} site={site} files={files} />
+      <Knowledge lang={lang} today={today} />
+      <Lessons lang={lang} site={site} />
+      <ResourceCorner lang={lang} files={files} />
     </main>
   );
 }

@@ -1,0 +1,22 @@
+{
+  "_example": true,
+  "items": [
+    {
+      "id": "EXAMPLE-diya",
+      "name": {
+        "nl": "Voorbeeld diya",
+        "en": "Example diya",
+        "hi": "उदाहरण दीया"
+      },
+      "description": {
+        "nl": "Voorbeeldartikel — geen echt aanbod.",
+        "en": "Example item — not a real offering.",
+        "hi": "उदाहरण सामग्री — वास्तविक बिक्री नहीं।"
+      },
+      "image": "EXAMPLE-diya.jpg",
+      "price": 2.5,
+      "currency": "EUR",
+      "available": false
+    }
+  ]
+}

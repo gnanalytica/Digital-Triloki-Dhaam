@@ -6,8 +6,6 @@ import { useNow } from '@/lib/useNow';
 import type { KnowledgeItem, Lang, Tr } from '@/lib/types';
 import { G } from '../Gloss';
 import { Mandala } from '../Ornament';
-import { FileLinks } from './WebsiteFiles';
-import type { WebsiteFile } from '@/lib/website-files';
 
 const ITEMS = knowledge.items as KnowledgeItem[];
 const CATS = knowledge.cats as { id: string; name: Tr }[];
@@ -19,7 +17,7 @@ function Verse({ item }: { item: KnowledgeItem }) {
 }
 
 /** Knowledge from the mandir's own archive: a mantra of the day, then mantras, aartis, scriptures, principles and festivals by subject. */
-export function Knowledge({ lang, today, books }: { lang: Lang; today: string; books: WebsiteFile[] }) {
+export function Knowledge({ lang, today }: { lang: Lang; today: string }) {
   const T = tr(lang), now = useNow(today);
   const [cat, setCat] = useState('mantra'), [copied, setCopied] = useState(false);
   // The same mantra for everybody on a given date.
@@ -58,7 +56,6 @@ export function Knowledge({ lang, today, books }: { lang: Lang; today: string; b
             </article>
           ))}
         </div>
-        <FileLinks files={books} lang={lang} heading="hindu_books" />
       </div>
     </section>
   );
