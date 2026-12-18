@@ -2,18 +2,35 @@
   "_example": false,
   "items": [
     {
-      "id": "EXAMPLE-diya",
+      "id": "diya1",
       "name": {
-        "nl": "Voorbeeld diya",
-        "en": "Example diya",
-        "hi": "उदाहरण दीया"
+        "nl": "diya",
+        "en": "diya",
+        "hi": "दीया"
       },
       "description": {
         "nl": "Voorbeeldartikel — geen echt aanbod.",
         "en": "Example item — not a real offering.",
         "hi": "उदाहरण सामग्री — वास्तविक बिक्री नहीं।"
       },
-      "image": "EXAMPLE-diya.jpg",
+      "image": "diya1.jpg",
+      "price": 2.5,
+      "currency": "EUR",
+      "available": false
+    },
+    {
+      "id": "diya2",
+      "name": {
+        "nl": "diya",
+        "en": "diya",
+        "hi": "दीया"
+      },
+      "description": {
+        "nl": "Voorbeeldartikel — geen echt aanbod.",
+        "en": "Example item — not a real offering.",
+        "hi": "उदाहरण सामग्री — वास्तविक बिक्री नहीं।"
+      },
+      "image": "diya2.jpg",
       "price": 2.5,
       "currency": "EUR",
       "available": false

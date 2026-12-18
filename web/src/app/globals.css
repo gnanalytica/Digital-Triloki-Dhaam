@@ -597,14 +597,13 @@
   .person small { color: var(--sindoor); font: italic 400 1rem/1.3 var(--display); }
   .person p { font-size: .96rem; }
   .community-section { margin-top: 40px; }
-  .community-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px; margin-top: 18px; }
-  .community-card { min-width: 0; background: #fff; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
-  .community-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  .community-card h4 { margin: 0; font: 400 1.25rem/1.25 var(--display); color: var(--maroon); }
-  .volunteer-cards { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 18px; }
-  .volunteer-card { width: 4cm; max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
-  .volunteer-card img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-  .volunteer-card h4 { margin: 10px 0 4px; font: 400 1.25rem/1.25 var(--display); color: var(--maroon); }
+  .community-cards, .volunteer-cards { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 18px; }
+  .community-card, .volunteer-card { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+  .community-card { width: 6cm; }
+  .volunteer-card { width: 4cm; }
+  .community-card img, .volunteer-card img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .community-card h3, .volunteer-card h4 { margin: 10px 0 4px; font: 400 1.25rem/1.25 var(--display); color: var(--maroon); }
+  .community-card p + p { margin-top: 8px; }
   .face { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 8px; background: var(--maroon); color: var(--haldi-soft); font: 400 1.7rem/1 var(--display); }
   .person.ph .face { background: none; border: 2px dashed #c9962a; color: #c9962a; }
   .practical { display: grid; grid-template-columns: repeat(3, 1fr) 1.4fr; gap: 20px; }
