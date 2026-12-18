@@ -1,16 +1,14 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { tr } from '@/lib/i18n';
+import { adjacentSangamIndex, SANGAM_VIDEOS } from '@/lib/sangam-videos';
 import type { Lang, Site } from '@/lib/types';
 import { ContactForm } from '../ContactForm';
 
 type Player = {
   playVideo(): void;
   pauseVideo(): void;
-  nextVideo(): void;
-  previousVideo(): void;
-  getPlaylist(): string[] | null;
-  getPlaylistIndex(): number;
+  loadVideoById(id: string): void;
   getIframe(): HTMLIFrameElement;
   destroy(): void;
 };
@@ -18,7 +16,8 @@ type PlayerEvent = { target: Player; data: number };
 type YouTube = {
   Player: new (element: HTMLElement, options: {
     host: string;
-    playerVars: { listType: string; list: string; playsinline: number };
+    videoId: string;
+    playerVars: { playsinline: number };
     events: { onReady: (event: PlayerEvent) => void; onStateChange: (event: PlayerEvent) => void; onError: () => void };
   }) => Player;
 };
@@ -55,36 +54,47 @@ export function Sangam({ lang, site }: { lang: Lang; site: Site }) {
   const player = useRef<Player | null>(null);
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
-  const [position, setPosition] = useState<{ index: number; total: number } | null>(null);
+  const indexRef = useRef(0);
+  const [index, setIndex] = useState(0);
   const [failed, setFailed] = useState(false);
   const [voice, setVoice] = useState(false);
 
+  function move(direction: -1 | 1, target = player.current) {
+    if (!target) return;
+    const next = adjacentSangamIndex(indexRef.current, direction);
+    indexRef.current = next;
+    setIndex(next);
+    setPlaying(false);
+    setFailed(false);
+    target.loadVideoById(SANGAM_VIDEOS[next]);
+  }
+
   useEffect(() => {
     let cancelled = false;
-    function update(target: Player) {
-      const list = target.getPlaylist();
-      const index = target.getPlaylistIndex();
-      if (list?.length && index >= 0) setPosition({ index: index + 1, total: list.length });
-    }
+    setReady(false);
+    setPlaying(false);
+    setFailed(false);
     loadYouTube().then((YT) => {
       if (cancelled || !container.current) return;
       const element = document.createElement('div');
       container.current.appendChild(element);
       player.current = new YT.Player(element, {
         host: 'https://www.youtube-nocookie.com',
-        playerVars: { listType: 'playlist', list: 'PLYeHI8BWQAeo', playsinline: 1 },
+        videoId: SANGAM_VIDEOS[indexRef.current],
+        playerVars: { playsinline: 1 },
         events: {
           onReady: (event) => {
+            if (cancelled) return;
             event.target.getIframe().title = T.t('sangam_playlist');
             setReady(true);
-            update(event.target);
           },
           onStateChange: (event) => {
+            if (cancelled) return;
             setPlaying(event.data === 1);
             if (event.data === 1 || event.data === 2) setFailed(false);
-            update(event.target);
+            if (event.data === 0) move(1, event.target);
           },
-          onError: () => setFailed(true),
+          onError: () => { if (!cancelled) { setPlaying(false); setFailed(true); } },
         },
       });
     }).catch((error: unknown) => {
@@ -106,10 +116,10 @@ export function Sangam({ lang, site }: { lang: Lang; site: Site }) {
           <div className="sangam-video" ref={container} />
           {failed && <p role="status">{T.t('sangam_error')}</p>}
           <div className="website-gallery-controls">
-            <button type="button" disabled={!ready} onClick={() => player.current?.previousVideo()}>{T.t('video_previous')}</button>
+            <button type="button" disabled={!ready} onClick={() => move(-1)}>{T.t('video_previous')}</button>
             <button type="button" disabled={!ready} onClick={() => playing ? player.current?.pauseVideo() : player.current?.playVideo()}>{T.t(playing ? 'video_pause' : 'video_play')}</button>
-            <button type="button" disabled={!ready} onClick={() => player.current?.nextVideo()}>{T.t('video_next')}</button>
-            {position && <span>{position.index} / {position.total}</span>}
+            <button type="button" disabled={!ready} onClick={() => move(1)}>{T.t('video_next')}</button>
+            <span aria-live="polite">{index + 1} / {SANGAM_VIDEOS.length}</span>
           </div>
           <p><a href="https://www.youtube.com/playlist?list=PLYeHI8BWQAeo" target="_blank" rel="noopener noreferrer">{T.t('sangam_playlist')}</a></p>
         </div>

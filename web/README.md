@@ -39,6 +39,10 @@ its own, for sharing and for search engines: `/visit` · `/festivals` · `/knowl
 `/connect` (all channels with QR codes) · `/donate`, plus `/calendar.ics` (the year as a calendar file). The list is in `src/lib/pages.ts`; everything
 is assembled from the sections in `src/components/sections/`.
 
+Sangam plays the video IDs listed in `src/lib/sangam-videos.ts` in order and loops back to the first video.
+Update that list when the playlist changes. YouTube must allow each video to be embedded; the viewer can skip
+an unavailable video with the next or previous button.
+
 The student corner in Lessons links to the Hindi lesson stories at `/[lang]/lessons/blog/[slug]`. Each article
 is a separate HTML fragment in `src/data/lesson-blogs/`, named for its slug. Card translations and the list of
 published slugs are in `src/lib/lesson-blogs.ts`; photos are in `public/assets/blogs/`. The articles use
@@ -188,8 +192,8 @@ appropriate approval process. Do not put credentials, private contact details or
 The donation folder is mirrored hourly. Its `donations.json` must contain `accountHolder`, `iban`, and the
 local `qrImage` filename. Remove `_example` only after replacing example data. The image must be a regular
 PNG or JPG file and the IBAN must have a valid checksum.
-If there is no donation JSON, the existing YAML bank details remain visible; a `donation-qr.png` in the
-same folder is displayed with them automatically.
+If there is no donation JSON, or it is marked as an example, the existing YAML bank details remain visible;
+a `donation-qr.png` in the same folder is displayed with them automatically.
 
 No separate approval or hash is required. Manually uploaded files become visible after committing, pushing
 and deploying; OneDrive changes appear after the next successful hourly sync and deployment. Before uploading,
@@ -215,7 +219,12 @@ Example `donations.json` and `inventory.json` (replace all example values with v
 The YouTube and Instagram video selectors use the existing, manually maintained items in `src/data/site.json`;
 they are not automatic feeds. Embedding individual posts depends on the platform and the post's permissions.
 
-## Daily panchang candidates
+## Daily panchang
+
+The festival section links to Drik Panchang for the daily panchang. Visitors should select Eindhoven and check
+the date there; the external site controls its own location, content and availability.
+
+### On-site calculation candidates
 
 [panchanga](https://github.com/SODIYAL/panchanga) is an MIT-licensed TypeScript candidate using the
 MIT-licensed Astronomy Engine. It documents sunrise-based tithi, nakshatra, yoga and karana for specified
@@ -230,7 +239,7 @@ The alternative [Drik Panchanga](https://github.com/bdsatish/drik-panchanga) is
 [Swiss Ephemeris](https://github.com/aloistr/swisseph/blob/master/LICENSE), which it uses, has AGPL and
 professional-license options. A Swiss Ephemeris professional license alone does not remove Drik Panchanga's
 AGPL obligations. Review the licenses and deployment architecture before using either in a public service;
-this is not legal advice. No panchang is currently displayed, and the site's approximate moon phase is not a
+this is not legal advice. No panchang is currently calculated on this site, and the site's approximate moon phase is not a
 substitute.
 Automatic Instagram, TikTok and Facebook feeds require authorized platform API access; a public account or group
 link alone does not grant API permission. The Sangam player uses the supplied YouTube playlist link; playback and

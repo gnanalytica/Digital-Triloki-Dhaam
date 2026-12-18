@@ -150,6 +150,11 @@ export function Year({ lang, site, today, gallery, flyers }: { lang: Lang; site:
           <span><b>{T.t('moon_today')}:</b> {T.t('moon_names').split('|')[moon.index]}, {moon.lit}% {T.t('moon_lit')}</span>
           <span className="muted">{T.t('moon_note')}</span>
         </div>
+        <div className="schedule-list" id="panchang">
+          <h3>{T.t('panchang_h')}</h3>
+          <p style={{ marginTop: 12 }}>{T.t('panchang_p')}</p>
+          <p style={{ marginTop: 16 }}><a className="btn btn-line" href="https://www.drikpanchang.com/panchang/day-panchang.html" target="_blank" rel="noopener">{T.t('panchang_link')}</a></p>
+        </div>
         <p className="muted" style={{ marginTop: 28, maxWidth: '80ch', fontSize: '.98rem' }}>{T.t('festival_time_note')} {T.t('calendar_why')}</p>
         {flyers.length > 0 && <Flyers files={flyers} lang={lang} />}
         {gallery.length > 0 && <PhotoGallery files={gallery} lang={lang} />}

@@ -18,26 +18,29 @@ export function getWebsiteDonation(
   fallback: Omit<WebsiteDonation, 'qrImage'>,
   root = path.join(process.cwd(), 'public', 'website', 'donations'),
 ): WebsiteDonation | null {
+  function defaultQr(): WebsiteDonation | null {
+    try {
+      if (!lstatSync(path.join(root, 'donation-qr.png')).isFile()) throw new Error('Donation QR image is not a regular file');
+      return { holder: fallback.holder, iban: fallback.iban, ibanRaw: fallback.ibanRaw, qrImage: '/website/donations/donation-qr.png' };
+    } catch (error) {
+      if (typeof error === 'object' && error !== null && 'code' in error && error.code === 'ENOENT') return null;
+      throw error;
+    }
+  }
   let contents: string;
   try {
     contents = readFileSync(path.join(root, 'donations.json'), 'utf8');
   } catch (error) {
     if (typeof error === 'object' && error !== null && 'code' in error && error.code === 'ENOENT') {
-      try {
-        if (!lstatSync(path.join(root, 'donation-qr.png')).isFile()) throw new Error('Donation QR image is not a regular file');
-        return { holder: fallback.holder, iban: fallback.iban, ibanRaw: fallback.ibanRaw, qrImage: '/website/donations/donation-qr.png' };
-      } catch (imageError) {
-        if (typeof imageError === 'object' && imageError !== null && 'code' in imageError && imageError.code === 'ENOENT') return null;
-        throw imageError;
-      }
+      return defaultQr();
     }
     throw error;
   }
   const data: unknown = JSON.parse(contents);
   if (!data || typeof data !== 'object') throw new Error('Invalid donations.json: expected an object');
   if ('_example' in data && data._example === true) {
-    console.warn('Example donations.json is not published');
-    return null;
+    console.warn('Example donations.json is ignored; using the default account and QR if available');
+    return defaultQr();
   }
   if (!('accountHolder' in data) || typeof data.accountHolder !== 'string' || !data.accountHolder.trim() ||
       !('iban' in data) || typeof data.iban !== 'string' ||

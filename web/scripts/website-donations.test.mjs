@@ -40,8 +40,8 @@ test('rejects invalid IBANs and unsafe or missing QR images', (t) => {
 test('uses the default account for a manually uploaded QR and ignores example data', (t) => {
   const { root, write, data } = fixture(t);
   assert.deepEqual(getWebsiteDonation(fallback, root), { ...fallback, qrImage: '/website/donations/donation-qr.png' });
-  unlinkSync(path.join(root, 'donation-qr.png'));
-  assert.equal(getWebsiteDonation(fallback, root), null);
   write({ ...data, _example: true });
+  assert.deepEqual(getWebsiteDonation(fallback, root), { ...fallback, qrImage: '/website/donations/donation-qr.png' });
+  unlinkSync(path.join(root, 'donation-qr.png'));
   assert.equal(getWebsiteDonation(fallback, root), null);
 });
