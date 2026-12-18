@@ -1,5 +1,5 @@
 # Dependencies
-node_modules/
+#node_modules/
 .pnp*
 # Build output
 dist/
@@ -23,3 +23,5 @@ tmp/
 # Tool state and local renders
 .omc/
 video/out/
+.vercel
+.env*
