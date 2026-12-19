@@ -91,7 +91,7 @@ export function ScreenMode({ lang, site }: { lang: Lang; site: Site }) {
     <div className={'screen-fade' + (fading ? ' on' : '')} aria-hidden="true">
       <div className="screen-end">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/logo.png" alt="" />
+        <img src="/assets/logo-refined.png" alt="" />
         <span className="brand-slogan" lang={lang}>{T.t('brand_slogan')}</span>
         <h2>{T.t('con_h')}</h2>
         <p>{T.t('screen_scan')}</p>

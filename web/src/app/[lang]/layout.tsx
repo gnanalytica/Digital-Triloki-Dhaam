@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     ...pageSeo(lang),
     metadataBase: new URL(siteOrigin()),
     title: { default: `${site.temple.name} Eindhoven`, template: `%s · ${site.temple.name}` },
-    icons: { icon: '/assets/logo.png' },
+    icons: { icon: '/assets/logo-refined.png' },
     // Not indexed until the content has been checked: see .env.example.
     robots: isIndexable() ? { index: true, follow: true } : { index: false, follow: false },
   };

@@ -1,6 +1,5 @@
 import { SectionNav } from '@/components/SectionNav';
 import { HINDI_SESSIONS_2027 } from '@/lib/hindi-sessions';
-import Link from 'next/link';
 import { Knowledge } from '@/components/sections/Knowledge';
 import { ResourceCorner } from '@/components/sections/WebsiteFiles';
 import { KidsCorner } from '@/components/sections/More';
@@ -21,7 +20,6 @@ export default async function LearningCentre(props: PageProps) {
     <section className="learning-welcome learning-studio band">
       <div className="wrap learning-studio-layout">
         <div className="learning-studio-copy">
-          <Link className="learning-back" href={`/${lang}`}>← {T.t('learning_back')}</Link>
           <h1>{T.t('learning_title')}</h1><p className="lead">{T.t('learning_intro')}</p>
           <div className="learning-invitations">
             <a href="#lessen"><span aria-hidden="true">अ</span><strong>{T.t('les_h')}</strong><small>{T.t('studio_classes')}</small></a>

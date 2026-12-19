@@ -74,7 +74,7 @@ export function Header({ lang }: { lang: Lang }) {
       <div className="progress" aria-hidden="true" style={{ transform: `scaleX(${read})` }} />
       <div className="wrap top-row">
         <Link className="brand" href={`/${lang}`} onClick={() => setMenuOpen(false)}>
-          <span className="logo">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/logo.png" alt="" width={1024} height={1024} /></span>
+          <span className="logo">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/logo-refined.png" alt="" width={1024} height={1024} /></span>
           <span className="brand-copy"><strong>Mandir Triloki Dhaam</strong><span className="brand-slogan">{T.t('brand_identity')}</span><span className="brand-since">{T.t('brand_since')}</span></span>
         </Link>
         <nav id="main-nav" className={`nav${menuOpen ? ' nav-open' : ''}`} aria-label={T.t('nav_main')}>
