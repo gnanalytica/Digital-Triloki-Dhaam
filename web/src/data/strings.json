@@ -151,7 +151,7 @@
   },
   "upcoming_h": {
     "nl": "Binnenkort in de mandir",
-    "en": "Coming up at the mandir",
+    "en": "Upcoming events at the mandir",
     "hi": "मंदिर में आगामी कार्यक्रम"
   },
   "festival_time_note": {
@@ -400,9 +400,9 @@
     "hi": "यह संदेश केवल पंडित जी पढ़ते हैं।"
   },
   "c_ask": {
-    "nl": "Namaste. Waarvoor komt u?",
-    "en": "Namaste. What brings you here?",
-    "hi": "नमस्ते। आप किसलिए आए हैं?"
+    "nl": "Namaste. Hoe kunnen wij u helpen?",
+    "en": "Namaste. How may we help you?",
+    "hi": "नमस्ते। हम आपकी क्या सहायता कर सकते हैं?"
   },
   "c_i_first": {
     "nl": "Ik kom voor het eerst",
@@ -455,9 +455,9 @@
     "hi": "नमस्ते"
   },
   "d_ask": {
-    "nl": "Waarvoor komt u vandaag?",
-    "en": "What brings you here today?",
-    "hi": "आज आप किसलिए आए हैं?"
+    "nl": "Hoe kunnen wij u helpen?",
+    "en": "How may we help you?",
+    "hi": "हम आपकी क्या सहायता कर सकते हैं?"
   },
   "d_first": {
     "nl": "Eerste bezoek",

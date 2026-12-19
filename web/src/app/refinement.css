@@ -1496,3 +1496,13 @@ html.flow main > section > .wrap > h2 + p, html.flow main > section > .wrap > .l
   .social-channel-link { grid-template-columns: 28px minmax(0, 1fr); gap: 6px 12px; padding: 12px; }
   .social-channel-action { grid-column: 2; justify-self: start; min-height: 32px; }
 }
+
+/* Product images and their preview badges share one accessible action. */
+button.market-product-image { display: block; width: 100%; border: 0; border-radius: 0; cursor: zoom-in; font: inherit; text-align: left; }
+button.market-product-image:focus-visible { outline: 3px solid var(--maroon); outline-offset: -4px; }
+.market-product-dialog { width: min(680px, calc(100vw - 32px)); max-height: 90dvh; padding: 20px; border: 1px solid #d8caa7; border-radius: 16px; background: #fffdf6; color: var(--ink); overflow: auto; }
+.market-product-dialog::backdrop { background: rgb(17 18 42 / .75); }
+.market-product-dialog form { display: flex; justify-content: flex-end; margin: 0 0 12px; }
+.market-product-dialog figure { margin: 0; }
+.market-product-dialog img { display: block; width: 100%; height: auto; max-height: 65dvh; object-fit: contain; }
+.market-product-dialog figcaption { margin-top: 16px; text-align: center; font-size: 1.25rem; }
