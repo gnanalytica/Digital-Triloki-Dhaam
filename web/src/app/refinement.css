@@ -1704,8 +1704,16 @@ main .lesson-course .lesson-schedule { display: block; margin: 0; padding-top: 1
 }
 
 /* The learning destination is distinct without adding another call to action. */
-.top.page-header .nav > a.nav-learning { padding-inline: 12px; background: #f5e8c9; border: 1px solid #d5b66e; border-radius: 7px; color: #29264f; }
-.top.page-header .nav > a.nav-learning[aria-current='page'] { background: #ede0b9; border-color: #a77a2e; }
+.top.page-header .nav > a.nav-learning { padding-inline: 12px; background: linear-gradient(155deg, #ffffffed, #f8f6f08c); border: 1px solid #c5aa6f; border-radius: 8px; color: #29264f; box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #c5aa6f1a, 0 3px 8px -5px #29264f40; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.top.page-header .nav > a.nav-learning[aria-current='page'] { background: linear-gradient(155deg, #fffffffa, #efedf4bf); border-color: #a7833c; box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 #a7833c55, 0 3px 8px -5px #29264f40; }
+.top.page-header .nav > a.nav-learning:focus-visible { outline: 2px solid #29264f; outline-offset: 3px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .top.page-header .nav > a.nav-learning { transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
+  .top.page-header .nav > a.nav-learning:hover { transform: translateY(-1px); border-color: #a7833c; box-shadow: inset 0 1px 0 #fff, 0 5px 12px -6px #29264f55; }
+}
+@media (forced-colors: active) {
+  .top.page-header .nav > a.nav-learning { background: Canvas; color: LinkText; border-color: ButtonText; box-shadow: none; }
+}
 .footer-pages .nav-learning { color: #f3d691; text-decoration-color: #f3d691; }
 @media (max-width: 1200px) {
   .top.page-header .nav > a.nav-learning { margin-block: 4px; padding-inline: 12px; }
@@ -1722,40 +1730,7 @@ main .lesson-course .lesson-schedule { display: block; margin: 0; padding-top: 1
   .agenda-month[role='tabpanel']:not([hidden]) { animation: agenda-reveal 200ms ease-out both; }
 }
 
-/* Eindhoven panchang: city-specific daily information in the calendar's own palette. */
-.festival-ring-panel:has(.panchang-card) { position: static; }
-.panchang-card { margin-top: 24px; padding-top: 24px; border-top: 1px solid #d8c7a6; }
-.panchang-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.panchang-heading h3 { color: var(--indigo); font-size: 1.35rem; line-height: 1.35; }
-.panchang-heading p { color: var(--muted); font-size: .88rem; margin-top: 5px; }
-.panchang-sun { flex: 0 0 42px; width: 42px; height: 42px; stroke: #b98f2f; stroke-width: 1.5; }
-.panchang-navigation { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 8px; margin-top: 20px; }
-.panchang-navigation > button { display: grid; place-items: center; min-height: 44px; border: 1px solid #d8c7a6; border-radius: 6px; background: #fffdf6; color: var(--maroon); cursor: pointer; font: inherit; font-size: 1.5rem; }
-.panchang-navigation > .panchang-today { font-size: .95rem; }
-.panchang-navigation > button:disabled { opacity: .4; cursor: default; }
-.panchang-picker { grid-row: 2; grid-column: 1 / -1; display: block; min-width: 0; }
-.panchang-picker input { display: block; width: 100%; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid #d8c7a6; border-radius: 6px; color: var(--ink); background: #fffdf6; font: inherit; font-size: .95rem; box-sizing: border-box; }
-.panchang-date { margin-top: 14px; padding-bottom: 14px; border-bottom: 1px solid #d8c7a6; font-size: .95rem; line-height: 1.6; color: var(--indigo); }
-.panchang-results { min-height: 280px; }
-.panchang-values { margin: 0; }
-.panchang-values > div { padding: 14px 0; border-bottom: 1px solid #d8c7a660; }
-.panchang-values dt { color: var(--muted); font-size: .8rem; margin-bottom: 4px; }
-.panchang-values dd { margin: 0; color: var(--indigo); font-size: 1.05rem; line-height: 1.5; }
-.panchang-values dd strong { font-weight: 500; }
-.panchang-values dd small { display: block; color: var(--muted); font-size: .82rem; margin-top: 3px; }
-.panchang-values .panchang-solar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.panchang-solar dd, .panchang-rahu dd { font-variant-numeric: tabular-nums; }
-.panchang-values .panchang-rahu { padding-inline: 12px; background: #f0d48a24; border-left: 2px solid #b98f2f; }
-.panchang-message { padding: 28px 0; font-size: .95rem; line-height: 1.7; color: var(--muted); }
-.panchang-message button { min-height: 44px; margin-top: 12px; padding: 8px 12px; border: 1px solid #d8c7a6; border-radius: 5px; background: #fffdf6; color: var(--maroon); cursor: pointer; font: inherit; }
-.panchang-footnote { margin-top: 16px; font-size: .78rem; line-height: 1.6; color: var(--muted); }
-.panchang-footnote p + p { margin-top: 8px; }
-.panchang-footnote a { display: inline-flex; align-items: center; min-height: 44px; color: var(--maroon); }
-@media (prefers-reduced-motion: no-preference) {
-  .panchang-values { animation: agenda-reveal 200ms ease-out both; }
-  .panchang-sun { transition: transform 450ms ease; }
-  .panchang-card:focus-within .panchang-sun { transform: rotate(12deg); }
-}
+
 
 /* The interactive border follows each visible murti, without changing the photo. */
 .altar-figure-map { width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -1774,3 +1749,58 @@ main .lesson-course .lesson-schedule { display: block; margin: 0; padding-top: 1
 
 .panchang-shortcut { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; color: var(--maroon); text-underline-offset: 4px; }
 #panchang { scroll-margin-top: calc(var(--header-height, 90px) + 20px); }
+
+/* A full-width daily panchang, separate from the annual programme and ring. */
+.panchang-card { position: relative; margin-top: clamp(36px, 5vw, 64px); padding: clamp(20px, 3.5vw, 40px); border: 1px solid #d8c7a6; border-top: 3px solid #b98f2f; border-radius: 12px; background: linear-gradient(125deg, #fffdf6, #fbf3e2); }
+.panchang-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 1fr); align-items: center; gap: 32px; padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid #d8c7a6; }
+.panchang-heading { display: flex; justify-content: flex-start; align-items: flex-start; gap: 20px; min-width: 0; }
+.panchang-heading h2 { color: var(--indigo); font: 400 clamp(1.7rem, 3vw, 2.4rem)/1.2 var(--display); margin: 0; }
+.panchang-heading h2::after { display: none; }
+.panchang-heading p { color: var(--muted); font-size: .95rem; margin-top: 8px; }
+.panchang-heading .panchang-date { color: var(--ink); margin-top: 14px; font-size: 1rem; line-height: 1.6; }
+.panchang-sun { flex: 0 0 46px; width: 46px; height: 46px; stroke: #b98f2f; stroke-width: 1.5; }
+.panchang-navigation { display: grid; grid-template-columns: 44px auto minmax(140px, 1fr) 44px; align-items: center; gap: 8px; min-width: 0; }
+.panchang-navigation > button { display: grid; place-items: center; min-height: 46px; border: 1px solid #d8c7a6; border-radius: 6px; background: #fffdf6; color: var(--maroon); cursor: pointer; font: inherit; font-size: 1.5rem; }
+.panchang-navigation > .panchang-today { padding-inline: 14px; background: #f5e8c9; font-size: .95rem; }
+.panchang-navigation > button:disabled { opacity: .4; cursor: default; }
+.panchang-picker { display: block; min-width: 0; }
+.panchang-picker-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.panchang-picker input { display: block; width: 100%; min-width: 0; min-height: 46px; padding: 8px 10px; border: 1px solid #d8c7a6; border-radius: 6px; color: var(--ink); background: #fffdf6; font: inherit; font-size: .95rem; box-sizing: border-box; }
+.panchang-results { min-height: 240px; }
+.panchang-values { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; margin: 0; }
+.panchang-values > div { grid-column: span 2; padding: 18px 20px; min-width: 0; background: #fffdf6; border: 1px solid #e6dac2; border-radius: 7px; }
+.panchang-values .panchang-primary { grid-column: span 3; padding-block: 22px; border-top: 2px solid #b98f2f; }
+.panchang-values dt { color: var(--muted); font-size: .9rem; margin-bottom: 8px; }
+.panchang-values dd { margin: 0; color: var(--indigo); font-size: 1.3rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.panchang-values .panchang-primary dd strong { font: 400 clamp(1.4rem, 2.5vw, 1.8rem)/1.4 var(--display); }
+.panchang-values dd small { display: block; color: var(--muted); font-size: .9rem; margin-top: 8px; }
+.panchang-values .panchang-rahu { background: #f6ecd7; }
+.panchang-message { padding: 28px 0; font-size: 1rem; line-height: 1.7; color: var(--muted); }
+.panchang-message button { min-height: 44px; margin-top: 12px; padding: 8px 12px; border: 1px solid #d8c7a6; border-radius: 5px; background: #fffdf6; color: var(--maroon); cursor: pointer; font: inherit; }
+.panchang-footnote { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px 32px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #d8c7a6; font-size: .82rem; line-height: 1.65; color: var(--muted); }
+.panchang-footnote p { max-width: 85ch; }
+.panchang-footnote p:nth-child(2) { grid-row: 2; }
+.panchang-footnote a { grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: center; min-height: 44px; color: var(--maroon); }
+@media (prefers-reduced-motion: no-preference) {
+  .panchang-values { animation: agenda-reveal 200ms ease-out both; }
+  .panchang-sun { transition: transform 450ms ease; }
+  .panchang-card:focus-within .panchang-sun { transform: rotate(12deg); }
+}
+@media (max-width: 1000px) {
+  .panchang-header { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .panchang-navigation { max-width: 560px; width: 100%; }
+}
+@media (max-width: 600px) {
+  .panchang-header { padding-bottom: 22px; margin-bottom: 22px; }
+  .panchang-navigation { grid-template-columns: 44px minmax(0, 1fr) 44px; }
+  .panchang-picker { grid-column: 1 / -1; grid-row: 2; }
+  .panchang-sun { flex-basis: 34px; width: 34px; height: 34px; }
+  .panchang-heading { gap: 10px; }
+  .panchang-values { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .panchang-values > .panchang-primary, .panchang-values > .panchang-rahu { grid-column: 1 / -1; }
+  .panchang-values > .panchang-solar { grid-column: span 1; }
+  .panchang-values > div { padding: 16px; }
+  .panchang-values dd { font-size: 1.15rem; }
+  .panchang-footnote { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .panchang-footnote a { grid-column: auto; grid-row: auto; }
+}

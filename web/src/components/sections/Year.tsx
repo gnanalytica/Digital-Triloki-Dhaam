@@ -212,11 +212,11 @@ export function Year({ lang, site, today, flyers = [] }: { lang: Lang; site: Sit
         </div>
         <div className="moon-line"><span><i className="moon-new" />{T.t('moon_new')}</span><span><i className="moon-full" />{T.t('moon_full')}</span><span><b>{T.t('moon_today')}:</b> {T.t('moon_names').split('|')[moon.index]}, {moon.lit}% {T.t('moon_lit')}</span><span>{T.t('moon_note')}</span></div>
         <a className="agenda-year-download" href={`/${lang}/calendar.ics`} download={`mandir-triloki-dhaam-${site.year}.ics`}>{T.t('ics')} ↓</a>
-        <Panchang lang={lang} today={today} />
       </aside>}
     </div>
     <InlineSignup location="festival" lang={lang} site={site} today={today} />
     <p className="festival-calendar-note">{T.t('festival_time_note')} {T.t('calendar_why')}</p>
+    <Panchang lang={lang} today={today} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': festivalEventData(occurrences, site, T) }).replace(/</g, '\u003c') }} />
     <dialog ref={dialog} className="festival-flyer-dialog" aria-label={T.t('flyer_open')} onClose={() => setPoster(null)} onClick={event => { if (event.target !== event.currentTarget) return; const b = event.currentTarget.getBoundingClientRect(); if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) event.currentTarget.close(); }}>
       <form method="dialog"><button className="photo-dialog-close" aria-label={T.t('photo_close')}><span aria-hidden="true">×</span></button></form>

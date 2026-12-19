@@ -38,21 +38,22 @@ export function Panchang({ lang, today }: { lang: Lang; today: string }) {
   };
   const names = data ? panchangNames(data, lang) : null;
   return <section className="panchang-card" id="panchang" aria-labelledby="panchang-title">
-    <div className="panchang-heading"><div><h3 id="panchang-title">{T.t('panchang_h')}</h3><p>{T.t('pan_location')}</p></div><svg className="panchang-sun" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="8" /><circle cx="24" cy="24" r="17" strokeDasharray="1 6" /><path d="M24 2v5m0 34v5M2 24h5m34 0h5" /></svg></div>
+    <div className="panchang-header">
+    <div className="panchang-heading"><div><h2 id="panchang-title">{T.t('panchang_h')}</h2><p>{T.t('pan_location')}</p><p className="panchang-date"><time dateTime={date}>{dateLabel}</time></p></div><svg className="panchang-sun" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="8" /><circle cx="24" cy="24" r="17" strokeDasharray="1 6" /><path d="M24 2v5m0 34v5M2 24h5m34 0h5" /></svg></div>
     <div className="panchang-navigation" role="group" aria-label={T.t('pan_nav')}>
       <button type="button" aria-label={T.t('pan_previous')} disabled={date <= min} onClick={() => setPicked(shiftPanchangDate(date, -1))}>‹</button>
       <button type="button" className="panchang-today" onClick={() => setPicked(null)}>{T.t('today')}</button>
-      <label className="panchang-picker"><span className="sr-only">{T.t('pan_choose')}</span><input type="date" aria-label={T.t('pan_choose')} value={date} min={min} max={max} onChange={event => { if (panchangDateInRange(event.target.value, currentDay)) setPicked(event.target.value); }} /></label>
+      <label className="panchang-picker"><span className="panchang-picker-label">{T.t('pan_choose')}</span><input type="date" aria-label={T.t('pan_choose')} value={date} min={min} max={max} onChange={event => { if (panchangDateInRange(event.target.value, currentDay)) setPicked(event.target.value); }} /></label>
       <button type="button" aria-label={T.t('pan_next')} disabled={date >= max} onClick={() => setPicked(shiftPanchangDate(date, 1))}>›</button>
     </div>
-    <p className="panchang-date"><time dateTime={date}>{dateLabel}</time></p>
+    </div>
     <div className="panchang-results" aria-busy={loading}>
       {loading && <p role="status" className="panchang-message">{T.t('pan_loading')}</p>}
       {failed && <div role="status" className="panchang-message"><p>{T.t('pan_error')}</p><button type="button" onClick={() => setRetry(value => value + 1)}>{T.t('pan_retry')}</button></div>}
       {data && names && <dl className="panchang-values" key={date}>
-        <div><dt>{T.t('pan_tithi')}</dt><dd><strong translate="no">{names.tithi}</strong><small>{T.t('pan_until')} <time dateTime={data.tithi.endsAt}>{until(data.tithi.endsAt)}</time></small></dd></div>
-        <div><dt>{T.t('pan_nakshatra')}</dt><dd><strong translate="no">{names.nakshatra}</strong><small>{T.t('pan_until')} <time dateTime={data.nakshatra.endsAt}>{until(data.nakshatra.endsAt)}</time></small></dd></div>
-        <div className="panchang-solar"><div><dt>{T.t('pan_sunrise')}</dt><dd><time dateTime={data.sunrise}>{panchangTime(data.sunrise, lang)}</time></dd></div><div><dt>{T.t('pan_sunset')}</dt><dd><time dateTime={data.sunset}>{panchangTime(data.sunset, lang)}</time></dd></div></div>
+        <div className="panchang-primary"><dt>{T.t('pan_tithi')}</dt><dd><strong translate="no">{names.tithi}</strong><small>{T.t('pan_until')} <time dateTime={data.tithi.endsAt}>{until(data.tithi.endsAt)}</time></small></dd></div>
+        <div className="panchang-primary"><dt>{T.t('pan_nakshatra')}</dt><dd><strong translate="no">{names.nakshatra}</strong><small>{T.t('pan_until')} <time dateTime={data.nakshatra.endsAt}>{until(data.nakshatra.endsAt)}</time></small></dd></div>
+        <div className="panchang-solar"><dt>{T.t('pan_sunrise')}</dt><dd><time dateTime={data.sunrise}>{panchangTime(data.sunrise, lang)}</time></dd></div><div className="panchang-solar"><dt>{T.t('pan_sunset')}</dt><dd><time dateTime={data.sunset}>{panchangTime(data.sunset, lang)}</time></dd></div>
         <div className="panchang-rahu"><dt>{T.t('pan_rahu')}</dt><dd><time dateTime={data.rahu.start}>{panchangTime(data.rahu.start, lang)}</time> – <time dateTime={data.rahu.end}>{panchangTime(data.rahu.end, lang)}</time></dd></div>
       </dl>}
     </div>
