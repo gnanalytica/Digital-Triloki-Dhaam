@@ -1,3 +1,4 @@
+import { mediaLabel } from '@/lib/media-labels';
 import { SectionNav } from '@/components/SectionNav';
 import { HINDI_SESSIONS_2027 } from '@/lib/hindi-sessions';
 import { Knowledge } from '@/components/sections/Knowledge';
@@ -30,7 +31,7 @@ export default async function LearningCentre(props: PageProps) {
         <div className="learning-studio-visual">
           <span className="learning-word" lang="sa" aria-hidden="true">विद्या</span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {photo && <img src={photo.href} alt={photo.title.replace(/_/g, ' ')} width={900} height={700} fetchPriority="high" />}
+          {photo && <img src={photo.href} alt={mediaLabel(photo.title, lang)} width={900} height={700} fetchPriority="high" />}
           <div className="learning-next-session"><span>{T.t('les_next')}</span><strong>{T.t('les_hindi_name')}</strong><p>{nextHindi ? T.fmt(nextHindi.date, { weekday: 'long', day: 'numeric', month: 'long' }) : T.t('courses_gated')}</p><a href="#hindi-schedule">{T.t('hindi_schedule_h')}</a></div>
         </div>
       </div>

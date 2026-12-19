@@ -128,7 +128,7 @@ const diwali: Translation[] = [
   ['Language & Culture class', 'Taal- en cultuurles', 'भाषा और संस्कृति की कक्षा'],
   ['<strong>Hindiles</strong>', '<strong>Hindiles</strong>', '<strong>हिंदी पाठ</strong>'],
   ['Pause</strong>', 'Pauze</strong>', 'विराम</strong>'],
-  ['Hindu Basics: Diwali Special', 'Hindu Basics: Diwali-special', 'हिंदू बेसिक्स: दीवाली विशेष'],
+  ['Hindu Basics: Diwali Special', 'Hindu Basics: Diwali-special', 'Hindu Basics: दिवाली विशेष'],
   ['Including meaning of Diwali, Diya lighting workshop, quiz, bhajan and more...', 'Met de betekenis van Diwali, een workshop diya’s aansteken, een quiz, bhajan en meer...', 'इसमें दीवाली का अर्थ, दीप जलाने की कार्यशाला, प्रश्नोत्तरी, भजन और बहुत कुछ शामिल है...'],
   ['Joint Aarti and Closing', 'Gezamenlijke aarti en afsluiting', 'सामूहिक आरती और समापन'],
   ['Points of Attention:', 'Aandachtspunten:', 'ध्यान देने योग्य बातें:'],

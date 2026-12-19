@@ -7,7 +7,7 @@
   "nav_sunday": {
     "nl": "Zondagdienst",
     "en": "Sunday service",
-    "hi": "रविवार सेवा"
+    "hi": "रविवार की पूजा"
   },
   "nav_calendar": {
     "nl": "Jaarprogramma",
@@ -57,7 +57,7 @@
   "next_service": {
     "nl": "Eerstvolgende dienst",
     "en": "Next service",
-    "hi": "अगली सेवा"
+    "hi": "अगली पूजा"
   },
   "today": {
     "nl": "Vandaag",
@@ -115,14 +115,14 @@
     "hi": "हर रविवार {start} बजे, सबका स्वागत है"
   },
   "welcome_p": {
-    "nl": "Mandir Triloki Dhaam is een hindoetempel aan de Tongelresestraat in Eindhoven: een plek van rust, devotie en gemeenschap. U bent welkom, ook als u voor het eerst komt.",
+    "nl": "Mandir Triloki Dhaam is een hindoetempel aan de Tongelresestraat in Eindhoven: een plek voor rust, toewijding en ontmoeting. Iedereen is welkom, ook als u voor het eerst komt.",
     "en": "Mandir Triloki Dhaam is a Hindu temple on Tongelresestraat in Eindhoven: a place of calm, devotion and community. You are welcome, also if this is your first visit.",
-    "hi": "मंदिर त्रिलोकी धाम आइंडहोवन की टोंगेलरेसेस्ट्राट पर स्थित हिंदू मंदिर है: शांति, भक्ति और समुदाय का स्थान। पहली बार आ रहे हों, तब भी आपका स्वागत है।"
+    "hi": "मंदिर त्रिलोकी धाम आइंडहोवन की Tongelresestraat पर स्थित एक हिंदू मंदिर है — शांति, भक्ति और मिलन का स्थान। पहली बार आने वालों सहित सभी का स्वागत है।"
   },
   "hours_note": {
     "nl": "De mandir is open tijdens de zondagdienst en op de hoogtijdagen uit het jaarprogramma.",
     "en": "The mandir is open during the Sunday service and on the festival dates in the yearly programme.",
-    "hi": "मंदिर रविवार सेवा के समय और वार्षिक कार्यक्रम के पर्वों पर खुला रहता है।"
+    "hi": "मंदिर रविवार की पूजा के समय और वार्षिक कार्यक्रम में दिए गए पर्वों पर खुला रहता है।"
   },
   "sunday_h": {
     "nl": "Wat gebeurt er op zondag?",
@@ -147,17 +147,17 @@
   "first_bell": {
     "nl": "Bij het begin van de puja klinkt een bel, en vaak zet de pandit of een sewak een tilaka op uw voorhoofd als teken van zegen. Na de aarti krijgt u prasad en panchamrit.",
     "en": "A bell rings as the puja begins, and the pandit or a sewak will often place a tilaka on your forehead as a blessing. After the aarti you receive prasad and panchamrit.",
-    "hi": "पूजा के आरंभ में घंटी बजती है, और पंडित जी या सेवक आशीर्वाद स्वरूप आपके माथे पर तिलक लगाते हैं। आरती के बाद प्रसाद और पंचामृत मिलता है।"
+    "hi": "पूजा के आरंभ में घंटी बजती है। पंडित जी या कोई सेवक अक्सर आशीर्वाद के रूप में आपके माथे पर तिलक लगाते हैं। आरती के बाद प्रसाद और पंचामृत मिलता है।"
   },
   "upcoming_h": {
     "nl": "Binnenkort in de mandir",
     "en": "Coming up at the mandir",
-    "hi": "मंदिर में आगामी"
+    "hi": "मंदिर में आगामी कार्यक्रम"
   },
   "festival_time_note": {
     "nl": "Hoogtijdagen zijn vanaf 18:00, tenzij anders vermeld.",
     "en": "Festivals are from 18:00 unless stated otherwise.",
-    "hi": "पर्व शाम 6 बजे से हैं, जब तक अलग समय न लिखा हो।"
+    "hi": "पर्वों के कार्यक्रम शाम 18:00 बजे से शुरू होते हैं, जब तक अलग समय न दिया गया हो।"
   },
   "year_h": {
     "nl": "Jaarprogramma 2027",
@@ -172,7 +172,7 @@
   "navratri_lead": {
     "nl": "Negen avonden voor de Godin, elke avond vanaf 18:00.",
     "en": "Nine evenings for the Goddess, every evening from 18:00.",
-    "hi": "देवी की नौ संध्याएँ, हर शाम 6 बजे से।"
+    "hi": "देवी की आराधना की नौ संध्याएँ, हर शाम 18:00 बजे से।"
   },
   "night": {
     "nl": "Avond",
@@ -217,12 +217,12 @@
   "care_h": {
     "nl": "Levensvragen",
     "en": "Questions of life",
-    "hi": "जीवन के प्रश्न"
+    "hi": "जीवन से जुड़े प्रश्न"
   },
   "care_p": {
     "nl": "Pandit Vinay Narain is een academisch geschoolde geestelijk verzorger. Hij kan samen met u nagaan of persoonlijke begeleiding bij uw situatie past.",
     "en": "Pandit Vinay Narain is an academically trained spiritual carer. He can explore with you whether personal guidance fits your situation.",
-    "hi": "पंडित विनय नारायण अकादमिक रूप से प्रशिक्षित आध्यात्मिक परामर्शदाता हैं। वे आपके साथ देख सकते हैं कि व्यक्तिगत मार्गदर्शन आपकी स्थिति के अनुकूल है या नहीं।"
+    "hi": "Pandit Vinay Narain आध्यात्मिक परामर्श में औपचारिक प्रशिक्षण प्राप्त हैं। वे आपके साथ यह समझ सकते हैं कि आपकी परिस्थिति में व्यक्तिगत मार्गदर्शन कैसे सहायक हो सकता है।"
   },
   "care_cta": {
     "nl": "Vraag een gesprek aan",
@@ -252,12 +252,12 @@
   "courses_fixed": {
     "nl": "Op cursuszondagen. De data voor 2026/2027 volgen.",
     "en": "On course Sundays. Dates for 2026/2027 to follow.",
-    "hi": "पाठ्यक्रम वाले रविवारों को। 2026/2027 की तिथियाँ शीघ्र।"
+    "hi": "निर्धारित रविवारों को कक्षाएँ होती हैं। 2026/2027 की तिथियाँ जल्द साझा की जाएँगी।"
   },
   "courses_gated": {
     "nl": "Start zodra er genoeg aanmeldingen zijn.",
     "en": "Starts once enough people have signed up.",
-    "hi": "पर्याप्त नामांकन होते ही शुरू होगा।"
+    "hi": "पर्याप्त पंजीकरण होने पर कक्षाएँ शुरू होंगी।"
   },
   "courses_cta": {
     "nl": "Meld uw interesse",
@@ -270,9 +270,9 @@
     "hi": "मंदिर हम सब मिलकर बनाते हैं"
   },
   "join_p": {
-    "nl": "Alles in de mandir wordt gedaan door vrijwilligers. Er is altijd plaats voor nog twee handen.",
+    "nl": "De mandir draait op de inzet van vrijwilligers. Ook uw hulp is welkom.",
     "en": "Everything at the mandir is done by volunteers. There is always room for another pair of hands.",
-    "hi": "मंदिर का हर काम स्वयंसेवक करते हैं। दो और हाथों के लिए सदा स्थान है।"
+    "hi": "मंदिर के सभी काम स्वयंसेवकों के सहयोग से होते हैं। आपका सहयोग भी स्वागत योग्य है।"
   },
   "join_seva_h": {
     "nl": "Help mee als sewak",
@@ -282,7 +282,7 @@
   "join_seva_p": {
     "nl": "Bij de zondagdienst, op hoogtijdagen, met muziek of achter de schermen.",
     "en": "At the Sunday service, on festival days, with music or behind the scenes.",
-    "hi": "रविवार सेवा में, पर्वों पर, संगीत में या पर्दे के पीछे।"
+    "hi": "रविवार की पूजा, पर्वों, संगीत और अन्य व्यवस्थाओं में सहयोग करें।"
   },
   "join_translate_h": {
     "nl": "Vertaal met ons mee",
@@ -290,14 +290,14 @@
     "hi": "हमारे साथ अनुवाद करें"
   },
   "join_translate_p": {
-    "nl": "Deze site is er in het Nederlands, Engels en Hindi. Vertalingen worden door de gemeenschap gemaakt en nagekeken.",
+    "nl": "Deze website is beschikbaar in het Nederlands, Engels en Hindi. Help mee om de vertalingen te verbeteren en na te kijken.",
     "en": "This site is in Dutch, English and Hindi. Translations are made and checked by the community.",
-    "hi": "यह साइट डच, अंग्रेज़ी और हिंदी में है। अनुवाद समुदाय द्वारा किए और जाँचे जाते हैं।"
+    "hi": "यह वेबसाइट डच, अंग्रेज़ी और हिंदी में उपलब्ध है। अनुवादों को बेहतर बनाने और जाँचने में सहयोग करें।"
   },
   "join_fix_h": {
     "nl": "Ziet u iets dat niet klopt?",
     "en": "Seen something that is not right?",
-    "hi": "कुछ ग़लत दिखा?"
+    "hi": "क्या आपको कोई गलती दिखी?"
   },
   "join_fix_p": {
     "nl": "Een datum, een tijd, een spelling: laat het weten, dan passen we het aan.",
@@ -327,7 +327,7 @@
   "donate_p": {
     "nl": "Met uw vrijwillige bijdrage kunnen we onze spirituele en culturele activiteiten voortzetten. U kunt eenmalig overmaken of een maandelijkse overschrijving instellen bij uw bank.",
     "en": "Your voluntary contribution keeps our spiritual and cultural activities going. You can make a single transfer or set up a monthly one with your bank.",
-    "hi": "आपके स्वैच्छिक सहयोग से हमारी आध्यात्मिक और सांस्कृतिक गतिविधियाँ चलती रहती हैं। आप एक बार या अपने बैंक से मासिक अंतरण कर सकते हैं।"
+    "hi": "आपके स्वैच्छिक योगदान से हमारी आध्यात्मिक और सांस्कृतिक गतिविधियाँ जारी रहती हैं। आप एक बार दान कर सकते हैं या अपने बैंक के माध्यम से मासिक भुगतान की व्यवस्था कर सकते हैं।"
   },
   "donate_holder": {
     "nl": "Ten name van",
@@ -515,7 +515,7 @@
     "hi": "आरती, भजन और कक्षाओं के वीडियो।"
   },
   "s_yt_cta": {
-    "nl": "Abonneer op YouTube",
+    "nl": "Abonneer u op YouTube",
     "en": "Subscribe on YouTube",
     "hi": "YouTube पर सब्सक्राइब करें"
   },
@@ -750,7 +750,7 @@
     "hi": "पंडित राघव नारायण नौ वर्ष के हैं और बहुत छोटी उम्र से कर्मकांड का प्रशिक्षण ले रहे हैं। वे पूजा और हवन करते हैं तथा भजन और कीर्तन प्रस्तुत करते हैं। उनकी प्रतिभा मंदिर त्रिलोकी धाम का भविष्य है।"
   },
   "ppl_follow": {
-    "nl": "Wil je meer praktische inzichten, rust en oude wijsheid meenemen in je dagelijkse leven? Volg en abonneer je dan op mijn kanalen, zodat je geen nieuwe video’s en inspiratie hoeft te missen! 🌿✨",
+    "nl": "Wilt u praktische inzichten, rust en oude wijsheid meenemen in uw dagelijks leven? Volg onze kanalen voor nieuwe video’s en inspiratie.",
     "en": "Would you like more practical insight, calm and old wisdom in your daily life? Follow and subscribe to my channels, so you don’t miss any new videos and inspiration! 🌿✨",
     "hi": "क्या आप अपने रोज़मर्रा के जीवन में और व्यावहारिक समझ, शांति और प्राचीन ज्ञान चाहते हैं? तो मेरे चैनलों को फ़ॉलो और सब्सक्राइब करें, ताकि कोई नया वीडियो या प्रेरणा न छूटे! 🌿✨"
   },
@@ -770,7 +770,7 @@
     "hi": "बातचीत में शामिल हों, साझा करें और जुड़े रहें"
   },
   "ppl_share": {
-    "nl": "Deel dit gerust met iemand die ook wat meer rust en ruimte in zijn hoofd kan gebruiken. Ram Ram, Namaskar 🙏",
+    "nl": "Deel dit gerust met iemand die behoefte heeft aan meer rust en ruimte. Ram Ram, Namaskar 🙏",
     "en": "Feel free to share this with someone who could also use a little more calm and space in their head. Ram Ram, Namaskar 🙏",
     "hi": "इसे किसी ऐसे व्यक्ति के साथ ज़रूर साझा करें जिसे मन में थोड़ी और शांति और जगह की ज़रूरत हो। राम राम, नमस्कार 🙏"
   },
@@ -812,17 +812,17 @@
   "moon_new": {
     "nl": "nieuwe maan",
     "en": "new moon",
-    "hi": "अमावस्या"
+    "hi": "नया चाँद"
   },
   "moon_full": {
     "nl": "volle maan",
     "en": "full moon",
-    "hi": "पूर्णिमा"
+    "hi": "पूर्ण चंद्रमा"
   },
   "moon_note": {
-    "nl": "Berekend, bij benadering. Voor tithi’s en feestdagen geldt de kalender van de pandit.",
+    "nl": "De maanfasen zijn bij benadering berekend. Voor tithi’s en hoogtijdagen volgt u de kalender van de pandit.",
     "en": "Calculated, approximate. For tithis and festival dates the pandit’s calendar decides.",
-    "hi": "गणना द्वारा, लगभग। तिथियों और पर्वों के लिए पंडित जी का पंचांग मान्य है।"
+    "hi": "चंद्रमा की कलाएँ अनुमानित गणना पर आधारित हैं। धार्मिक तिथियों और पर्वों के लिए पंडित जी के पंचांग का पालन करें।"
   },
   "moon_today": {
     "nl": "De maan vandaag",
@@ -832,12 +832,12 @@
   "moon_lit": {
     "nl": "verlicht",
     "en": "lit",
-    "hi": "प्रकाशित"
+    "hi": "प्रकाशित भाग"
   },
   "moon_names": {
-    "nl": "nieuwe maan|wassende sikkel|eerste kwartier|wassende maan|volle maan|afnemende maan|laatste kwartier|afnemende sikkel",
+    "nl": "nieuwe maan|wassende sikkel|eerste kwartier|wassende maan (bijna vol)|volle maan|afnemende maan (bijna vol)|laatste kwartier|afnemende sikkel",
     "en": "new moon|waxing crescent|first quarter|waxing gibbous|full moon|waning gibbous|last quarter|waning crescent",
-    "hi": "अमावस्या|बढ़ता हँसिया|पहला चतुर्थांश|बढ़ता चंद्र|पूर्णिमा|घटता चंद्र|अंतिम चतुर्थांश|घटता हँसिया"
+    "hi": "नया चाँद|बढ़ती चंद्रकला|प्रथम चतुर्थांश|बढ़ता लगभग पूर्ण चंद्रमा|पूर्ण चंद्रमा|घटता लगभग पूर्ण चंद्रमा|अंतिम चतुर्थांश|घटती चंद्रकला"
   },
   "gal_h": {
     "nl": "Foto’s",
@@ -947,12 +947,12 @@
   "les_p": {
     "nl": "Kies een of meer lessen en meld u aan. Een groep start zodra er genoeg aanmeldingen zijn; u krijgt dan bericht.",
     "en": "Choose one or more lessons and sign up. A group starts once enough people have signed up; you will then hear from us.",
-    "hi": "एक या अधिक कक्षाएँ चुनें और नामांकन करें। पर्याप्त नामांकन होते ही समूह शुरू होगा; तब आपको सूचना मिलेगी।"
+    "hi": "एक या अधिक कक्षाएँ चुनें और पंजीकरण करें। पर्याप्त पंजीकरण होने पर समूह शुरू होगा और आपको सूचना दी जाएगी।"
   },
   "les_btn": {
     "nl": "Meld u aan",
     "en": "Sign up",
-    "hi": "नामांकन करें"
+    "hi": "पंजीकरण करें"
   },
   "les_picked": {
     "nl": "Gekozen",
@@ -962,7 +962,7 @@
   "les_which": {
     "nl": "Voor welke lessen?",
     "en": "Which lessons?",
-    "hi": "कौन-सी कक्षाएँ?"
+    "hi": "आप किन कक्षाओं में भाग लेना चाहते हैं?"
   },
   "les_who": {
     "nl": "Voor wie?",
@@ -982,7 +982,7 @@
   "les_send": {
     "nl": "Verstuur aanmelding",
     "en": "Send sign-up",
-    "hi": "नामांकन भेजें"
+    "hi": "पंजीकरण भेजें"
   },
   "les_sunday": {
     "nl": "zondag",
@@ -1000,7 +1000,7 @@
     "hi": "मंदिर में पूजा की कई सामग्रियाँ उपलब्ध हैं। जानना चाहते हैं कि क्या-क्या है, या कुछ मँगवाना है? हमें WhatsApp पर संदेश भेजें।"
   },
   "shop_btn": {
-    "nl": "Stuur een WhatsApp",
+    "nl": "Stuur een WhatsApp-bericht",
     "en": "Message us on WhatsApp",
     "hi": "WhatsApp पर संदेश भेजें"
   },
@@ -1042,7 +1042,7 @@
   "ft_live_h": {
     "nl": "Volg de zondagdienst live",
     "en": "Follow the Sunday service live",
-    "hi": "रविवार सेवा सीधे देखें"
+    "hi": "रविवार की पूजा का सीधा प्रसारण देखें"
   },
   "ft_live_p": {
     "nl": "Voor wie niet kan komen: ouderen, zieken, familie ver weg.",
@@ -1052,7 +1052,7 @@
   "ft_live_next": {
     "nl": "Volgende dienst",
     "en": "Next service",
-    "hi": "अगली सेवा"
+    "hi": "अगली पूजा"
   },
   "ft_live_ph": {
     "nl": "Hier komt de livestream, als het bestuur daartoe besluit.",
@@ -1100,9 +1100,9 @@
     "hi": "बच्चों का कोना"
   },
   "ft_kids_p": {
-    "nl": "Eerste Hindi woorden: tik op een woord om te zien hoe je het zegt en wat het betekent.",
+    "nl": "Uw eerste woorden in het Hindi: tik op een woord om de uitspraak en betekenis te bekijken.",
     "en": "First Hindi words: tap a word to see how to say it and what it means.",
-    "hi": "हिंदी के पहले शब्द: किसी शब्द पर टैप करें और देखें कि उसे कैसे बोलते हैं और उसका अर्थ क्या है।"
+    "hi": "हिंदी के शुरुआती शब्द: किसी शब्द पर टैप करके उसका उच्चारण और अर्थ देखें।"
   },
   "ft_kids_story": {
     "nl": "Verhalen uit de Ramayan",
@@ -1247,7 +1247,7 @@
   "ics": {
     "nl": "Download het jaarprogramma (.ics)",
     "en": "Download the year (.ics)",
-    "hi": "पूरा वर्ष डाउनलोड करें (.ics)"
+    "hi": "वार्षिक कार्यक्रम डाउनलोड करें (.ics)"
   },
   "film_label": {
     "nl": "Korte film zonder geluid: het logo van de mandir, dan het altaar met een groet in het Nederlands, Hindi en Engels.",

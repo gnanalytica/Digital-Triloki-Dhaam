@@ -6,7 +6,7 @@ export const LESSON_BLOGS: { slug: 'geeta' | 'diwali'; title: Tr; date: Tr; summ
     title: { nl: 'Geeta Jayanti en Hindiles', en: 'Geeta Jayanti and Hindi lessons', hi: 'गीता जयंती और हिंदी पाठ' },
     date: { nl: '13 december 2026', en: '13 December 2026', hi: '13 दिसंबर 2026' },
     startTime: '12:00',
-    summary: { nl: 'Oefen het Hindi alfabet, woorden en liedjes, en ontdek de lessen van de Bhagavad Gita.', en: 'Practise the Hindi alphabet, words and songs, and explore teachings from the Bhagavad Gita.', hi: 'हिंदी वर्णमाला, शब्दों और गीतों का अभ्यास करें और भगवद्गीता की शिक्षाएँ जानें।' },
+    summary: { nl: 'Oefen het Hindi-alfabet, woorden en liedjes, en ontdek de lessen van de Bhagavad Gita.', en: 'Practise the Hindi alphabet, words and songs, and explore teachings from the Bhagavad Gita.', hi: 'हिंदी वर्णमाला, शब्दों और गीतों का अभ्यास करें और भगवद्गीता की शिक्षाएँ जानें।' },
   },
   {
     slug: 'diwali',
