@@ -34,6 +34,7 @@ export function ContactForm({ lang, kind, phone, email, children, onSent, ...res
   return (
     <form {...rest} onSubmit={submit}>
       {children}
+      <p className="form-privacy"><a href={`/${lang}/privacy`}>{T.t('privacy_form')}</a></p>
       {/* Left empty by people, filled in by bots. */}
       <label className="hp" aria-hidden="true">Website<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
       <div role="status" className={state === 'fail' || state === 'off' ? 'err' : undefined}>

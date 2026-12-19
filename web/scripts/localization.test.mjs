@@ -37,6 +37,6 @@ test('known gallery and document labels are localized without changing unknown f
   assert.equal(mediaLabel('hindi_alphabets', 'hi'), 'हिंदी वर्णमाला');
   assert.equal(mediaLabel('Teaching Gita Lessons to Kids', 'nl'), 'Gitales voor kinderen');
   assert.equal(mediaLabel('Cursusdag 3', 'hi'), 'Hindu Basics — पाठ 3');
-  assert.equal(mediaLabel('Cursus Hindoe-basics', 'nl'), 'Hindu Basics — lesmateriaal');
+  assert.equal(mediaLabel('Cursus Hindoe-basics', 'nl'), 'Hindu Basics — maart 2024');
   assert.equal(mediaLabel('New_Document', 'nl'), 'New Document');
 });

@@ -3,6 +3,7 @@ export const MAIN_NAV_ITEMS = [['', 'nav_home'], ['festivals', 'nav_calendar'], 
 
 /** Detailed pages and their shareable section anchors. */
 export const PAGES = [
+  { slug: 'privacy', anchor: 'privacy', label: 'privacy_h' },
   { slug: 'community', anchor: 'community', label: 'community_h' },
   { slug: 'store', anchor: 'puja', label: 'store_h' },
   { slug: 'contact', anchor: 'contact', label: 'contact_us' },

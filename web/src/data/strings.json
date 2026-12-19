@@ -250,9 +250,9 @@
     "hi": "पाठ्यक्रम और कक्षाएँ"
   },
   "courses_fixed": {
-    "nl": "Op cursuszondagen. De data voor 2026/2027 volgen.",
-    "en": "On course Sundays. Dates for 2026/2027 to follow.",
-    "hi": "निर्धारित रविवारों को कक्षाएँ होती हैं। 2026/2027 की तिथियाँ जल्द साझा की जाएँगी।"
+    "nl": "Op cursuszondagen. Nieuwe cursusdata worden nog bekendgemaakt.",
+    "en": "On course Sundays. Upcoming course dates will be announced.",
+    "hi": "पाठ्यक्रम के लिए निर्धारित रविवारों को। आगामी तिथियाँ घोषित की जाएँगी।"
   },
   "courses_gated": {
     "nl": "Start zodra er genoeg aanmeldingen zijn.",
@@ -725,9 +725,9 @@
     "hi": "इस मूर्ति का नाम और कथा: पंडित जी देंगे।"
   },
   "ppl_h": {
-    "nl": "Oprichtende leden",
-    "en": "Founding Members",
-    "hi": "संस्थापक सदस्य"
+    "nl": "Oprichters & pandits",
+    "en": "Founders & Pandits",
+    "hi": "संस्थापक एवं पंडित"
   },
   "ppl_role": {
     "nl": "Pandit en geestelijk verzorger",

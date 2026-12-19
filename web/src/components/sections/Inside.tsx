@@ -32,6 +32,7 @@ export function TemplePeople({ lang, site, people }: { lang: Lang; site: Site; p
   const T = tr(lang);
   return <div className="wrap temple-community-people">
         <h2 className="sub" id="people">{T.t('ppl_h')}</h2>
+        <p className="people-dated">{T.t('people_dated')}</p>
         <div className="people">
           {people.map((person) => {
             const portraits: Record<string, string> = {

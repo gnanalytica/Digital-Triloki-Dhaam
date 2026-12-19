@@ -3,6 +3,11 @@ import type { Festival, Lang, Tr } from './types';
 
 // Copy that only exists on the real site (the mockups had no working forms).
 const EXTRA: Record<string, Tr> = {
+  privacy_h: { nl: 'Privacyverklaring', en: 'Privacy notice', hi: 'गोपनीयता सूचना' },
+  privacy_form: { nl: 'Lees hoe de mandir uw gegevens gebruikt.', en: 'Read how the mandir uses your information.', hi: 'जानें कि मंदिर आपकी जानकारी का उपयोग कैसे करता है।' },
+  people_dated: { nl: 'Biografieën gedeeld in 2026; genoemde leeftijden en dienstjaren hebben betrekking op die periode.', en: 'Biographies shared in 2026; ages and years of service refer to that period.', hi: 'ये परिचय 2026 में साझा किए गए थे; उल्लिखित आयु और सेवा की अवधि उसी समय की हैं।' },
+  hindi_sample_open: { nl: 'Bekijk het voorbeeldleerplan', en: 'View the sample curriculum', hi: 'नमूना पाठ्यक्रम देखें' },
+  hindi_sample_note: { nl: 'Eén voorbeeld voor het hele programma. Lesmateriaal per datum wordt toegevoegd zodra het beschikbaar is.', en: 'One sample for the overall programme. Date-specific lesson materials will be added when available.', hi: 'पूरे कार्यक्रम के लिए एक नमूना। प्रत्येक तारीख की अध्ययन सामग्री उपलब्ध होने पर जोड़ी जाएगी।' },
   store_intro: { nl: 'Ontdek de murti’s en mala’s van de mandir, of neem contact op over een ceremonie voor uw familie.', en: 'Explore murtis and malas from the mandir, or enquire about a ceremony for your family.', hi: 'मंदिर में उपलब्ध मूर्तियाँ और मालाएँ देखें या अपने परिवार के लिए संस्कार के बारे में संपर्क करें।' },
   store_browse: { nl: 'Bekijk de artikelen', en: 'Browse the collection', hi: 'सामग्री देखें' },
   store_enquiries: { nl: 'Vragen over een artikel?', en: 'Product enquiries', hi: 'सामग्री के बारे में पूछें' },

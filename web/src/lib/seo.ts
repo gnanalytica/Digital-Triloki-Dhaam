@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { Lang, Site } from './types';
 
-export const SEO_PAGES = ['', 'festivals', 'learning', 'community', 'store', 'contact', 'donate'] as const;
+export const SEO_PAGES = ['', 'festivals', 'learning', 'community', 'store', 'contact', 'donate', 'privacy'] as const;
 export function siteOrigin(env = process.env): string {
   const url = new URL(env.SITE_URL || 'https://trilokidhaam.nl');
   if (!['https:', 'http:'].includes(url.protocol)) throw new Error('SITE_URL must be an HTTP(S) URL');
@@ -12,6 +12,7 @@ export function isIndexable(env = process.env): boolean {
   return env.SITE_INDEXABLE === '1' && (env.VERCEL_ENV === 'production' || (!env.VERCEL_ENV && env.NODE_ENV === 'production'));
 }
 const descriptions: Record<string, Record<Lang, string>> = {
+  privacy: { nl: 'Lees hoe Mandir Triloki Dhaam persoonsgegevens, formulieren en externe diensten op deze website behandelt en hoe u contact opneemt over uw rechten.', en: 'Read how Mandir Triloki Dhaam handles personal information, forms and third-party services on this website, and how to contact the temple about your rights.', hi: 'जानें कि Mandir Triloki Dhaam इस वेबसाइट पर व्यक्तिगत जानकारी, फॉर्म और बाहरी सेवाओं को कैसे संभालता है तथा अपने अधिकारों के लिए कैसे संपर्क करें।' },
   '': { nl: 'Mandir Triloki Dhaam: de Sanatan Dharma Mandir van Eindhoven sinds 2002. Ontdek onze zondagdienst, hoogtijdagen en lessen. Iedereen is welkom.', en: 'Mandir Triloki Dhaam: the Sanatan Dharma Mandir of Eindhoven since 2002. Explore Sunday worship, festivals and classes. Everyone is welcome.', hi: '2002 से आइंडहोवन का सनातन धर्म मंदिर, मंदिर त्रिलोकी धाम। रविवार की पूजा, पर्वों और कक्षाओं की जानकारी पाएँ। सभी का स्वागत है।' },
   visit: { nl: 'Plan uw bezoek aan Mandir Triloki Dhaam in Eindhoven. Bekijk de zondagdienst, route, parkeermogelijkheden en tips voor uw eerste bezoek.', en: 'Plan your visit to Mandir Triloki Dhaam in Eindhoven. Find Sunday service times, directions, parking and a welcoming first-visit guide.', hi: 'आइंडहोवन के मंदिर त्रिलोकी धाम की यात्रा की योजना बनाएँ। रविवार की पूजा का समय, मार्ग, पार्किंग और पहली यात्रा की जानकारी पाएँ।' },
   festivals: { nl: 'Bekijk het jaarprogramma van Mandir Triloki Dhaam Eindhoven: hindoeïstische hoogtijdagen, data en programma’s. Voeg een viering toe aan uw agenda.', en: 'Explore the festival calendar at Mandir Triloki Dhaam Eindhoven, with Hindu celebrations, dates and programmes to add to your calendar.', hi: 'मंदिर त्रिलोकी धाम आइंडहोवन का पर्व कैलेंडर देखें। हिंदू उत्सवों की तिथियाँ और कार्यक्रम जानें और अपने कैलेंडर में जोड़ें।' },

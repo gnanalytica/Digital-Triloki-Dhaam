@@ -34,6 +34,7 @@ export function Footer({ lang, site }: { lang: Lang; site: Site }) {
               <p className="muted" style={{ marginTop: 12, fontSize: '.95rem' }}>{T.t('footer_org')}</p>
             </div>
           </div>
+          <p className="footer-privacy"><Link href={`/${lang}/privacy`}>{T.t('privacy_h')}</Link></p>
           <p className="credit">
             {T.t('built_by')} <a href="https://gnanalytica.com" target="_blank" rel="noopener">Gnanalytica</a>
             <span aria-hidden="true"> · </span><a href="mailto:sandeep@gnanalytica.com">sandeep@gnanalytica.com</a>

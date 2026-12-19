@@ -12,8 +12,8 @@ const CAPTIONS: Record<string, Tr> = {
   'kids making shield': { nl: 'Kinderen maken een schild', en: 'Children making shields', hi: 'ढाल बनाते बच्चे' },
   'kids group photo with diyas they made': { nl: 'Kinderen met hun zelfgemaakte diya’s', en: 'Children with the diyas they made', hi: 'अपने बनाए दीयों के साथ बच्चे' },
   'hindi alphabets': { nl: 'Het Hindi-alfabet', en: 'Hindi alphabet', hi: 'हिंदी वर्णमाला' },
-  'cursus hindoe basics': { nl: 'Hindu Basics — lesmateriaal', en: 'Hindu Basics — course materials', hi: 'Hindu Basics — अध्ययन सामग्री' },
-  'cursus hindoe-basics': { nl: 'Hindu Basics — lesmateriaal', en: 'Hindu Basics — course materials', hi: 'Hindu Basics — अध्ययन सामग्री' },
+  'cursus hindoe basics': { nl: 'Hindu Basics — januari 2023, les 1', en: 'Hindu Basics — January 2023, lesson 1', hi: 'Hindu Basics — जनवरी 2023, पाठ 1' },
+  'cursus hindoe-basics': { nl: 'Hindu Basics — maart 2024', en: 'Hindu Basics — March 2024', hi: 'Hindu Basics — मार्च 2024' },
   'gita shlokas 1': { nl: 'Shloka’s uit de Bhagavad Gita — deel 1', en: 'Bhagavad Gita shlokas — part 1', hi: 'भगवद्गीता के श्लोक — भाग 1' },
 };
 
