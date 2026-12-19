@@ -29,3 +29,8 @@ Supplied biographies contain time-sensitive ages, “24 years”, “around 25 y
 Uploaded PDF contents, text baked into flyers/images/video and multilingual teaching tables are not translated by the website language switch. Their display labels are localized; full document translation is a separate task. Future arbitrary uploaded filenames need explicit localized captions to avoid fallback labels.
 
 Changes are local on `codex/dutch-hindi-review`; not committed, pushed or deployed.
+
+## Live mobile follow-up
+After production deployment of 7ca2dd9, visited all eight primary pages in Dutch and Hindi on trilokidhaam.nl at 390px and 320px (32 page/size checks). No document-wide horizontal overflow, broken loaded images, raw translation keys or sampled untranslated English UI labels were found. Hidden accessibility headings and off-screen honeypot fields were excluded from clipping findings. Opened the Dutch menu and volunteer form, and the Hindi lesson signup form; did not submit data. Proper names and the multilingual welcome film remain intentionally unchanged.
+
+Two narrow-screen presentation issues were reproduced on production: Dutch Facebookgroep extended beyond its text column at 320px, and the Dutch header brand was compressed into three title lines. Added a CSS-only local fix at max-width 380px: wider header content with tighter logo/control gaps, and social-card actions below the name/description. Verified Dutch screenshots and Hindi measurements locally: no clipped social titles or horizontal overflow; temple title fits two lines. Larger layouts are unaffected. These follow-up CSS changes have not yet been committed or deployed.

@@ -1486,3 +1486,13 @@ html.flow main > section > .wrap > h2 + p, html.flow main > section > .wrap > .l
 .breadcrumbs a:focus-visible { outline: 2px solid var(--maroon); outline-offset: 3px; border-radius: 2px; }
 .breadcrumbs [aria-current='page'] { color: var(--muted); }
 .learning-studio-copy h1 { margin-top: 0; }
+
+/* Give longer Dutch labels room on the narrowest phones. */
+@media (max-width: 380px) {
+  .top.page-header .top-row { width: calc(100% - 24px); column-gap: 6px; }
+  .top.page-header .brand { gap: 6px; }
+  .top.page-header .brand .logo { width: 32px; flex-basis: 32px; }
+  .top.page-header .header-donate { padding-inline: 8px; }
+  .social-channel-link { grid-template-columns: 28px minmax(0, 1fr); gap: 6px 12px; padding: 12px; }
+  .social-channel-action { grid-column: 2; justify-self: start; min-height: 32px; }
+}
