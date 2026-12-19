@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { getSite } from './content';
 import { todayInAmsterdam } from './dates';
 import { tr } from './i18n';
-import { isLang } from './types';
+import { LANGS, isLang } from './types';
 
 export type PageProps = { params: Promise<{ lang: string }> };
 
@@ -15,7 +15,7 @@ export async function pageContext({ params }: PageProps) {
 }
 
 /** A page title taken from the same string as the page's own heading. */
-export const titled = (key: string) => async ({ params }: PageProps): Promise<Metadata> => {
+export const titled = (key: string, slug?: string) => async ({ params }: PageProps): Promise<Metadata> => {
   const { lang } = await params;
-  return isLang(lang) ? { title: tr(lang).t(key) } : {};
+  return isLang(lang) ? { title: tr(lang).t(key), ...(slug ? { alternates: { canonical: `/${lang}/${slug}`, languages: Object.fromEntries(LANGS.map(language => [language, `/${language}/${slug}`])) } } : {}) } : {};
 };

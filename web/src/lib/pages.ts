@@ -1,9 +1,8 @@
-/**
- * The sections of the site, in menu order. The home page carries all of them as one flowing page, and the menu
- * scrolls to `anchor` there. Each also has a page of its own at /[lang]/[slug], for sharing and for search engines.
- * `label` is a key in the strings.
- */
+/** Detailed pages and their shareable section anchors. */
 export const PAGES = [
+  { slug: 'community', anchor: 'community', label: 'community_h' },
+  { slug: 'store', anchor: 'puja', label: 'store_h' },
+  { slug: 'contact', anchor: 'contact', label: 'contact_us' },
   { slug: 'visit', anchor: 'wegwijs', label: 'nav_visit' },
   { slug: 'festivals', anchor: 'jaar', label: 'nav_calendar' },
   { slug: 'knowledge', anchor: 'kennis', label: 'nav_learn' },
@@ -12,3 +11,20 @@ export const PAGES = [
   { slug: 'connect', anchor: 'volg', label: 'nav_connect' },
   { slug: 'donate', anchor: 'doneren', label: 'nav_donate' },
 ] as const;
+
+/** Learning moved into its own space; preserve links into every resource. */
+export function isLearningAnchor(anchor: string): boolean {
+  return ['kennis', 'knowledge-corner', 'kids-corner', 'student-corner', 'hindi-schedule'].includes(anchor) || anchor.startsWith('blog-');
+}
+export function sectionHref(lang: string, anchor: string): string {
+  const routes: Record<string, string> = {
+    wegwijs: 'visit', 'getting-there': 'visit', 'visit-entry': 'visit', 'visit-service': 'visit', faq: 'visit', binnen: 'visit',
+    jaar: 'festivals', 'festival-list': 'festivals', 'festival-details': 'festivals',
+    community: 'community', people: 'community', 'core-team': 'community', samen: 'community', 'photos-gallery': 'community', sangam: 'community', volg: 'community', verbinden: 'community', 'volunteer-form': 'community',
+    puja: 'store', 'route-services': 'store', 'route-contact': 'store',
+    contact: 'contact', 'route-conversation': 'contact', 'contact-channels': 'contact',
+    doneren: 'donate', lessen: 'learning', 'les-form': 'learning', 'learning-highlight': 'learning', learning: 'learning',
+  };
+  const route = isLearningAnchor(anchor) ? 'learning' : routes[anchor];
+  return `/${lang}${route ? `/${route}` : ''}#${anchor}`;
+}

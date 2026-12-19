@@ -31,7 +31,7 @@ export function More({ lang, site }: { lang: Lang; site: Site; today: string }) 
     <section className="band band-wish" id="wensen">
       <div className="wrap">
         <h2>{T.t('wish_h')}</h2>
-        <p className="lead" style={{ marginTop: 12 }}>{T.t('wish_p')}</p>
+        <p className="lead" style={{ marginTop: 12 }}>{T.t('more_between_visits')}</p>
         <div className="wishes feats">
           <article className="wish feat">
             <Head k="live" />

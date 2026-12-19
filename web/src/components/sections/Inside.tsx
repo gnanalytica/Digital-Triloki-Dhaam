@@ -1,111 +1,80 @@
 'use client';
-import { useState } from 'react';
-import extras from '@/data/extras.json';
+import { MurtiViewer } from '../MurtiViewer';
 import { tr } from '@/lib/i18n';
-import type { Lang, Site, Tr } from '@/lib/types';
-import { G } from '../Gloss';
+import type { Lang, Site } from '@/lib/types';
 import { YouTubePlayer } from '../YouTubePlayer';
+import type { WebsiteVolunteer } from '@/lib/website-community';
+import { VisitIcon } from '../VisitIcon';
 
-// The murtis are listed in the order supplied for the altar photograph. The general descriptions need the pandit's
-// check, and the pandit will add a video for each.
-const MURTIS = extras.murtis as { name: Tr; body: Tr }[];
 const PARKING_VIDEO = [{ id: 'kGwoHtNhrU0' }];
 const ROUTE_VIDEO = [{ id: 'kYCeOv0Q8Jw' }];
 
-/** Inside the mandir: the altar with numbered murtis and the people. */
-export function Inside({ lang, site }: { lang: Lang; site: Site }) {
+/** Inside the mandir: the murti portraits and the people. */
+export function Inside({ lang, site, showViewer = true }: { lang: Lang; site: Site; showViewer?: boolean }) {
   const T = tr(lang);
-  const [spot, setSpot] = useState(0);
   return (
     <section className="band band-in" id="binnen">
       <div className="wrap">
         <h2>{T.t('in_h')}</h2>
-        <p className="lead" style={{ marginTop: 12 }}>{T.t('in_p')}</p>
-        <div className="murtis">
-          <div className="murti-photo" role="region" aria-label={T.t('altar_alt')} tabIndex={0}>
-            <div className="murti-map">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/altar.jpg" alt={T.t('altar_alt')} width={3840} height={1640} loading="lazy" />
-              <div>
-                {(extras.spots as number[][]).map((s, n) => (
-                  <button key={n} type="button" className="spot" aria-pressed={n === spot} aria-label={T.L(MURTIS[n].name)} style={{ left: s[0] + '%', top: s[1] + '%' }} onClick={() => setSpot(n)}>{n + 1}</button>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div id="murti-info" aria-live="polite">
-            {/* The key remounts the card for each murti, so its text is always fresh even when a browser's
-                translate feature or an extension has replaced the text on the page. */}
-            <div className="murti-card" key={spot} translate="no">
-              <small>{T.t('spot_t')} {spot + 1} / {MURTIS.length}</small>
-              <h3>{T.L(MURTIS[spot].name)}</h3>
-              <p><G lang={lang}>{T.L(MURTIS[spot].body)}</G></p>
-              <div className="murti-pick" role="group">
-                {MURTIS.map((m, n) => <button key={m.name.nl} type="button" className="chip-m" aria-pressed={n === spot} onClick={() => setSpot(n)}>{T.L(m.name)}</button>)}
-              </div>
-            </div>
-          </div>
-        </div>
+        <p className="temple-history-note">{T.t('brand_slogan')}</p>
+        {showViewer && <>
+          <MurtiViewer lang={lang} />
+        </>}
 
-        <h3 className="sub">{T.t('ppl_h')}</h3>
-        <div className="people">
-          <article className="person pandit">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/pandit-vinay.jpg" alt="Pandit Vinay Narain" width={800} height={1000} loading="lazy" />
-            <div><h4>Pandit Vinay Narain</h4><small>{T.t('ppl_role')}</small><p>{T.t('ppl_bio')}</p>
-            {site.pandit && (<>
-              <p>{T.t('ppl_follow')}</p>
-              <ul className="pandit-links">
-                {([['instagram', 'ic-ig-color', 'Instagram', 'ppl_short'], ['tiktok', 'ic-tt', 'TikTok', 'ppl_short'], ['youtube', 'ic-yt-red', 'YouTube', 'ppl_long'], ['facebook', 'ic-fb-color', 'Facebook', 'ppl_talk']] as const).map(([key, icon, label, about]) => (
-                  <li key={key}><a target="_blank" rel="noopener" href={site.pandit![key]}><svg aria-hidden="true"><use href={'#' + icon} /></svg><span><b>{label}</b><span>{T.t(about)}</span></span></a></li>
-                ))}
-              </ul>
-              <p>{T.t('ppl_share')}</p>
-            </>)}
-            </div>
-          </article>
-          <article className="person profile">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/krishna-didiji.jpg" alt="Pandita Krishna Didi Ji" width={1200} height={1600} loading="lazy" />
-            <div><h4>Pandita Krishna Didi Ji</h4><p>{T.t('ppl_krishna_bio')}</p></div>
-          </article>
-          <article className="person profile">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/raghav-panditji.jpg" alt="Pandit Raghav Narain" width={1200} height={1600} loading="lazy" />
-            <div><h4>Pandit Raghav Narain</h4><p>{T.t('ppl_raghav_bio')}</p></div>
-          </article>
-        </div>
+
 
       </div>
     </section>
   );
 }
 
+export function TemplePeople({ lang, site, people }: { lang: Lang; site: Site; people: WebsiteVolunteer[] }) {
+  const T = tr(lang);
+  return <div className="wrap temple-community-people">
+        <h3 className="sub" id="people">{T.t('ppl_h')}</h3>
+        <div className="people">
+          {people.map((person) => {
+            const portraits: Record<string, string> = {
+              'Pandit Vinay Narain': '/assets/people/pandit-vinay-cutout.webp',
+              'Pandita Krishna Didi Ji': '/assets/people/krishna-didiji-cutout.webp',
+              'Pandit Raghav Narain': '/assets/people/raghav-panditji-cutout.webp',
+              'Pandit Harry Narain': '/assets/people/harry-narain-cutout.webp',
+            };
+            const social = person.name === 'Pandit Vinay Narain' ? site.pandit : person.name === 'Pandita Krishna Didi Ji' ? site.pandita : undefined;
+            return <article className="person profile" key={person.name}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <div className={`people-portrait${portraits[person.name] ? '' : ' people-photo'}`}><img src={portraits[person.name] ?? person.photo} alt={person.name} width={800} height={1000} loading="lazy" /></div>
+              <div><h4>{person.name}</h4><p>{T.L(person.description)}</p>
+                {social && <nav className="profile-socials" aria-label={`${person.name} — ${T.t('social_directory_h')}`}>
+                  {([['instagram', 'ic-ig-color', 'Instagram'], ['tiktok', 'ic-tt', 'TikTok'], ['youtube', 'ic-yt-red', 'YouTube'], ['facebook', 'ic-fb-color', 'Facebook']] as const).map(([key, icon, label]) => social[key] && <a key={key} href={social[key]} target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href={'#' + icon} /></svg><span>{label}</span></a>)}
+                </nav>}
+              </div>
+            </article>;
+          })}
+        </div>
+  </div>;
+}
+
 export function GettingThere({ lang, site }: { lang: Lang; site: Site }) {
   const T = tr(lang), x = site.temple;
-  return (
-    <section className="band" id="getting-there">
-      <div className="wrap">
-        <h2>{T.t('prac_h')}</h2>
-        <div className="practical">
-          <div>
-            <h4>{T.t('prac_park')}</h4><p>{T.t('prac_park_p')}</p>
-            <a target="_blank" rel="noopener" href="https://maps.app.goo.gl/SR1n7n2FVQM8eQgu9?g_st=ac">{T.t('park_map')}</a>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="parking-image" src="/assets/parking.jpg" alt={T.t('park_image')} width={1600} height={1273} loading="lazy" />
-            <YouTubePlayer lang={lang} videos={PARKING_VIDEO} title={T.t('park_video')} />
-            <a target="_blank" rel="noopener" href="https://www.youtube.com/shorts/kGwoHtNhrU0">{T.t('park_video')} (YouTube)</a>
-          </div>
-          <div><h4>{T.t('prac_ov')}</h4><p>{T.t('prac_ov_p')} <b>{x.street}, {x.postal}</b>.</p><p style={{ marginTop: 10 }}><a target="_blank" rel="noopener" href="https://9292.nl/">9292.nl</a></p></div>
-          <div className="map">
-            <p><b>{x.street}, {x.postal}</b></p>
-            <iframe className="practical-map" title={T.t('map_title')} src={`https://maps.google.com/maps?q=${encodeURIComponent(`${x.street}, ${x.postal}`)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-            <a className="btn btn-line" target="_blank" rel="noopener" href={x.maps}>{T.t('route')}</a>
-            <YouTubePlayer lang={lang} videos={ROUTE_VIDEO} title={T.t('route_video')} />
-            <a target="_blank" rel="noopener" href="https://www.youtube.com/shorts/kYCeOv0Q8Jw">{T.t('route_video')} (YouTube)</a>
-          </div>
-        </div>
+  return <section className="wrap visit-stage visit-arrival" id="getting-there" aria-labelledby="arrival-title">
+    <div className="visit-stage-heading"><span aria-hidden="true">01</span><div><h3 id="arrival-title">{T.t('visit_arrive')}</h3><p>{x.street}, {x.postal}</p></div></div>
+    <div className="arrival-layout">
+      <div className="arrival-map">
+        <iframe title={T.t('map_title')} src={`https://maps.google.com/maps?q=${encodeURIComponent(`${x.street}, ${x.postal}`)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        <a className="arrival-directions" target="_blank" rel="noopener noreferrer" href={x.maps}><VisitIcon name="pin" />{T.t('route')}<span aria-hidden="true">↗</span></a>
       </div>
-    </section>
-  );
+      <div className="arrival-options">
+        <div className="arrival-parking">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <a target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/SR1n7n2FVQM8eQgu9?g_st=ac" aria-label={T.t('park_map')}><img src="/assets/parking.jpg" alt={T.t('park_image')} width={1600} height={1273} loading="lazy" /></a>
+          <div><h4>{T.t('prac_park')}</h4><p>{T.t('prac_park_p')}</p><a target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/SR1n7n2FVQM8eQgu9?g_st=ac">{T.t('park_map')}</a></div>
+        </div>
+        <div className="arrival-transit"><h4>{T.t('prac_ov')}</h4><p>{T.t('prac_ov_p')} <b>{x.street}, {x.postal}</b>.</p><a target="_blank" rel="noopener noreferrer" href="https://9292.nl/">9292.nl ↗</a></div>
+      </div>
+    </div>
+    <details className="arrival-videos"><summary>{T.t('visit_route_videos')}</summary>
+      <YouTubePlayer lang={lang} portrait videos={[{ ...PARKING_VIDEO[0], label: T.t('park_video') }, { ...ROUTE_VIDEO[0], label: T.t('route_video') }]} title={T.t('visit_route_videos')} />
+    </details>
+  </section>;
 }

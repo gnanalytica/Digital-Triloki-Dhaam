@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 function ArrowIcon() {
-  return <svg viewBox="0 0 24 32" aria-hidden="true"><path d="M18 2 3 16 18 30 22 26 11 16 22 6Z" /></svg>;
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" /></svg>;
 }
 
 export function FrameCarousel({ children, previous, next, onMove, disabled = false, wide = false }: {

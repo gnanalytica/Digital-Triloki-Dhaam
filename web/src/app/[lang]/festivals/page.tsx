@@ -1,18 +1,9 @@
-import { Follow } from '@/components/sections/Follow';
 import { Year } from '@/components/sections/Year';
-import { pageContext, titled, type PageProps } from '@/lib/page';
 import { getWebsiteFiles } from '@/lib/website-files';
-
+import { pageContext, titled, type PageProps } from '@/lib/page';
 export const revalidate = 3600;
-export const generateMetadata = titled('year_h');
-
+export const generateMetadata = titled('nav_calendar', 'festivals');
 export default async function Page(props: PageProps) {
-  const { lang, site, today } = await pageContext(props);
-  const files = getWebsiteFiles();
-  return (
-    <main id="main">
-      <Year lang={lang} site={site} today={today} gallery={files.gallery} flyers={files.flyers} />
-      <Follow lang={lang} site={site} today={today} />
-    </main>
-  );
+  const { lang, site, today, T } = await pageContext(props);
+  return <main id="main" className="detail-page home-flow"><h1 className="page-title-hidden">{T.t('nav_calendar')}</h1><Year lang={lang} site={site} today={today} gallery={getWebsiteFiles().gallery} /></main>;
 }

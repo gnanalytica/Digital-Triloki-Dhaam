@@ -6,17 +6,18 @@ import type { Lang } from '@/lib/types';
 type State = 'idle' | 'sending' | 'ok' | 'fail' | 'off';
 
 /**
- * A form that posts its named fields to /api/contact, which e-mails them to the mandir. If e-mail has not been
+ * A form that posts its named fields to /api/contact, which writes them to the mandir’s Google Sheet. If delivery has not been
  * configured yet, the visitor is told so and given the phone number and address instead of a false "sent".
  */
-export function ContactForm({ lang, kind, phone, email, children, ...rest }: {
-  lang: Lang; kind: string; phone: string; email: string; children: React.ReactNode;
+export function ContactForm({ lang, kind, phone, email, children, onSent, ...rest }: {
+  lang: Lang; kind: string; phone: string; email: string; children: React.ReactNode; onSent?: () => void;
 } & Omit<React.FormHTMLAttributes<HTMLFormElement>, 'onSubmit'>) {
   const T = tr(lang);
   const [state, setState] = useState<State>('idle');
 
   async function submit(ev: React.FormEvent<HTMLFormElement>) {
     ev.preventDefault();
+    if (state === 'sending') return;
     const form = ev.currentTarget, fields: Record<string, string> = {};
     new FormData(form).forEach((value, key) => {
       if (typeof value !== 'string' || !value) return;
@@ -25,7 +26,7 @@ export function ContactForm({ lang, kind, phone, email, children, ...rest }: {
     setState('sending');
     try {
       const res = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind, lang, fields }) });
-      if (res.ok) { setState('ok'); form.reset(); }
+      if (res.ok) { setState('ok'); form.reset(); onSent?.(); }
       else setState(res.status === 503 ? 'off' : 'fail');
     } catch { setState('fail'); }
   }

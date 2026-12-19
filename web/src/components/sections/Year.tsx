@@ -1,18 +1,17 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import heritage from '@/data/heritage.json';
 import knowledge from '@/data/knowledge.json';
 import { googleCalendarURL } from '@/lib/calendar';
 import { festivalsAt } from '@/lib/dates';
-import { festivalEventData, festivalMonths, festivalOccurrences } from '@/lib/festival-events';
+import { festivalEventData, festivalOccurrences } from '@/lib/festival-events';
 import { day, daysBetween, startOf, tr, type T as Tx } from '@/lib/i18n';
 import { moonAt, moons } from '@/lib/moon';
 import { useNow } from '@/lib/useNow';
 import type { FestivalNow, KnowledgeItem, Lang, Site, Tr } from '@/lib/types';
 import { G } from '../Gloss';
-import { ContactForm, WhoFields } from '../ContactForm';
+import { InlineSignup, useSignup } from '../Signup';
 import { LampRow } from './Lamps';
-import { Flyers, PhotoGallery } from './WebsiteFiles';
 import type { WebsiteFile } from '@/lib/website-files';
 
 const ALIASES = heritage.aliases as Record<string, string[]>;
@@ -28,6 +27,12 @@ function Ring({ year, fests, next, chosen, now, T, onPick }: { year: number; fes
   const jan1 = new Date(year, 0, 1), length = daysBetween(jan1, new Date(year + 1, 0, 1));
   const deg = (d: Date) => (daysBetween(jan1, startOf(d)) / length) * 360;
   const thisYear = now.getFullYear() === year;
+  const selectedAngle = deg(day(chosen.date));
+  const [pointerAngle, setPointerAngle] = useState(selectedAngle);
+  useEffect(() => {
+    // Take the shortest path across December/January, without rotating the dates.
+    setPointerAngle((previous) => previous + ((selectedAngle - previous + 180) % 360 + 360) % 360 - 180);
+  }, [selectedAngle]);
   const sky = useMemo(() => moons(year), [year]);
 
   let last: number | null = null, inner = false;
@@ -40,7 +45,7 @@ function Ring({ year, fests, next, chosen, now, T, onPick }: { year: number; fes
   });
 
   return (
-    <svg viewBox="-214 -214 428 428" role="group">
+    <svg viewBox="-214 -214 428 428" role="group" aria-label={T.t('calendar_ring')}>
       <circle className="inner-track" r="124" /><circle className="track" r="150" />
       {Array.from({ length: 12 }, (_, m) => {
         const a = deg(new Date(year, m, 1)), p = at(158, a), q = at(168, a), lab = at(184, deg(new Date(year, m, 16)));
@@ -67,23 +72,47 @@ function Ring({ year, fests, next, chosen, now, T, onPick }: { year: number; fes
           </g>
         );
       })}
+      <g className="selection-orbit" aria-hidden="true" style={{ transform: `rotate(${pointerAngle}deg)` }}>
+        <path d="M-5 -172 L0 -163 L5 -172" />
+      </g>
       {sky.map((m) => { const p = at(204, deg(m.date)); return <circle key={+m.date} className={m.type === 'new' ? 'moon-n' : 'moon-f'} cx={p[0]} cy={p[1]} r="4.2" />; })}
     </svg>
   );
 }
 
-export function Year({ lang, site, today, gallery, flyers }: { lang: Lang; site: Site; today: string; gallery: WebsiteFile[]; flyers: WebsiteFile[] }) {
+export function Year({ lang, site, today, gallery, preview = false }: { lang: Lang; site: Site; today: string; gallery: WebsiteFile[]; preview?: boolean }) {
+  const { open } = useSignup();
   const T = tr(lang), now = useNow(today), t0 = startOf(now);
   const fests = festivalsAt(site.festivals, now), next = fests.find((f) => !f.past);
   const [picked, setPicked] = useState<string | null>(null), [status, setStatus] = useState('');
-  const [scheduleMonth, setScheduleMonth] = useState<string | null>(null);
+  const festivalList = useRef<HTMLOListElement>(null);
+  const selectedFestival = useRef<HTMLButtonElement>(null);
   const chosen = fests.find((f) => f.id === (picked ?? next?.id)) ?? fests[fests.length - 1];
   const cd = day(chosen.date), sameMonthEnd = chosen.end && day(chosen.end).getMonth() === cd.getMonth();
   const daysTo = daysBetween(t0, cd), about = ABOUT.get(EXPLAIN[chosen.id] ?? ''), moon = moonAt(now);
   const occurrences = festivalOccurrences(site.festivals);
-  const months = festivalMonths(occurrences);
-  const activeMonth = scheduleMonth && months.some(({ month }) => month === scheduleMonth) ? scheduleMonth : months[0]?.month;
   const eventData = { '@context': 'https://schema.org', '@graph': festivalEventData(occurrences, site, T) };
+
+  useEffect(() => {
+    if (!preview) setPicked(new URLSearchParams(window.location.search).get('festival'));
+  }, [preview]);
+  useEffect(() => {
+    const pickFestival = (event: Event) => {
+      const id = (event as CustomEvent<string>).detail;
+      if (site.festivals.some((festival) => festival.id === id)) setPicked(id);
+    };
+    window.addEventListener('mtd:festival', pickFestival);
+    return () => window.removeEventListener('mtd:festival', pickFestival);
+  }, [site.festivals]);
+
+  useEffect(() => {
+    const list = festivalList.current, selected = selectedFestival.current;
+    if (!list || !selected) return;
+    const bounds = list.getBoundingClientRect(), row = selected.getBoundingClientRect();
+    if (row.top >= bounds.top + 8 && row.bottom <= bounds.bottom - 8) return;
+    list.scrollTo({ top: list.scrollTop + row.top - bounds.top - 12,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }, [chosen.id]);
 
   // Search matches the programme's own names and the other names people use for the same day (Divali, Deepavali, Holi…).
   function find(q: string) {
@@ -96,20 +125,31 @@ export function Year({ lang, site, today, gallery, flyers }: { lang: Lang; site:
   }
 
   return (
-    <section className="band band-year" id="jaar">
+    <section className={"band band-year" + (preview ? " home-calendar" : "")} id="jaar">
       <div className="wrap">
         <h2>{T.t('year_h')}</h2>
-        <div className="find">
+        <p className="calendar-hint">{T.t('festival_list_hint')}</p>
+        {!preview && <div className="find">
           <label htmlFor="fest-find">{T.t('find_label')}</label>
           <input type="text" id="fest-find" placeholder={T.t('find_ph')} autoComplete="off" onChange={(ev) => find(ev.target.value)} />
           <span role="status">{status}</span>
-        </div>
+        </div>}
         <div className="year">
-          <div className="ring">
+          <div className="festival-browser">
+          <div className="ring" id="festival-ring">
             <Ring year={site.year} fests={fests} next={next} chosen={chosen} now={now} T={T} onPick={setPicked} />
             <div className="ring-centre" key={chosen.id}><span>{T.fmt(cd, { month: 'long' })}</span><b>{sameMonthEnd ? `${cd.getDate()} – ${day(chosen.end!).getDate()}` : cd.getDate()}</b><i>{T.L(chosen.name)}</i></div>
           </div>
-          <div className="fest" aria-live="polite" key={chosen.id}>
+          <ol className="festival-list" id="festival-list" ref={festivalList} aria-label={T.t('festival_browse')}>
+            {fests.map((festival) => <li key={festival.id}>
+              <button type="button" ref={festival.id === chosen.id ? selectedFestival : undefined} aria-pressed={festival.id === chosen.id} aria-controls="festival-details" onClick={() => setPicked(festival.id)}>
+                <time dateTime={festival.date}>{T.range(festival)}</time>
+                <span><strong>{T.L(festival.name)}</strong><small>{T.hours(festival)}{festival.pending ? ` · ${T.t('to_confirm')}` : ''}</small></span>
+              </button>
+            </li>)}
+          </ol>
+          </div>
+          <div className="fest" id="festival-details" aria-live="polite" key={chosen.id}>
             {next?.id === chosen.id && <span className="badge">{daysTo > 0 ? T.inDays(daysTo) : T.t('today')}</span>}
             <h3>{T.L(chosen.name)}</h3>
             <div className="when">{T.range(chosen)}</div>
@@ -125,38 +165,25 @@ export function Year({ lang, site, today, gallery, flyers }: { lang: Lang; site:
               </div>
             )}
             {!chosen.past && !chosen.pending && (
-              <div className="register">
-                <h4>{T.t('reg_h')}</h4>
-                <p className="muted">{T.t('reg_p')}</p>
-                {/* One row per family, in the "Registrations" tab; "event" says which day it is for, "people" how many come. */}
-                <ContactForm lang={lang} kind="registration" phone={site.temple.phone} email={site.temple.email} key={chosen.id}>
-                  <input type="hidden" name="event" value={`${chosen.id} ${chosen.date}`} />
-                  <WhoFields lang={lang} />
-                  <label><span>{T.t('reg_people')}</span><input type="number" name="people" min={1} max={30} step={1} defaultValue={1} required inputMode="numeric" /></label>
-                  <button className="btn">{T.t('reg_btn')}</button>
-                </ContactForm>
-              </div>
+              <button type="button" className="btn btn-line" onClick={() => open('registration', 'festival', { event: `${chosen.id} ${chosen.date}` })}>{T.t('reg_h')}</button>
             )}
           </div>
         </div>
-        <div className="schedule-list">
-          <h3>{T.t('schedule_list')}</h3>
-          <div className="schedule-months" role="group" aria-label={T.t('schedule_month')}>
-            {months.map(({ month }) => <button key={month} type="button" className="chip" aria-pressed={month === activeMonth} onClick={() => setScheduleMonth(month)}>
-              {T.fmt(day(`${month}-01`), { month: 'short' })}
-            </button>)}
-          </div>
-          {months.map(({ month, events }) => <div key={month} hidden={month !== activeMonth}>
+        <InlineSignup location="festival" lang={lang} site={site} today={today} />
+        {!preview && <>
+        <details className="full-year-schedule" id="full-year-programme">
+          <summary>{T.t('schedule_list')}</summary>
+          <div className="full-year-scroll">
             <table className="schedule-table">
               <thead><tr><th scope="col">{T.t('schedule_date')}</th><th scope="col">{T.t('schedule_event')}</th><th scope="col">{T.t('schedule_time')}</th></tr></thead>
-              <tbody>{events.map((f) => <tr key={f.id}>
-                <td><time dateTime={f.date}>{T.range(f)}, {site.year}</time></td>
-                <td>{T.L(f.name)}{f.pending && ` (${T.t('to_confirm')})`}</td>
-                <td>{T.hours(f)}</td>
+              <tbody>{occurrences.map((festival) => <tr key={festival.id}>
+                <td><time dateTime={festival.date}>{T.range(festival)}, {site.year}</time></td>
+                <td>{T.L(festival.name)}{festival.pending && ` (${T.t('to_confirm')})`}</td>
+                <td>{T.hours(festival)}</td>
               </tr>)}</tbody>
             </table>
-          </div>)}
-        </div>
+          </div>
+        </details>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventData).replace(/</g, '\\u003c') }} />
         <div className="moon-line">
           <span><i className="moon-new" />{T.t('moon_new')}</span><span><i className="moon-full" />{T.t('moon_full')}</span>
@@ -169,8 +196,8 @@ export function Year({ lang, site, today, gallery, flyers }: { lang: Lang; site:
           <p style={{ marginTop: 16 }}><a className="btn btn-line" href="https://www.drikpanchang.com/panchang/day-panchang.html" target="_blank" rel="noopener">{T.t('panchang_link')}</a></p>
         </div>
         <p className="muted" style={{ marginTop: 28, maxWidth: '80ch', fontSize: '.98rem' }}>{T.t('festival_time_note')} {T.t('calendar_why')}</p>
-        {flyers.length > 0 && <Flyers files={flyers} lang={lang} />}
-        {gallery.length > 0 && <PhotoGallery files={gallery} lang={lang} />}
+
+        </>}
       </div>
     </section>
   );

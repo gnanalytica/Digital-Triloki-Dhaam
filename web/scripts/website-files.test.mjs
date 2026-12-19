@@ -33,7 +33,8 @@ test('lists supported files with filename titles and encoded links', () => {
   assert.match(files.flyers[0].contentHash, /^[a-f0-9]{64}$/);
   assert.deepEqual(files['hindi-curriculum'].map((file) => file.title), ['Lesson 2', 'Lesson 10']);
   for (const folder of ['hindi-lessons', 'hindu-basics', 'hindi-basics-books', 'hindu-dharma-books']) {
-    assert.deepEqual(files[folder], [{ title: 'A book', href: `/website/${folder}/A%20book.pdf` }]);
+    assert.deepEqual(files[folder].map(({ contentHash, ...file }) => file), [{ title: 'A book', href: `/website/${folder}/A%20book.pdf` }]);
+    assert.match(files[folder][0].contentHash, /^[a-f0-9]{64}$/);
   }
 });
 
@@ -54,4 +55,12 @@ test('surfaces filesystem errors other than a missing folder', () => {
 test('missing folders produce empty lists', () => {
   const files = getWebsiteFiles(path.join(root, 'missing'));
   assert.ok(Object.values(files).every((items) => items.length === 0));
+});
+
+test('cached hashes refresh when a document changes', () => {
+  const before = getWebsiteFiles(root)['hindi-lessons'][0].contentHash;
+  writeFileSync(path.join(root, 'hindi-lessons', 'A book.pdf'), 'Updated document');
+  const after = getWebsiteFiles(root)['hindi-lessons'][0].contentHash;
+  assert.notEqual(after, before);
+  assert.equal(getWebsiteFiles(root)['hindi-lessons'][0].contentHash, after);
 });

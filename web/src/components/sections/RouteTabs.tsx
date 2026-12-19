@@ -19,16 +19,18 @@ const ROUTES = [
   { id: 'talk', label: 'd_talk', icon: 'M4 5h16v11h-9l-4 4v-4H4zM24 11h4v11h-3v4l-4-4h-8v-2' },
 ] as const;
 type RouteId = (typeof ROUTES)[number]['id'];
-export type RouteGroup = 'all' | 'visit' | 'contact' | 'help' | 'learn';
+export type RouteGroup = 'all' | 'visit' | 'contact' | 'help' | 'learn' | 'services' | 'conversation';
 const GROUPS: Record<RouteGroup, readonly RouteId[]> = {
-  all: ['first', 'date', 'ritual', 'help', 'learn', 'talk'],
+  all: ['first', 'ritual', 'help', 'learn', 'talk'],
   visit: ['first', 'date'],
   contact: ['ritual', 'talk'],
+  services: ['ritual'],
+  conversation: ['talk'],
   help: ['help'],
   learn: ['learn'],
 };
 
-export function RouteTabs({ lang, site, today, group = 'visit' }: { lang: Lang; site: Site; today: string; group?: RouteGroup }) {
+export function RouteTabs({ lang, site, today, group = 'visit', embedded = false }: { lang: Lang; site: Site; today: string; group?: RouteGroup; embedded?: boolean }) {
   const T = tr(lang), now = useNow(today), x = site.temple;
   const [pick, setPick] = useState<RouteId>(GROUPS[group][0]);
   const routes = ROUTES.filter((r) => GROUPS[group].includes(r.id));
@@ -59,6 +61,7 @@ export function RouteTabs({ lang, site, today, group = 'visit' }: { lang: Lang; 
     tabs.current?.querySelector<HTMLButtonElement>(`[data-route="${next}"]`)?.focus();
   }
 
+  const Heading = embedded ? 'h3' : 'h2';
   let panel: React.ReactNode;
   if (pick === 'first') {
     const s = nextService(now, site.service);
@@ -68,15 +71,18 @@ export function RouteTabs({ lang, site, today, group = 'visit' }: { lang: Lang; 
           <h3>{T.t('first_h')}</h3>
           <div className="big">{s.today ? T.t('today') : T.fmt(s.date, { weekday: 'long', day: 'numeric', month: 'long' })}, {hours}</div>
           <p>{x.street}, {x.postal}<br /><a href={x.maps}>{T.t('route')}</a></p>
-          <ul className="list">
-            {site.programme.map((p) => <li key={p.start}><span><b>{T.L(p.title)}</b><br /><span className="muted"><G lang={lang}>{T.L(p.desc)}</G></span></span><span className="t">{p.start}</span></li>)}
-          </ul>
-          <p><G lang={lang}>{T.t('first_bell')}</G></p>
+          {group !== 'all' && <ol className="service-timeline">
+            {site.programme.map((p) => <li key={p.start}>
+              <time dateTime={p.start}>{p.start}</time>
+              <div><h4>{T.L(p.title)}</h4><p><G lang={lang}>{T.L(p.desc)}</G></p></div>
+            </li>)}
+          </ol>}
+          {group !== 'all' && <p><G lang={lang}>{T.t('first_bell')}</G></p>}
         </div>
         <div>
           <p><G lang={lang}>{T.t('first_p')}</G></p>
-          <ul className="list">{site.etiquette.map((e) => <li key={e.nl}><G lang={lang}>{T.L(e)}</G></li>)}</ul>
-          <p><Link href={`/${lang}/visit`}>{T.t('in_h')}</Link></p>
+          {group !== 'all' && <ul className="visit-guidelines">{site.etiquette.map((e) => <li key={e.nl}><G lang={lang}>{T.L(e)}</G></li>)}</ul>}
+          {group !== 'all' && <p><Link href={`/${lang}/visit#binnen`}>{T.t('in_h')}</Link></p>}
         </div>
       </>
     );
@@ -85,7 +91,7 @@ export function RouteTabs({ lang, site, today, group = 'visit' }: { lang: Lang; 
       <>
         <div>
           <h3>{T.t('upcoming_h')}</h3>
-          <ul className="list">
+          <ul className="list event-list">
             <li><span><b>{T.t('every_sunday')}</b></span><span className="t">{hours}</span></li>
             {upcoming(site.festivals, now, 5).map((f) => (
               <li key={f.id}>
@@ -99,7 +105,7 @@ export function RouteTabs({ lang, site, today, group = 'visit' }: { lang: Lang; 
         <div>
           <p>{T.t('festival_time_note')}</p>
           <p className="muted">{T.t('calendar_why')}</p>
-          <p><Link className="btn" href={`/${lang}/festivals`}>{T.t('all_festivals')}</Link></p>
+          <p><Link className="btn" href={`/${lang}/festivals#jaar`}>{T.t('all_festivals')}</Link></p>
         </div>
       </>
     );
@@ -114,7 +120,7 @@ export function RouteTabs({ lang, site, today, group = 'visit' }: { lang: Lang; 
         </div>
         <div>
           <ContactForm {...form} kind="ceremony">
-            <label><span>{T.t('f_which')}</span><select name="ceremony">{site.ceremonies.map((c) => <option key={c.id}>{T.L(c.name)}</option>)}</select></label>
+            <label><span>{T.t('f_which')}</span><select name="ceremony">{site.ceremonies.filter((c) => !c.urgent).map((c) => <option key={c.id}>{T.L(c.name)}</option>)}</select></label>
             <WhoFields lang={lang} />
             <button className="btn">{T.t('cer_request')}</button>
           </ContactForm>
@@ -148,8 +154,15 @@ export function RouteTabs({ lang, site, today, group = 'visit' }: { lang: Lang; 
           </ul>
         </div>
         <div>
-          <p><Link className="btn" href={`/${lang}/lessons`}>{T.t('les_btn')}</Link></p>
-          <p><Link href={`/${lang}/knowledge`}>{T.t('k_h')}</Link></p>
+          <ContactForm {...form} kind="lessons">
+            <fieldset><legend>{T.t('les_which')}</legend>
+              <div className="checks">{site.courses.map((course) => <label key={course.id}><input type="checkbox" name="lessons" value={course.name.en ?? course.name.nl} />{T.L(course.name)}</label>)}</div>
+            </fieldset>
+            <WhoFields lang={lang} />
+            <label><span>{T.t('les_who')}</span><select name="for_whom">{T.t('les_who_opts').split('|').map((option) => <option key={option}>{option}</option>)}</select></label>
+            <button className="btn">{T.t('les_send')}</button>
+          </ContactForm>
+          <p><Link href={`/${lang}/learning#kennis`}>{T.t('k_h')}</Link></p>
         </div>
       </>
     );
@@ -182,7 +195,7 @@ export function RouteTabs({ lang, site, today, group = 'visit' }: { lang: Lang; 
     <section className="band" id={group === 'all' || group === 'visit' ? 'wegwijs' : `route-${group}`}>
       <Rangoli variant="a" />
       <div className="wrap">
-        <h2>{T.t(group === 'all' ? 'd_ask' : group === 'visit' ? 'nav_visit' : group === 'contact' ? 'route_contact' : group === 'help' ? 'nav_join' : 'les_h')}</h2>
+        <Heading>{T.t(group === 'services' ? 'store_services' : group === 'conversation' ? 'contact_request_h' : group === 'contact' && embedded ? 'contact_request_h' : group === 'all' ? 'd_ask' : group === 'visit' ? 'nav_visit' : group === 'contact' ? 'route_contact' : group === 'help' ? 'nav_join' : 'les_h')}</Heading>
         {routes.length > 1 && <div className={'arcade' + (group === 'all' ? ' arcade-all' : '')} role="tablist" ref={tabs} onKeyDown={onKey}>
           {routes.map((r) => (
             <button key={r.id} id={`route-tab-${r.id}`} className="niche" role="tab" data-route={r.id} aria-selected={r.id === pick} aria-controls={`route-panel-${group}`} tabIndex={r.id === pick ? 0 : -1} onClick={() => setPick(r.id)}>

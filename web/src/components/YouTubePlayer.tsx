@@ -52,13 +52,14 @@ function loadYouTube(): Promise<YouTube> {
   return youtubeAPI;
 }
 
-export function YouTubePlayer({ lang, videos, title, onIndexChange }: {
-  lang: Lang; videos: readonly YouTubeVideo[]; title: string; onIndexChange?: (index: number) => void;
+export function YouTubePlayer({ lang, videos, title, onIndexChange, portrait = false, hideCaption = false }: {
+  lang: Lang; videos: readonly YouTubeVideo[]; title: string; onIndexChange?: (index: number) => void; portrait?: boolean; hideCaption?: boolean;
 }) {
   const T = tr(lang);
-  const dialog = useRef<HTMLDialogElement>(null);
   const container = useRef<HTMLDivElement>(null);
   const player = useRef<Player | null>(null);
+  const readyRef = useRef(false);
+  const thumbnails = useRef<HTMLDivElement>(null);
   const indexRef = useRef(0);
   const videosRef = useRef(videos);
   const onIndexChangeRef = useRef(onIndexChange);
@@ -67,29 +68,32 @@ export function YouTubePlayer({ lang, videos, title, onIndexChange }: {
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
-  const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  const move = useCallback((direction: -1 | 1, target = player.current) => {
+  const select = useCallback((next: number, target = player.current) => {
     const list = videosRef.current;
-    const next = adjacentVideoIndex(indexRef.current, direction, list.length);
     indexRef.current = next;
     setIndex(next);
     onIndexChangeRef.current?.(next);
-    setPlaying(false);
     setFailed(false);
-    if (target) {
+    if (target && readyRef.current) {
       target.getIframe().title = list[next].label ?? title;
       target.loadVideoById({ videoId: list[next].id, startSeconds: list[next].start ?? 0 });
     }
   }, [title]);
+  const move = useCallback((direction: -1 | 1, target = player.current) => {
+    select(adjacentVideoIndex(indexRef.current, direction, videosRef.current.length), target);
+  }, [select]);
 
   useEffect(() => {
     if (!open) return;
     let cancelled = false;
     const host = container.current;
+    const disclosure = host?.closest('details');
+    const pauseWhenClosed = () => { if (disclosure && !disclosure.open && readyRef.current) player.current?.pauseVideo(); };
+    disclosure?.addEventListener('toggle', pauseWhenClosed);
     setReady(false);
-    setPlaying(false);
+    readyRef.current = false;
     setFailed(false);
     loadYouTube().then((YT) => {
       if (cancelled || !host) return;
@@ -103,17 +107,19 @@ export function YouTubePlayer({ lang, videos, title, onIndexChange }: {
         events: {
           onReady: (event) => {
             if (cancelled) return;
-            event.target.getIframe().title = initial.label ?? title;
+            readyRef.current = true;
+            const current = videosRef.current[indexRef.current];
+            event.target.getIframe().title = current.label ?? title;
             setReady(true);
-            event.target.playVideo();
+            if (current.id !== initial.id || current.start !== initial.start) event.target.loadVideoById({ videoId: current.id, startSeconds: current.start ?? 0 });
+            else event.target.playVideo();
           },
           onStateChange: (event) => {
             if (cancelled) return;
-            setPlaying(event.data === 1);
             if (event.data === 1 || event.data === 2) setFailed(false);
             if (event.data === 0 && videosRef.current.length > 1) move(1, event.target);
           },
-          onError: () => { if (!cancelled) { setPlaying(false); setFailed(true); } },
+          onError: () => { if (!cancelled) { setFailed(true); } },
         },
       });
     }).catch((error: unknown) => {
@@ -122,39 +128,43 @@ export function YouTubePlayer({ lang, videos, title, onIndexChange }: {
     });
     return () => {
       cancelled = true;
+      disclosure?.removeEventListener('toggle', pauseWhenClosed);
+      readyRef.current = false;
       player.current?.destroy();
       player.current = null;
       host?.replaceChildren();
     };
   }, [open, move, title]);
 
+  useEffect(() => {
+    const strip = thumbnails.current;
+    const selected = strip?.children[index] as HTMLElement | undefined;
+    if (strip && selected) strip.scrollTo({ left: selected.offsetLeft - strip.offsetLeft - strip.clientWidth / 2 + selected.clientWidth / 2 });
+  }, [index]);
   const video = videos[index];
   const label = video.label ?? (videos.length === 1 ? title : `${title} · ${index + 1}`);
-  return <div className="youtube-gallery">
+  return <div className={`youtube-gallery inline-media${portrait ? ' inline-media-portrait' : ''}`}>
     <figure className="youtube-gallery-item">
-      <FrameCarousel previous={T.t('video_previous')} next={T.t('video_next')} onMove={videos.length > 1 ? move : undefined}>
-          <button type="button" className="video" aria-label={`${T.t('video_play')}: ${label}`} onClick={() => {
-            if (!dialog.current) throw new Error('Video dialog is unavailable');
-            dialog.current.showModal();
-            setOpen(true);
-          }}>
+      <FrameCarousel previous={T.t('video_previous')} next={T.t('video_next')} onMove={videos.length > 1 ? move : undefined} wide>
+        <div className="inline-video-stage">
+          {open ? <div className="sangam-video" ref={container} /> : <button type="button" className="video" aria-label={`${T.t('video_play')}: ${label}`} onClick={() => setOpen(true)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={video.thumbnail ?? `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" />
-          </button>
+            <span className="inline-play" aria-hidden="true">▶</span>
+          </button>}
+          {open && !ready && !failed && <span className="video-loading" role="status">YouTube…</span>}
+        </div>
       </FrameCarousel>
-      <figcaption>{label}</figcaption>
+      <figcaption className="media-caption">{!hideCaption && <span aria-live="polite">{label}</span>}{videos.length > 1 && <span>{index + 1} / {videos.length}</span>}</figcaption>
     </figure>
-    <dialog ref={dialog} className="photo-dialog youtube-dialog" aria-label={video.label ?? title} onClose={() => setOpen(false)}>
-      <form method="dialog"><button className="photo-dialog-close" aria-label={T.t('video_close')} title={T.t('video_close')}><span aria-hidden="true">×</span></button></form>
-      <FrameCarousel previous={T.t('video_previous')} next={T.t('video_next')} onMove={videos.length > 1 ? move : undefined} disabled={!ready} wide>
-        {open && <div className="sangam-video" ref={container} />}
-      </FrameCarousel>
-      {failed && <p role="status">{T.t('video_error')}</p>}
-      <div className="gallery-carousel-controls">
-        <button type="button" disabled={!ready} aria-label={T.t(playing ? 'video_pause' : 'video_play')} title={T.t(playing ? 'video_pause' : 'video_play')} onClick={() => playing ? player.current?.pauseVideo() : player.current?.playVideo()}><span aria-hidden="true">{playing ? 'Ⅱ' : '▶'}</span></button>
-        {videos.length > 1 && <span aria-live="polite">{index + 1} / {videos.length}</span>}
-      </div>
-      <p><a href={`https://www.youtube.com/watch?v=${video.id}${video.start ? `&t=${video.start}s` : ''}`} target="_blank" rel="noopener noreferrer">{T.t('video_open')}</a></p>
-    </dialog>
+    {failed && <p role="status">{T.t('video_error')}</p>}
+    {videos.length > 1 && <div ref={thumbnails} className="media-thumbnails" aria-label={title}>
+      {videos.map((item, n) => <button key={`${item.id}-${n}`} type="button" aria-pressed={n === index} aria-label={item.label ?? `${title} · ${n + 1}`} onClick={() => select(n)}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={item.thumbnail ?? `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`} alt="" loading="lazy" />
+        <span>{n + 1}</span>
+      </button>)}
+    </div>}
+    <p className="media-external"><a href={`https://www.youtube.com/watch?v=${video.id}${video.start ? `&t=${video.start}s` : ''}`} target="_blank" rel="noopener noreferrer">{T.t('video_open')}</a></p>
   </div>;
 }

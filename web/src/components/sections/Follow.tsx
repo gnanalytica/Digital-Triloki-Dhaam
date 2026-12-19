@@ -28,7 +28,7 @@ function MediaCarousel({ items, platform, T, lang }: { items: { id: string; labe
   const url = `https://www.instagram.com/reel/${item.id}/`;
   const embed = `${url}embed/`;
   return (
-    <article className="card card-media">
+    <article className="card card-media instagram-feed">
       {playing
         ? <iframe key={item.id} src={embed} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen title={item.label} />
         : <button type="button" className="video" aria-label={`${T.t('s_play')}: ${item.label}`} onClick={() => setPlaying(true)}>
@@ -47,9 +47,10 @@ function MediaCarousel({ items, platform, T, lang }: { items: { id: string; labe
 }
 
 /** Everything the mandir publishes, in one feed: festivals (what is coming first), mantras, videos and Instagram posts. */
-export function Follow({ lang, site, today }: { lang: Lang; site: Site; today: string }) {
+export function Follow({ lang, site, today, mediaOnly = false, children }: { lang: Lang; site: Site; today: string; mediaOnly?: boolean; children?: React.ReactNode }) {
   const T = tr(lang), now = useNow(today), x = site.temple;
   const [filter, setFilter] = useState<Kind | null>(null), [shown, setShown] = useState(BATCH);
+  const kinds: readonly Kind[] = mediaOnly ? ['video', 'ig'] : KINDS;
   const all = festivalsAt(site.festivals, now);
   const fests = all.filter((f) => !f.past).concat(all.filter((f) => f.past).reverse());
 
@@ -73,7 +74,7 @@ export function Follow({ lang, site, today }: { lang: Lang; site: Site; today: s
   // Mixed: one of each kind in turn until every kind runs out. It never repeats or pads itself to look endless.
   let items: React.ReactNode[] = [];
   if (filter) items = groups[filter];
-  else for (let i = 0, more = true; more; i++) { more = false; for (const k of KINDS) if (groups[k][i]) { items.push(groups[k][i]); more = true; } }
+  else for (let i = 0, more = true; more; i++) { more = false; for (const k of kinds) if (groups[k][i]) { items.push(groups[k][i]); more = true; } }
   const visible = items.slice(0, shown), done = shown >= items.length;
 
   return (
@@ -82,7 +83,7 @@ export function Follow({ lang, site, today }: { lang: Lang; site: Site; today: s
       <div className="wrap">
         <h2>{T.t('s_h')}</h2>
         <p className="muted" style={{ marginTop: 12, fontSize: '1.15rem' }}>{T.t('s_p')}</p>
-        <div className="accounts">
+        {!mediaOnly && <><div className="accounts">
           <a href={x.youtube}><svg aria-hidden="true"><use href="#ic-yt-red" /></svg><span><b>YouTube</b>@{x.youtube.split('@')[1]}</span></a>
           <a href={x.instagram}><svg aria-hidden="true"><use href="#ic-ig-color" /></svg><span><b>Instagram</b>@{x.instagram.replace(/\/$/, '').split('/').pop()}</span></a>
           <a href={x.facebook}><svg aria-hidden="true"><use href="#ic-fb-color" /></svg><span><b>{T.t('s_fb_name')}</b><span>{T.t('feed_private')}</span></span></a>
@@ -91,16 +92,15 @@ export function Follow({ lang, site, today }: { lang: Lang; site: Site; today: s
         </div>
         <p className="shop-actions" style={{ marginTop: 22 }}>
           {x.whatsappGroup && <a className="btn btn-wa" target="_blank" rel="noopener" href={x.whatsappGroup}><WhatsAppIcon />{T.t('con_group_btn')}</a>}
-          <Link className="btn btn-line" href={`/${lang}/connect`}>{T.t('con_more')}</Link>
-        </p>
-        <div className="feed-chips" role="group">
-          {KINDS.map((k) => <button key={k} className="feed-chip" aria-pressed={filter === k} onClick={() => { setFilter(filter === k ? null : k); setShown(BATCH); }}>{T.t('feed_' + k)}</button>)}
-        </div>
+          <Link className="btn btn-line" href={`/${lang}#verbinden`}>{T.t('con_more')}</Link>
+        </p></>}
+        {!mediaOnly && <div className="feed-chips" role="group">
+          {kinds.map((k) => <button key={k} className="feed-chip" aria-pressed={filter === k} onClick={() => { setFilter(filter === k ? null : k); setShown(BATCH); }}>{T.t('feed_' + k)}</button>)}
+        </div>}
         <div className="feed feed-grid">{visible}</div>
-        <div className={'feed-more' + (done ? ' done' : '')}>
-          {done ? <span role="status">{T.t('feed_end').replace('{start}', site.service.start)}</span> : <button type="button" className="btn btn-line" onClick={() => setShown(shown + BATCH)}>{T.t('feed_loading')}</button>}
-        </div>
+        {!done && <div className="feed-more"><button type="button" className="btn btn-line" onClick={() => setShown(shown + BATCH)}>{T.t('feed_loading')}</button></div>}
       </div>
+      {children}
     </section>
   );
 }

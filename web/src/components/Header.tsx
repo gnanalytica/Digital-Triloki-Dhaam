@@ -1,115 +1,91 @@
 'use client';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { tr } from '@/lib/i18n';
-import { PAGES } from '@/lib/pages';
-import { LANGS, type Lang, type Site } from '@/lib/types';
+import { sectionHref } from '@/lib/pages';
+import { LANGS, type Lang } from '@/lib/types';
 
 const NAMES: Record<Lang, string> = { nl: 'Nederlands', en: 'English', hi: 'हिंदी' };
-const NAV_ITEMS: { anchor: string; label: string; slug?: string }[] = [
-  PAGES[0], { anchor: 'sangam', label: 'sangam_title' }, { anchor: 'binnen', label: 'nav_inside' }, PAGES[1], { anchor: 'photos-gallery', label: 'photos_gallery' }, PAGES[2], PAGES[3], PAGES[4],
-  PAGES[5], { anchor: 'puja', label: 'nav_puja' },
-  { anchor: 'faq', label: 'nav_faq' }, PAGES[6],
-];
+const NAV_ITEMS = [['', 'nav_home'], ['visit', 'nav_visit'], ['festivals', 'nav_calendar'], ['learning', 'learning_title'], ['community', 'community_h'], ['store', 'store_h']] as const;
+const motion = (): ScrollBehavior => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 
-export function Header({ lang, site, hasGallery }: { lang: Lang; site: Site; hasGallery: boolean }) {
-  const T = tr(lang), path = usePathname() || `/${lang}`;
-  const rest = path.replace(/^\/(nl|en|hi)(?=\/|$)/, '');
-  const home = rest === '';
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
-  const header = useRef<HTMLElement>(null);
-  const [read, setRead] = useState(0), [far, setFar] = useState(false), [here, setHere] = useState<string | null>(null);
-
+export function Header({ lang }: { lang: Lang }) {
+  const T = tr(lang), pathname = usePathname() ?? `/${lang}`, router = useRouter();
+  const rest = pathname.replace(/^\/(nl|en|hi)(?=\/|$)/, '');
+  const [menuOpen, setMenuOpen] = useState(false), [read, setRead] = useState(0), [far, setFar] = useState(false);
+  const header = useRef<HTMLElement>(null), menuButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => { setMenuOpen(false); }, [pathname]);
   useEffect(() => {
     if (!header.current) return;
-    const observer = new ResizeObserver(([entry]) => {
-      document.documentElement.style.setProperty('--header-height', `${entry.target.getBoundingClientRect().height}px`);
-    });
+    const observer = new ResizeObserver(() => document.documentElement.style.setProperty('--header-height', `${header.current?.getBoundingClientRect().height ?? 80}px`));
     observer.observe(header.current);
     return () => { observer.disconnect(); document.documentElement.style.removeProperty('--header-height'); };
   }, []);
-
-  // The gold line under the header tracks how far down the page the reader is.
   useEffect(() => {
-    let ticking = false;
-    const measure = () => {
-      ticking = false;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setRead(max > 0 ? Math.min(1, window.scrollY / max) : 0);
-      setFar(window.scrollY > window.innerHeight);
+    const update = () => { const max = document.documentElement.scrollHeight - innerHeight; setRead(max > 0 ? Math.min(1, scrollY / max) : 0); setFar(scrollY > innerHeight); };
+    let frame = 0;
+    const scroll = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); };
+    update(); window.addEventListener('scroll', scroll, { passive: true }); window.addEventListener('resize', scroll);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', scroll); window.removeEventListener('resize', scroll); };
+  }, [pathname]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const dismiss = (event: PointerEvent) => { if (event.target instanceof Node && !header.current?.contains(event.target)) setMenuOpen(false); };
+    document.addEventListener('pointerdown', dismiss);
+    return () => document.removeEventListener('pointerdown', dismiss);
+  }, [menuOpen]);
+  useEffect(() => {
+    const aliases: Record<string, string> = { 'route-help': 'samen', 'route-learn': 'lessen', 'route-visit': 'wegwijs', 'volunteer-form': 'samen', 'les-form': 'lessen', wensen: 'verbinden', 'route-contact': 'route-services' };
+    const routeIds: Record<string, string> = { first: 'wegwijs', date: 'jaar', help: 'samen', learn: 'lessen', ritual: 'route-services', talk: 'route-conversation' };
+    const go = () => {
+      let id: string;
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+      if (!id) id = routeIds[new URLSearchParams(location.search).get('route') ?? ''] ?? '';
+      id = aliases[id] ?? id;
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target) {
+        const href = sectionHref(lang, id), url = new URL(href, location.origin);
+        if (url.pathname !== pathname) router.replace(`${url.pathname}${location.search}${url.hash}`);
+        return;
+      }
+      for (let parent: HTMLElement | null = target; parent; parent = parent.parentElement) if (parent instanceof HTMLDetailsElement) parent.open = true;
+      target.scrollIntoView({ behavior: motion(), block: 'start' });
     };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(measure); } };
-    measure();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [path]);
-
-  // Arriving on the home page from another page with a section in the address (/nl#jaar): go to that section once
-  // the page has been laid out.
-  useEffect(() => {
-    const id = home ? decodeURIComponent(window.location.hash.slice(1)) : '';
-    if (!id) return;
-    const go = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
-    const timers = [setTimeout(go, 80), setTimeout(go, 600)];
-    return () => timers.forEach(clearTimeout);
-  }, [home, path]);
-
-  // On the home page the menu marks the section the reader is in.
-  useEffect(() => {
-    setHere(null);
-    if (!home) return;
-    const spy = new IntersectionObserver((entries) => {
-      for (const en of entries) if (en.isIntersecting) setHere(en.target.id);
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    for (const p of NAV_ITEMS) { const el = document.getElementById(p.anchor); if (el) spy.observe(el); }
-    return () => spy.disconnect();
-  }, [home, path, hasGallery]);
-
-  // On the home page the menu scrolls rather than navigates, whatever else is in the address (?route=…).
-  function jump(ev: React.MouseEvent, anchor: string) {
-    setMenuOpen(false);
-    const el = home ? document.getElementById(anchor) : null;
-    if (!el) return;
-    ev.preventDefault();
-    window.history.pushState(null, '', `/${lang}#${anchor}`);
-    requestAnimationFrame(() => requestAnimationFrame(() => el.scrollIntoView()));
-  }
-
-  return (
-    <>
-      <header ref={header} className="top small" id="top" onKeyDown={(ev) => { if (ev.key === 'Escape' && menuOpen) { setMenuOpen(false); menuButton.current?.focus(); } }}>
-        <div className="progress" aria-hidden="true" style={{ transform: `scaleX(${read})` }} />
-        <div className="wrap top-row">
-          <Link className="brand" href={`/${lang}`}>
-            <span className="logo">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/logo.png" alt={site.temple.name} width={1024} height={1024} />
-              <span className="shine" aria-hidden="true" />
-            </span>
-            <span className="brand-slogan" lang={lang}>{T.t('brand_slogan')}</span>
-          </Link>
-          <button ref={menuButton} type="button" className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen((open) => !open)}>{T.t(menuOpen ? 'menu_close' : 'menu_open')}</button>
-          <nav id="main-nav" className={'nav' + (menuOpen ? ' nav-open' : '')} aria-label={T.t('nav_main')}>
-            <Link href={`/${lang}`} aria-current={home && !here ? 'page' : undefined} onClick={(ev) => { setMenuOpen(false); if (!home) return; ev.preventDefault(); window.history.replaceState(null, '', `/${lang}`); window.scrollTo({ top: 0 }); }}>{T.t('nav_home')}</Link>
-            {NAV_ITEMS.filter((p) => p.anchor !== 'photos-gallery' || hasGallery).map((p) => (
-              <Link key={p.anchor} href={`/${lang}#${p.anchor}`} onClick={(ev) => jump(ev, p.anchor)} aria-current={(home ? here === p.anchor : p.slug && rest === `/${p.slug}`) ? 'page' : undefined}>{T.t(p.label)}</Link>
-            ))}
-          </nav>
-          <div className="icons">
-            <a href={site.temple.youtube} aria-label="YouTube"><svg><use href="#ic-yt-red" /></svg></a>
-            <a href={site.temple.instagram} aria-label="Instagram"><svg><use href="#ic-ig-color" /></svg></a>
-            <a href={site.temple.facebook} aria-label="Facebook"><svg><use href="#ic-fb-color" /></svg></a>
-            {site.temple.tiktok && <a href={site.temple.tiktok} aria-label="TikTok"><svg><use href="#ic-tt" /></svg></a>}
-            {site.temple.whatsappGroup && <a href={site.temple.whatsappGroup} aria-label="WhatsApp"><svg><use href="#ic-wa-color" /></svg></a>}
-          </div>
-          <div className="langs" role="group" aria-label="Taal / Language / भाषा">
-            {LANGS.map((l) => <Link key={l} href={`/${l}${rest}`} lang={l} hrefLang={l} aria-current={l === lang ? 'true' : undefined}>{NAMES[l]}</Link>)}
-          </div>
-        </div>
-      </header>
-      <button className="to-top" type="button" hidden={!far} aria-label={T.t('to_top')} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} />
-    </>
-  );
+    let frame = 0;
+    const click = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const a = event.target instanceof Element ? event.target.closest('a[href]') : null;
+      if (!(a instanceof HTMLAnchorElement) || a.download || (a.target && a.target !== '_self') || a.classList.contains('skip')) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || url.pathname !== pathname || url.search !== location.search || !url.hash) return;
+      event.preventDefault(); setMenuOpen(false);
+      if (url.hash !== location.hash) history.pushState(null, '', url.href);
+      cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { frame = requestAnimationFrame(go); });
+    };
+    const timer = setTimeout(go, 80);
+    document.addEventListener('click', click, true); window.addEventListener('hashchange', go);
+    return () => { clearTimeout(timer); cancelAnimationFrame(frame); document.removeEventListener('click', click, true); window.removeEventListener('hashchange', go); };
+  }, [pathname, lang, router]);
+  const active = (slug: string) => slug ? rest === `/${slug}` || rest.startsWith(`/${slug}/`) : !rest;
+  return <>
+    <header ref={header} className={`top small refined-header page-header${menuOpen ? ' header-menu-open' : ''}`} id="top" onKeyDown={(event) => { if (event.key === 'Escape' && menuOpen) { setMenuOpen(false); menuButton.current?.focus(); } }}>
+      <div className="progress" aria-hidden="true" style={{ transform: `scaleX(${read})` }} />
+      <div className="wrap top-row">
+        <Link className="brand" href={`/${lang}`} onClick={() => setMenuOpen(false)}>
+          <span className="logo">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/logo.png" alt="" width={1024} height={1024} /></span>
+          <span className="brand-copy"><strong>Mandir Triloki Dhaam</strong><span className="brand-slogan">Eindhoven · Sanatan Dharma</span></span>
+        </Link>
+        <nav id="main-nav" className={`nav${menuOpen ? ' nav-open' : ''}`} aria-label={T.t('nav_main')}>
+          {NAV_ITEMS.map(([slug, label]) => <Link key={label} prefetch={true} onMouseEnter={() => router.prefetch(`/${lang}${slug ? `/${slug}` : ''}`)} onFocus={() => router.prefetch(`/${lang}${slug ? `/${slug}` : ''}`)} href={`/${lang}${slug ? `/${slug}` : ''}`} aria-current={active(slug) ? 'page' : undefined} onClick={(event) => { setMenuOpen(false); if (active(slug)) { event.preventDefault(); window.scrollTo({ top: 0, behavior: motion() }); } }}>{T.t(label)}<span className="nav-direction" aria-hidden="true">↗</span></Link>)}
+          <div className="mobile-languages"><span>{T.t('language_choose')}</span><div className="langs" role="group" aria-label="Taal / Language / भाषा">{LANGS.map(l => <Link key={l} href={`/${l}${rest}`} hrefLang={l} lang={l} aria-current={l === lang ? 'true' : undefined} onClick={() => setMenuOpen(false)}>{NAMES[l]}</Link>)}</div></div>
+        </nav>
+        <div className="langs desktop-languages" role="group" aria-label="Taal / Language / भाषा">{LANGS.map(l => <Link key={l} href={`/${l}${rest}`} hrefLang={l} lang={l} aria-label={NAMES[l]} aria-current={l === lang ? 'true' : undefined}>{l === 'hi' ? NAMES[l] : l.toUpperCase()}</Link>)}</div>
+        <Link className="header-donate" href={`/${lang}/donate`} onClick={() => setMenuOpen(false)} aria-current={active('donate') ? 'page' : undefined}>{T.t('nav_donate')}</Link>
+        <button ref={menuButton} type="button" className="menu-toggle" aria-controls="main-nav" aria-expanded={menuOpen} onClick={() => setMenuOpen(value => !value)}><span className="menu-lines" aria-hidden="true"><span /><span /></span><span>{T.t(menuOpen ? 'menu_close' : 'menu_open')}</span></button>
+      </div>
+    </header>
+    <button className="to-top" type="button" hidden={!far} aria-label={T.t('to_top')} onClick={() => window.scrollTo({ top: 0, behavior: motion() })} />
+  </>;
 }

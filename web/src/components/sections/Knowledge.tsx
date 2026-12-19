@@ -48,12 +48,14 @@ export function Knowledge({ lang, today }: { lang: Lang; today: string }) {
         </div>
         <div className="library">
           {ITEMS.filter((k) => k.cat === cat).map((k) => (
-            <article key={k.title.nl} className="entry">
-              <h3>{T.L(k.title)}</h3>
+            <details key={k.title.nl} className="entry">
+              <summary><h3>{T.L(k.title)}</h3><span aria-hidden="true">+</span></summary>
+              <div className="entry-body">
               <Verse item={k} />
               {k.verse && <div className="roman" lang="sa-Latn">{k.roman}</div>}
               {k.body && <p><G lang={lang}>{T.L(k.body)}</G></p>}
-            </article>
+              </div>
+            </details>
           ))}
         </div>
       </div>
