@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageSeo } from './seo';
 import { notFound } from 'next/navigation';
 import { getSite } from './content';
 import { todayInAmsterdam } from './dates';
@@ -15,7 +16,7 @@ export async function pageContext({ params }: PageProps) {
 }
 
 /** A page title taken from the same string as the page's own heading. */
-export const titled = (key: string) => async ({ params }: PageProps): Promise<Metadata> => {
+export const titled = (key: string, slug?: string, redirectOnly = false) => async ({ params }: PageProps): Promise<Metadata> => {
   const { lang } = await params;
-  return isLang(lang) ? { title: tr(lang).t(key) } : {};
+  return isLang(lang) ? { ...pageSeo(lang, slug, tr(lang).t(key)), ...(redirectOnly ? { robots: { index: false, follow: true } } : {}) } : {};
 };

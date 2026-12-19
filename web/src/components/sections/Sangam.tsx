@@ -16,12 +16,10 @@ export function Sangam({ lang, site }: { lang: Lang; site: Site }) {
       <h2>{T.t('sangam_title')} — {T.t('voices_h')}</h2>
       <div className="sangam-layout">
         <div>
-          <YouTubePlayer lang={lang} videos={VIDEOS} title={T.t('sangam_playlist')} />
+          <YouTubePlayer hideCaption lang={lang} videos={VIDEOS} title={T.t('sangam_playlist')} />
           <p><a href="https://www.youtube.com/playlist?list=PLYeHI8BWQAeo" target="_blank" rel="noopener noreferrer">{T.t('sangam_playlist')}</a></p>
         </div>
         <div className="sangam-story">
-          <h3>{T.t('sangam_story_h')}</h3>
-          <p>{T.t('sangam_desc')}</p>
           <p>{T.t('sangam_story_p')}</p>
           <p><button type="button" className="btn" aria-expanded={voice} aria-controls="voice-form" onClick={() => setVoice(!voice)}>{T.t('voices_cta')}</button></p>
           <ContactForm lang={lang} kind="story" phone={site.temple.phone} email={site.temple.email} id="voice-form" hidden={!voice}>

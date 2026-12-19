@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { tr } from '@/lib/i18n';
 import type { Lang, Site } from '@/lib/types';
 import { Garland, LampSVG, Shikhara } from './Ornament';
@@ -13,6 +14,10 @@ export function Footer({ lang, site }: { lang: Lang; site: Site }) {
           <Shikhara />
           <div className="motto" lang="sa">धर्मो रक्षति रक्षितः</div>
           <p className="muted" style={{ marginInline: 'auto' }}>{T.t('motto_tr')}</p>
+          <nav className="footer-pages" aria-label={T.t('footer_explore')}>
+            {[[ '', 'nav_home'], ['visit', 'nav_visit'], ['festivals', 'nav_calendar'], ['learning', 'learning_title'], ['community', 'community_h'], ['store', 'store_h'], ['contact', 'contact_us'], ['donate', 'nav_donate']].map(([slug, label]) => <Link key={label} href={`/${lang}${slug ? `/${slug}` : ''}`}>{T.t(label)}</Link>)}
+            <Link href={`/${lang}/community#samen`}>{T.t('volunteer_h')}</Link>
+          </nav>
           <div className="foot">
             <div>
               <h3>{T.t('contact_h')}</h3>

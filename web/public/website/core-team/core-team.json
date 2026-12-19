@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "name": "Atties Lachman",
+      "photo": "atties-lachman-cutout.webp",
+      "description": {
+        "nl": "Atties Lachman is vanaf het begin betrokken bij Mandir Triloki Dhaam. Binnen het Digital Team maakt en monteert hij video's en verzorgt hij berichten op social media. Ook is hij actief in de bhajan- en kirtangroep en helpt hij tijdens diensten waar nodig met sewa. Zo draagt hij zowel voor als achter de schermen bij.",
+        "en": "Atties Lachman has been involved with Mandir Triloki Dhaam from the beginning. As part of the Digital Team, he creates and edits videos and manages social media posts. He is also active in the bhajan and kirtan group and helps with sewa during services wherever needed, contributing both on-screen and behind the scenes.",
+        "hi": "अट्टीस लछमन शुरू से ही मंदिर त्रिलोकी धाम से जुड़े हुए हैं। डिजिटल टीम में वे वीडियो बनाते और संपादित करते हैं तथा सोशल मीडिया पोस्ट संभालते हैं। वे भजन और कीर्तन समूह में भी सक्रिय हैं और सेवाओं के दौरान जहाँ ज़रूरत हो सेवा करते हैं। इस तरह वे सामने और पर्दे के पीछे दोनों जगह योगदान देते हैं।"
+      }
+    },
+    {
+      "name": "Gupta Family",
+      "photo": "gupta-family-cutout.webp",
+      "description": {
+        "nl": "Mayur en Prachi Gupta komen uit India en wonen al ongeveer tien jaar met hun twee dochters in Eindhoven. Ze bezoeken de mandir al zo'n tien jaar en voelen zich welkom op deze plek voor iedereen. Hun kinderen blijven hier verbonden met Hindi, de feesten en Sanatan Dharma. Als kernteam helpen ze met beheer, Hindiles en seva.",
+        "en": "Mayur and Prachi Gupta, originally from India, have lived in Eindhoven with their two daughters for about ten years. They have visited the mandir for around ten years and feel welcome in this place for everyone. Here, their children stay connected to Hindi, festivals and Sanatan Dharma. As core team members, they help with management, Hindi teaching and seva.",
+        "hi": "मयूर और प्राची गुप्ता मूल रूप से भारत से हैं और अपनी दो बेटियों के साथ लगभग दस वर्षों से आइंडहोवन में रहते हैं। वे लगभग दस वर्षों से मंदिर आ रहे हैं और सभी के लिए बने इस स्थान पर अपनापन महसूस करते हैं। यहाँ उनके बच्चे हिंदी, त्योहारों और सनातन धर्म से जुड़े रहते हैं। कोर टीम में वे प्रबंधन, हिंदी शिक्षण और सेवा में मदद करते हैं।"
+      }
+    },
+    {
+      "name": "Sunil and Shivani",
+      "photo": "sunil-shivani-cutout.webp",
+      "description": {
+        "nl": "Sunil en Shivani zijn vier jaar geleden vanuit India naar Eindhoven verhuisd en sindsdien nauw betrokken bij Mandir Triloki Dhaam. Ze bezoeken de mandir regelmatig, nemen graag deel aan allerlei activiteiten en dragen actief bij aan de rituelen. Sunil ji maakt deel uit van het digitale team en helpt met het maken van content voor de website en evenementen van de mandir.",
+        "en": "Sunil and Shivani moved from India to Eindhoven four years ago and have been closely connected with Mandir Triloki Dhaam ever since. Visiting the temple regularly, they love taking part in all kinds of temple activities and actively contributing to its rituals. Sunil ji is part of digital team and helps creating content for mandir website and events.",
+        "hi": "सुनील और शिवानी चार वर्ष पहले भारत से आइंडहोवन आए और तब से मंदिर त्रिलोकी धाम से घनिष्ठ रूप से जुड़े हुए हैं। वे नियमित रूप से मंदिर का दौरा करते हैं, विभिन्न मंदिर गतिविधियों में भाग लेना पसंद करते हैं और इसके अनुष्ठानों में सक्रिय रूप से योगदान देते हैं। सुनील जी डिजिटल टीम का हिस्सा हैं और मंदिर की वेबसाइट और कार्यक्रमों के लिए सामग्री बनाने में मदद करते हैं।"
+      }
+    },
+    {
+      "name": "Sandeep & Shraddha",
+      "photo": "sandeep-shraddha-waist-up.webp",
+      "description": {
+        "nl": "Sandeep ji is actief betrokken bij de activiteiten van de mandir en verantwoordelijk voor het onderhoud van de website en het digitale platform.",
+        "en": "Sandeep ji is actively involved in temple activities and responsible for maintaining the mandir’s website and digital platform.",
+        "hi": "संदीप जी मंदिर की गतिविधियों में सक्रिय रूप से जुड़े हैं और मंदिर की वेबसाइट तथा डिजिटल प्लेटफ़ॉर्म के रखरखाव की ज़िम्मेदारी निभाते हैं।"
+      }
+    }
+  ]
+}

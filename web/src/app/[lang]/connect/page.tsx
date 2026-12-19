@@ -1,16 +1,9 @@
-import { Connect } from '@/components/sections/Connect';
-import { Follow } from '@/components/sections/Follow';
+import { SectionRedirect } from '@/components/SectionRedirect';
 import { pageContext, titled, type PageProps } from '@/lib/page';
 
-export const revalidate = 3600;
-export const generateMetadata = titled('con_h');
+export const generateMetadata = titled('con_h', 'community', true);
 
 export default async function Page(props: PageProps) {
-  const { lang, site, today } = await pageContext(props);
-  return (
-    <main id="main">
-      <Connect lang={lang} site={site} />
-      <Follow lang={lang} site={site} today={today} />
-    </main>
-  );
+  const { lang } = await pageContext(props);
+  return <SectionRedirect lang={lang} anchor="volg" />;
 }

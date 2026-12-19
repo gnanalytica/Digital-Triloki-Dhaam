@@ -108,7 +108,7 @@ opening_model: by_service_only
 
 donations:
   iban: NL90INGB0007660527
-  account_holder: Stichting Senskaar Triloki Dhaam
+  account_holder: Stichting Senskrietie Kaarje Sempeda
   # An online donation link is to follow from the mandir. Use {amount} where the
   # provider accepts an amount in the address; leave null until it is supplied.
   online_link: null
@@ -151,6 +151,12 @@ people:
       facebook: https://www.facebook.com/share/1E676pVQTX/
       youtube: https://www.youtube.com/@panditvinaynarain
       tiktok: https://www.tiktok.com/@panditvinaynarain
+
+  - name: Pandita Krishna Didi Ji
+    roles:
+      - pandita
+    social:
+      facebook: https://www.facebook.com/share/1UBZ3VGGHB/
 
 social:
   # Verified live on the legacy site. NOTE: the legacy site also displays a

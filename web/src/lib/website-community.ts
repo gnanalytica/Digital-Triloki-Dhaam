@@ -26,8 +26,8 @@ function translated(value: unknown, context: string): Tr {
 function image(value: unknown, root: string, folder: string, context: string): string {
   const name = text(value, context);
   if (name.startsWith('.') || path.basename(name) !== name || name.includes('\\') ||
-      !['.jpg', '.jpeg', '.png'].includes(path.extname(name).toLowerCase())) {
-    throw new Error(`${context}: expected a local JPG or PNG filename`);
+      !['.jpg', '.jpeg', '.png', '.webp'].includes(path.extname(name).toLowerCase())) {
+    throw new Error(`${context}: expected a local JPG, PNG or WebP filename`);
   }
   if (!lstatSync(path.join(root, folder, name)).isFile()) throw new Error(`${context}: image is not a regular file`);
   return `/website/${folder}/${encodeURIComponent(name)}`;
@@ -50,17 +50,22 @@ function items(root: string, folder: string, filename: string): unknown[] {
   return data.items;
 }
 
-export function getWebsiteVolunteers(root = path.join(process.cwd(), 'public', 'website')): WebsiteVolunteer[] {
-  return items(root, 'volunteers', 'volunteers.json').map((value, index) => {
-    const context = `volunteers.json item ${index + 1}`;
+function profiles(root: string, folder: string, filename: string): WebsiteVolunteer[] {
+  return items(root, folder, filename).map((value, index) => {
+    const context = `${filename} item ${index + 1}`;
     const data = object(value, context);
     return {
       name: text(data.name, `${context}.name`),
       description: translated(data.description, `${context}.description`),
-      photo: image(data.photo, root, 'volunteers', `${context}.photo`),
+      photo: image(data.photo, root, folder, `${context}.photo`),
     };
   });
 }
+
+const websiteRoot = () => path.join(process.cwd(), 'public', 'website');
+export const getWebsiteVolunteers = (root = websiteRoot()) => profiles(root, 'volunteers', 'volunteers.json');
+export const getWebsitePeople = (root = websiteRoot()) => profiles(root, 'people', 'people.json');
+export const getWebsiteCoreTeam = (root = websiteRoot()) => profiles(root, 'core-team', 'core-team.json');
 
 export function getWebsitePujaItems(root = path.join(process.cwd(), 'public', 'website')): WebsitePujaItem[] {
   const ids = new Set<string>();
@@ -83,5 +88,18 @@ export function getWebsitePujaItems(root = path.join(process.cwd(), 'public', 'w
       currency,
       available: data.available,
     };
+  });
+}
+
+/** Explicit display-only catalogue previews never expose example prices or stock claims. */
+export type WebsitePujaPreview = { id: string; name: Tr; image: string };
+export function getWebsitePujaPreviews(root = websiteRoot()): WebsitePujaPreview[] {
+  let data: Record<string, unknown>;
+  try { data = object(JSON.parse(readFileSync(path.join(root, 'puja-inventory', 'inventory.json'), 'utf8')), 'inventory.json'); }
+  catch (error) { if (typeof error === 'object' && error && 'code' in error && error.code === 'ENOENT') return []; throw error; }
+  if (data._example !== true || !Array.isArray(data.items)) return [];
+  return data.items.map((value, index) => {
+    const item = object(value, `catalogue preview ${index + 1}`);
+    return { id: text(item.id, 'preview.id'), name: translated(item.name, 'preview.name'), image: image(item.image, root, 'puja-inventory', 'preview.image') };
   });
 }

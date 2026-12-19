@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 const extensions = {
@@ -15,6 +15,17 @@ const extensions = {
 export type WebsiteFolder = keyof typeof extensions;
 export type WebsiteFile = { title: string; href: string; contentHash?: string };
 export type WebsiteFiles = Record<WebsiteFolder, WebsiteFile[]>;
+
+const hashes = new Map<string, { stamp: string; hash: string }>();
+function contentHash(filename: string): string {
+  const stats = statSync(filename);
+  const stamp = `${stats.mtimeMs}:${stats.ctimeMs}:${stats.size}`;
+  const cached = hashes.get(filename);
+  if (cached?.stamp === stamp) return cached.hash;
+  const hash = createHash('sha256').update(readFileSync(filename)).digest('hex');
+  hashes.set(filename, { stamp, hash });
+  return hash;
+}
 
 export function getWebsiteFiles(root = path.join(process.cwd(), 'public', 'website')): WebsiteFiles {
   function readFolder(folder: WebsiteFolder): WebsiteFile[] {
@@ -33,7 +44,7 @@ export function getWebsiteFiles(root = path.join(process.cwd(), 'public', 'websi
       .map((entry) => ({
         title: entry.name.slice(0, -path.extname(entry.name).length),
         href: `/website/${folder}/${encodeURIComponent(entry.name)}`,
-        ...(folder === 'flyers' || folder === 'hindi-curriculum' ? { contentHash: createHash('sha256').update(readFileSync(path.join(root, folder, entry.name))).digest('hex') } : {}),
+        ...(folder === 'flyers' || path.extname(entry.name).toLowerCase() === '.pdf' ? { contentHash: contentHash(path.join(root, folder, entry.name)) } : {}),
       }))
       .sort((a, b) => a.title.localeCompare(b.title, 'nl', { numeric: true }));
   }

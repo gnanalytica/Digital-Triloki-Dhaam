@@ -1,20 +1,10 @@
-import { GettingThere, Inside } from '@/components/sections/Inside';
-import { RouteTabs } from '@/components/sections/RouteTabs';
-import { Faq } from '@/components/sections/Small';
+import { Intro } from '@/components/sections/Intro';
+import { VisitGuide } from '@/components/sections/VisitGuide';
+import { Inside } from '@/components/sections/Inside';
 import { pageContext, titled, type PageProps } from '@/lib/page';
-
 export const revalidate = 3600;
-export const generateMetadata = titled('in_h');
-
+export const generateMetadata = titled('nav_visit', 'visit');
 export default async function Page(props: PageProps) {
-  const { lang, site, today } = await pageContext(props);
-  return (
-    <main id="main">
-      <RouteTabs lang={lang} site={site} today={today} />
-      <GettingThere lang={lang} site={site} />
-      <RouteTabs lang={lang} site={site} today={today} group="contact" />
-      <Inside lang={lang} site={site} />
-      <Faq lang={lang} site={site} />
-    </main>
-  );
+  const { lang, site, today, T } = await pageContext(props);
+  return <main id="main" className="detail-page home-flow"><section className="band" id="wegwijs"><div className="wrap"><h1 className="detail-page-title">{T.t('nav_visit')}</h1></div><Intro lang={lang} site={site} today={today} /><VisitGuide lang={lang} site={site} /></section><Inside lang={lang} site={site} /></main>;
 }

@@ -40,11 +40,29 @@ test('does not publish missing files or marked example data', (t) => {
 test('rejects invalid entries and unsafe or missing images', (t) => {
   const { root, write } = fixture(t);
   write('volunteers', 'volunteers.json', { items: [{ ...volunteer, photo: '../Photo 1.jpg' }] });
-  assert.throws(() => getWebsiteVolunteers(root), /local JPG or PNG/);
+  assert.throws(() => getWebsiteVolunteers(root), /local JPG, PNG or WebP/);
   write('volunteers', 'volunteers.json', { items: [{ ...volunteer, photo: 'missing.jpg' }] });
   assert.throws(() => getWebsiteVolunteers(root), { code: 'ENOENT' });
   write('puja-inventory', 'inventory.json', { items: [{ ...item, price: -1 }] });
   assert.throws(() => getWebsitePujaItems(root), /invalid price/);
   write('puja-inventory', 'inventory.json', { items: [item, item] });
   assert.throws(() => getWebsitePujaItems(root), /duplicate id/);
+});
+
+test('loads supplied people and core team with optimized photos', async () => {
+  const { getWebsitePeople, getWebsiteCoreTeam } = await import('../src/lib/website-community.ts');
+  const root = path.resolve(import.meta.dirname, '../public/website');
+  const people = getWebsitePeople(root), team = getWebsiteCoreTeam(root);
+  assert.equal(people.length, 4);
+  assert.ok(people.some(person => person.name === 'Pandit Harry Narain' && person.photo.endsWith('.webp')));
+  assert.equal(team.length, 4);
+  assert.ok(team.every(person => person.photo.endsWith('.webp') && person.description.nl && person.description.en && person.description.hi));
+  assert.deepEqual(getWebsiteVolunteers(root), []);
+});
+
+test('catalogue previews omit sample prices and stock claims', async () => {
+  const { getWebsitePujaPreviews } = await import('../src/lib/website-community.ts');
+  const previews = getWebsitePujaPreviews(path.resolve(import.meta.dirname, '../public/website'));
+  assert.equal(previews.length, 2);
+  assert.ok(previews.every(item => !('price' in item) && !('available' in item) && item.image));
 });
