@@ -1542,23 +1542,235 @@ button.market-product-image:focus-visible { outline: 3px solid var(--maroon); ou
 /* Hotspots follow the photo bounds, including its letterboxing. */
 .altar-interactive-photo { position: relative; width: 100%; aspect-ratio: 3840 / 1640; pointer-events: auto; }
 .altar-hotspots { position: absolute; inset: 0; }
-.altar-hotspot { position: absolute; translate: -50% -50%; width: 44px; height: 56px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: transparent; cursor: pointer; color: #fffdf6; }
-.altar-hotspot-dot { width: 14px; height: 14px; border: 2px solid #fffdf6; border-radius: 50%; background: #9c6a20; box-shadow: 0 0 0 5px #d9a02145, 0 2px 6px #0006; }
-.altar-hotspot-label { position: absolute; bottom: calc(100% - 6px); left: 50%; translate: -50% 0; padding: 5px 9px; border-radius: 5px; background: #20234f; color: white; font: 500 .78rem/1.3 sans-serif; white-space: nowrap; opacity: 0; pointer-events: none; }
-.altar-hotspot:hover, .altar-hotspot:focus-visible { background: #f0d48a44; outline: 2px solid #f0d48a; outline-offset: -2px; }
-.altar-hotspot:hover .altar-hotspot-label, .altar-hotspot:focus-visible .altar-hotspot-label { opacity: 1; }
-.altar-hotspot:active .altar-hotspot-dot { background: var(--maroon); }
 .altar-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 0 10px; padding: 6px 0; background: none; border: none; color: var(--maroon); font: inherit; font-size: .9rem; cursor: pointer; text-align: start; }
 .altar-back:hover { text-decoration: underline; text-underline-offset: 4px; }
 .altar-back:focus-visible { outline: 2px solid var(--maroon); outline-offset: 4px; }
-@media (prefers-reduced-motion: no-preference) {
-  .altar-hotspot, .altar-hotspot-label, .altar-hotspot-dot { transition: background 180ms ease, opacity 180ms ease, box-shadow 180ms ease; }
-}
-@media (max-width: 600px) {
-  /* Closely spaced figures use non-overlapping touch areas; the portrait strip remains the larger alternative. */
-  .altar-hotspot { width: 5%; height: 44px; }
-  .altar-hotspot-dot { width: 8px; height: 8px; border-width: 1px; box-shadow: 0 0 0 3px #d9a02145; }
-}
 
 .home-people .temple-community-people { padding-block: 0; }
 .home-people .temple-community-people > #people { margin-top: 0; }
+
+/* Festivals: an editorial programme with one expandable agenda and a supporting year ring. */
+.festival-page-heading { margin-bottom: 32px; }
+.festival-page-heading > p { max-width: 62ch; margin-top: 12px; color: var(--muted); font-size: 1.08rem; }
+.festival-featured { display: grid; grid-template-columns: minmax(200px, .75fr) minmax(0, 1.25fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: 28px; margin-bottom: 56px; background: #fffdf6; border: 1px solid #d8c7a6; border-radius: 12px; overflow: hidden; }
+.festival-featured-date { grid-template-columns: 220px minmax(0, 1fr); }
+.festival-feature-date { text-align: center; border-right: 1px solid #d8c7a6; padding: 24px; color: var(--maroon); }
+.festival-feature-date span { display: block; }
+.festival-feature-date b { display: block; font: 400 clamp(4rem, 8vw, 7rem)/1.15 var(--display); }
+.festival-feature-copy h3 { font: 400 clamp(1.7rem, 3vw, 2.8rem)/1.25 var(--display); color: var(--indigo); margin: 12px 0; }
+.festival-feature-time { line-height: 1.8; margin-bottom: 20px; color: var(--maroon); font-weight: 600; }
+.festival-feature-copy .btn { margin-top: 16px; }
+.festival-poster { display: block; width: 100%; padding: 0; background: transparent; border: 0; cursor: zoom-in; text-align: start; color: var(--maroon); font: inherit; }
+.festival-poster img { display: block; width: 100%; max-height: 420px; object-fit: contain; }
+.festival-poster > span { display: flex; justify-content: space-between; padding-top: 10px; font-size: .9rem; }
+.featured-programme { list-style: none; margin: 0; padding: 0; }
+.featured-programme li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid #d8c7a660; }
+.featured-programme time { color: var(--maroon); font-variant-numeric: tabular-nums; }
+.festival-agenda-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); gap: clamp(28px, 4vw, 60px); align-items: start; }
+.festival-agenda, .festival-ring-panel { min-width: 0; }
+.agenda-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.agenda-toolbar h3 { margin: 0; color: var(--indigo); font-size: 1.65rem; }
+.agenda-filters { display: flex; border: 1px solid #d8c7a6; padding: 3px; border-radius: 8px; background: #fffdf6; }
+.agenda-filters button { min-height: 44px; padding: 8px 14px; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; border-radius: 5px; }
+.agenda-filters button[aria-pressed='true'] { background: var(--maroon); color: white; }
+.agenda-search { display: grid; gap: 8px; margin-bottom: 16px; font-size: .9rem; }
+.agenda-search input { width: 100%; min-width: 0; min-height: 48px; padding: 12px 14px; border: 1px solid #bcae93; border-radius: 7px; background: #fffefd; color: var(--ink); font: inherit; }
+.agenda-months { display: flex; overflow-x: auto; gap: 6px; margin: 0 0 28px; padding-bottom: 8px; scrollbar-width: thin; }
+.agenda-months a { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; min-height: 44px; min-width: 48px; padding: 8px 10px; border: 1px solid #d8c7a6; border-radius: 6px; background: #fffdf6; text-decoration: none; color: var(--maroon); }
+.agenda-month { margin-bottom: 32px; scroll-margin-top: calc(var(--header-height, 90px) + 20px); }
+.agenda-month > h3 { font-size: 1.5rem; color: var(--indigo); padding-bottom: 12px; border-bottom: 2px solid #c4963b; }
+.agenda-event { border-bottom: 1px solid #d8c7a6; scroll-margin-top: calc(var(--header-height, 90px) + 20px); background: #fffdf680; }
+.agenda-event-summary { display: grid; grid-template-columns: 52px minmax(0, 1fr) 24px; gap: 16px; align-items: center; padding: 18px 12px; width: 100%; border: 0; background: transparent; color: var(--ink); cursor: pointer; text-align: start; font: inherit; }
+.agenda-event-summary time { display: grid; text-align: center; color: var(--maroon); }
+.agenda-event-summary time b { font: 400 2rem/1.1 var(--display); }
+.agenda-event-summary time span { font-size: .8rem; }
+.agenda-event-name strong { display: block; font-size: 1.08rem; line-height: 1.5; }
+.agenda-event-name small { display: block; font-size: .87rem; margin-top: 4px; color: var(--muted); }
+.agenda-expand { font-size: 1.4rem; color: var(--maroon); text-align: center; }
+.agenda-selected { box-shadow: inset 3px 0 #c4963b; background: #fffdf6; }
+.agenda-event-detail { padding: 0 20px 24px 80px; }
+.agenda-event-detail > p { margin-bottom: 12px; line-height: 1.7; }
+.agenda-event-date { color: var(--maroon); font-weight: 600; }
+.agenda-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 20px; }
+.agenda-actions .btn { font-size: .9rem; padding: 10px 14px; }
+.agenda-actions a, .agenda-year-download, .festival-panchang a { display: inline-flex; align-items: center; min-height: 44px; color: var(--maroon); text-underline-offset: 4px; }
+.agenda-flyer { min-height: 44px; padding: 6px 0; background: none; border: none; color: var(--maroon); font: inherit; text-decoration: underline; cursor: pointer; }
+.festival-ring-panel { position: sticky; top: calc(var(--header-height, 90px) + 24px); padding: 24px; background: #fffdf680; border: 1px solid #d8c7a6; border-radius: 10px; }
+.festival-ring-panel > h3 { color: var(--indigo); font-size: 1.3rem; }
+.festival-ring-panel > p { font-size: .9rem; margin-top: 10px; color: var(--muted); }
+.festival-ring-panel .ring { margin: 20px auto; width: 100%; max-width: 340px; }
+.festival-ring-panel .ring-centre i { font-size: .95rem; }
+.festival-ring-panel .moon-line { display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: .8rem; margin: 0 0 12px; padding: 0; border: 0; }
+.festival-ring-panel .moon-line > span { line-height: 1.5; }
+.festival-panchang { margin-top: 20px; padding-top: 20px; border-top: 1px solid #d8c7a6; }
+.festival-panchang h3 { font-size: 1.15rem; }
+.festival-panchang p { font-size: .9rem; margin-top: 8px; }
+.festival-calendar-note, .agenda-empty { color: var(--muted); font-size: .95rem; line-height: 1.7; margin-top: 28px; }
+.festival-flyer-dialog { width: min(940px, calc(100vw - 24px)); max-height: 94dvh; padding: 16px; border: 1px solid #d8c7a6; border-radius: 12px; background: #fffdf6; color: var(--ink); overflow: auto; }
+.festival-flyer-dialog::backdrop { background: #14163fe6; }
+.festival-flyer-dialog form { display: flex; justify-content: flex-end; margin: 0 0 12px; }
+.festival-flyer-dialog figure { margin: 0; }
+.festival-flyer-dialog img { display: block; width: 100%; height: auto; object-fit: contain; }
+.festival-flyer-dialog figcaption { margin-top: 12px; text-align: center; }
+.festival-page button:focus-visible, .festival-page a:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .agenda-event-detail:not([hidden]) { animation: agenda-reveal 220ms ease-out both; }
+  .agenda-event-summary { transition: background 160ms ease; }
+  .agenda-event-summary:hover { background: #f0d48a24; }
+}
+@keyframes agenda-reveal { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 900px) {
+  .festival-agenda-layout { grid-template-columns: minmax(0, 1fr); }
+  .festival-ring-panel { position: static; }
+  .festival-featured { gap: 24px; }
+}
+@media (max-width: 600px) {
+  .festival-featured { grid-template-columns: minmax(0, 1fr); padding: 20px; margin-bottom: 36px; }
+  .festival-featured-date { grid-template-columns: 84px minmax(0, 1fr); gap: 16px; }
+  .festival-feature-date { padding: 12px 10px 12px 0; }
+  .festival-feature-date b { font-size: 3.5rem; }
+  .festival-feature-date span { font-size: .8rem; }
+  .festival-feature-copy h3 { font-size: 1.55rem; overflow-wrap: anywhere; }
+  .festival-feature-copy .btn { padding: 10px 12px; font-size: .9rem; }
+  .featured-programme li { grid-template-columns: 92px minmax(0, 1fr); font-size: .9rem; }
+  .agenda-event-summary { grid-template-columns: 42px minmax(0, 1fr) 20px; gap: 10px; padding: 16px 10px; }
+  .agenda-event-detail { padding: 0 16px 20px; }
+  .agenda-toolbar h3 { font-size: 1.4rem; }
+  .festival-ring-panel { padding: 20px 12px; }
+}
+
+/* A workshop shelf: each class has its own teaching material and a shared reading rhythm. */
+.learning-centre #lessen .lessons { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+#lessen > .wrap > .lessons > .lesson-course:first-child,
+#lessen > .wrap > .lessons > .lesson-course:last-child { grid-column: auto; }
+.learning-centre #lessen .lesson-course { display: flex; flex-direction: column; padding: 0; border: 1px solid #d8c7a6; border-radius: 12px; overflow: hidden; background: #fffef9; box-shadow: none; }
+.lesson-art { --art-ink: #7a1528; --art-paper: #fffef9; --art-gold: #b98f2f; position: relative; overflow: hidden; background: #f7eedc; border-bottom: 1px solid #d8c7a670; }
+.lesson-art svg { display: block; width: 100%; height: 150px; stroke-linecap: round; stroke-linejoin: round; }
+.lesson-art-orbit { stroke: var(--art-gold); stroke-opacity: .22; stroke-dasharray: 2 7; }
+.lesson-art-ground { stroke: var(--art-gold); stroke-opacity: .4; }
+.lesson-art-paper { fill: var(--art-paper); stroke: var(--art-ink); stroke-width: 1.6; }
+.lesson-art-rule { stroke: var(--art-ink); stroke-width: 1.2; opacity: .7; }
+.lesson-art-wood { fill: #e6cb99; stroke: var(--art-ink); stroke-width: 1.6; }
+.lesson-art-key { fill: var(--art-ink); }
+.lesson-art-accent { fill: var(--art-gold); }
+.lesson-art-letter { fill: var(--art-ink); font-family: var(--body); font-size: 41px; text-anchor: middle; }
+.lesson-art-letter-small { font-size: 34px; }
+.lesson-art-pencil, .lesson-art-bookmark { fill: #dfb74f; stroke: var(--art-ink); stroke-width: 1.5; }
+.lesson-art-melody { stroke: var(--art-ink); stroke-width: 2.4; }
+.lesson-art-stick { stroke: var(--art-ink); stroke-width: 4; }
+.lesson-art-hindi { background: #f9f0e2; }
+.lesson-art-harmonium, .lesson-art-kids-music { background: #eceef6; }
+.lesson-art-yoga { background: #eaf3ed; }
+.lesson-course-body { display: flex; flex: 1; flex-direction: column; align-items: stretch; gap: 14px; padding: 24px; }
+main .lesson-course .lesson-course-body h4 { font-size: 1.45rem; line-height: 1.35; margin: 0; }
+main .lesson-course .lesson-course-body > p { margin: 0; font-size: .98rem; line-height: 1.7; }
+main .lesson-course .lesson-course-body .les-next { padding: 10px 12px; background: #f5eddb; border-left: 2px solid #b98f2f; color: var(--maroon); font-size: .9rem; }
+main .lesson-course .lesson-schedule { display: block; margin: 0; padding-top: 12px; border-top: 1px solid #d8c7a680; color: var(--muted); line-height: 1.6; font-size: .88rem; }
+.lesson-course-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: auto; padding-top: 8px; }
+.lesson-course-actions > a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; text-underline-offset: 4px; }
+.lesson-course-actions .btn { display: flex; justify-content: space-between; gap: 24px; width: 100%; min-height: 44px; padding: 10px 14px; font-size: .95rem; }
+#lessen > .wrap > .lessons > .lesson-course:first-child { background: #1a1c4e; color: #fffdf6; border-color: #1a1c4e; }
+.lesson-course:first-child .lesson-art { background: #252752; --art-ink: #e8cb83; --art-paper: #35365d; --art-gold: #e8cb83; border-color: #e8cb8333; }
+#lessen .lesson-course:first-child .lesson-course-body h4 { color: #f3d691; }
+#lessen .lesson-course:first-child .lesson-schedule { color: #ded8eb; border-color: #e8cb8333; }
+#lessen .lesson-course:first-child .lesson-course-body .les-next { background: #ffffff10; color: #f3d691; }
+#lessen .lesson-course:first-child .lesson-art-bookmark { fill: #b98f2f; }
+.lesson-course:focus-within { outline: 2px solid #b98f2f; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .lesson-course { transition: transform 220ms ease, box-shadow 220ms ease; }
+  .lesson-art-orbit { transform-origin: 140px 72px; transition: transform 700ms ease; }
+  .lesson-art-pencil, .lesson-art-notes, .lesson-art-stick, .lesson-art-bookmark { transition: transform 300ms ease; }
+  .lesson-course:is(:hover, :focus-within) .lesson-art-orbit { transform: rotate(12deg); }
+  .lesson-course:is(:hover, :focus-within) .lesson-art-pencil { transform: translate(-3px, 3px); }
+  .lesson-course:is(:hover, :focus-within) .lesson-art-notes { transform: translateY(-4px); }
+  .lesson-course:is(:hover, :focus-within) .lesson-art-stick { transform: translateY(3px); }
+  .lesson-course:is(:hover, :focus-within) .lesson-art-bookmark { transform: translateY(3px); }
+  .lesson-course:is(:hover, :focus-within) .lesson-art-key { animation: lesson-key-press 600ms ease 1; }
+  .lesson-art-key-1 { animation-delay: 80ms !important; }
+  .lesson-art-key-2 { animation-delay: 160ms !important; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .learning-centre #lessen .lesson-course:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -16px #1a1c4e44; }
+}
+@keyframes lesson-key-press { 50% { opacity: .4; transform: translateY(2px); } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lesson-course .lesson-art svg { animation: lesson-art-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+}
+@keyframes lesson-art-reveal { from { opacity: .65; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 1000px) { .learning-centre #lessen .lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .learning-centre #lessen .lessons { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .lesson-art svg { height: 135px; }
+  .lesson-course-body { padding: 20px; gap: 12px; }
+}
+
+/* The learning destination is distinct without adding another call to action. */
+.top.page-header .nav > a.nav-learning { padding-inline: 12px; background: #f5e8c9; border: 1px solid #d5b66e; border-radius: 7px; color: #29264f; }
+.top.page-header .nav > a.nav-learning[aria-current='page'] { background: #ede0b9; border-color: #a77a2e; }
+.footer-pages .nav-learning { color: #f3d691; text-decoration-color: #f3d691; }
+@media (max-width: 1200px) {
+  .top.page-header .nav > a.nav-learning { margin-block: 4px; padding-inline: 12px; }
+}
+/* One month at a time; the complete year remains available in the calendar download. */
+.agenda-month-tabs { position: relative; scroll-snap-type: x proximity; }
+.agenda-month-tabs button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; min-height: 46px; padding: 8px 12px; border: 1px solid #d8c7a6; border-radius: 7px; background: #fffdf6; color: var(--maroon); font: inherit; font-size: .9rem; cursor: pointer; scroll-snap-align: center; }
+.agenda-month-tabs button span { display: grid; place-items: center; min-width: 20px; height: 20px; padding-inline: 4px; border-radius: 50%; background: #efe4cb; color: #59451d; font-size: .75rem; }
+.agenda-month-tabs button[aria-selected='true'] { background: var(--indigo); color: #fffdf6; border-color: var(--indigo); }
+.agenda-month-tabs button[aria-selected='true'] span { background: #f0d48a; color: #29264f; }
+.agenda-month[role='tabpanel'] { min-height: 180px; }
+.agenda-month[role='tabpanel']:focus-visible { outline: 2px solid #b98f2f; outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .agenda-month[role='tabpanel']:not([hidden]) { animation: agenda-reveal 200ms ease-out both; }
+}
+
+/* Eindhoven panchang: city-specific daily information in the calendar's own palette. */
+.festival-ring-panel:has(.panchang-card) { position: static; }
+.panchang-card { margin-top: 24px; padding-top: 24px; border-top: 1px solid #d8c7a6; }
+.panchang-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.panchang-heading h3 { color: var(--indigo); font-size: 1.35rem; line-height: 1.35; }
+.panchang-heading p { color: var(--muted); font-size: .88rem; margin-top: 5px; }
+.panchang-sun { flex: 0 0 42px; width: 42px; height: 42px; stroke: #b98f2f; stroke-width: 1.5; }
+.panchang-navigation { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 8px; margin-top: 20px; }
+.panchang-navigation > button { display: grid; place-items: center; min-height: 44px; border: 1px solid #d8c7a6; border-radius: 6px; background: #fffdf6; color: var(--maroon); cursor: pointer; font: inherit; font-size: 1.5rem; }
+.panchang-navigation > .panchang-today { font-size: .95rem; }
+.panchang-navigation > button:disabled { opacity: .4; cursor: default; }
+.panchang-picker { grid-row: 2; grid-column: 1 / -1; display: block; min-width: 0; }
+.panchang-picker input { display: block; width: 100%; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid #d8c7a6; border-radius: 6px; color: var(--ink); background: #fffdf6; font: inherit; font-size: .95rem; box-sizing: border-box; }
+.panchang-date { margin-top: 14px; padding-bottom: 14px; border-bottom: 1px solid #d8c7a6; font-size: .95rem; line-height: 1.6; color: var(--indigo); }
+.panchang-results { min-height: 280px; }
+.panchang-values { margin: 0; }
+.panchang-values > div { padding: 14px 0; border-bottom: 1px solid #d8c7a660; }
+.panchang-values dt { color: var(--muted); font-size: .8rem; margin-bottom: 4px; }
+.panchang-values dd { margin: 0; color: var(--indigo); font-size: 1.05rem; line-height: 1.5; }
+.panchang-values dd strong { font-weight: 500; }
+.panchang-values dd small { display: block; color: var(--muted); font-size: .82rem; margin-top: 3px; }
+.panchang-values .panchang-solar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.panchang-solar dd, .panchang-rahu dd { font-variant-numeric: tabular-nums; }
+.panchang-values .panchang-rahu { padding-inline: 12px; background: #f0d48a24; border-left: 2px solid #b98f2f; }
+.panchang-message { padding: 28px 0; font-size: .95rem; line-height: 1.7; color: var(--muted); }
+.panchang-message button { min-height: 44px; margin-top: 12px; padding: 8px 12px; border: 1px solid #d8c7a6; border-radius: 5px; background: #fffdf6; color: var(--maroon); cursor: pointer; font: inherit; }
+.panchang-footnote { margin-top: 16px; font-size: .78rem; line-height: 1.6; color: var(--muted); }
+.panchang-footnote p + p { margin-top: 8px; }
+.panchang-footnote a { display: inline-flex; align-items: center; min-height: 44px; color: var(--maroon); }
+@media (prefers-reduced-motion: no-preference) {
+  .panchang-values { animation: agenda-reveal 200ms ease-out both; }
+  .panchang-sun { transition: transform 450ms ease; }
+  .panchang-card:focus-within .panchang-sun { transform: rotate(12deg); }
+}
+
+/* The interactive border follows each visible murti, without changing the photo. */
+.altar-figure-map { width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.altar-figure { cursor: pointer; outline: none; }
+.altar-figure-contour { fill: transparent; stroke: transparent; stroke-width: 2; pointer-events: all; stroke-linejoin: round; }
+.altar-figure:hover .altar-figure-contour, .altar-figure:focus-visible .altar-figure-contour { fill: #f0d48a20; stroke: #ffe09a; filter: drop-shadow(0 0 2px #33200c); }
+.altar-figure:active .altar-figure-contour { fill: #f0d48a45; stroke: #fff7dc; }
+.altar-figure-name { opacity: 0; pointer-events: none; }
+.altar-figure-name rect { fill: #20234f; stroke: #f0d48a; stroke-width: .8; }
+.altar-figure-name text { fill: #fffdf6; font: 500 15px var(--body); }
+.altar-figure:hover .altar-figure-name, .altar-figure:focus-visible .altar-figure-name { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .altar-figure-contour { transition: fill 150ms ease, stroke 150ms ease; }
+  .altar-figure-name { transition: opacity 150ms ease; }
+}

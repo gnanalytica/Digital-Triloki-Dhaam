@@ -10,10 +10,10 @@ test('learning bookmarks resolve into the centre in every language', () => {
     }
   }
 });
-test('temple bookmarks resolve to their dedicated pages in every language', () => {
-  const destinations = { wegwijs: 'visit', 'getting-there': 'visit', binnen: 'visit', jaar: 'festivals', samen: 'community', people: 'community', 'core-team': 'community', volg: 'community', lessen: 'learning', puja: 'store', 'route-services': 'store', 'route-contact': 'store', contact: 'contact', doneren: 'donate' };
+test('temple bookmarks resolve to the homepage sections or dedicated pages in every language', () => {
+  const destinations = { wegwijs: '', 'getting-there': '', binnen: '', jaar: 'festivals', samen: 'community', people: '', 'core-team': 'community', volg: 'community', lessen: 'learning', puja: 'store', 'route-services': 'store', 'route-contact': 'store', contact: 'contact', doneren: 'donate' };
   for (const lang of ['nl', 'en', 'hi']) for (const [anchor, page] of Object.entries(destinations)) {
-    assert.equal(sectionHref(lang, anchor), `/${lang}/${page}#${anchor}`);
+    assert.equal(sectionHref(lang, anchor), `/${lang}${page ? `/${page}` : ''}#${anchor}`);
   }
   assert.equal(sectionHref('en', 'main'), '/en#main');
 });

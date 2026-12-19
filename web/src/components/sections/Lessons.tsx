@@ -7,6 +7,7 @@ import { tr } from '@/lib/i18n';
 import type { Lang, Site, Tr } from '@/lib/types';
 import type { WebsiteFiles } from '@/lib/website-files';
 import { InlineSignup, useSignup } from '../Signup';
+import { LessonArtwork } from '../LessonArtwork';
 import { YouTubePlayer } from '../YouTubePlayer';
 import { StudentResources } from './WebsiteFiles';
 
@@ -40,14 +41,18 @@ export function Lessons({ lang, site, files, articles, today, compact = false }:
         <p className="lead" style={{ marginTop: 12 }}>{T.t(compact ? 'learning_quick' : 'les_p')}</p>
         <div className="lessons">
           {courses.map((c) => (
-            <article key={c.id} className="lesson">
+            <article key={c.id} className={`lesson lesson-course lesson-course-${c.id}`}>
+              <LessonArtwork subject={c.id} />
+              <div className="lesson-course-body">
               <h4 translate={c.id === 'hindu-basics' ? 'no' : undefined}>{T.L(c.name)}</h4>
               <p>{T.L(c.desc)}</p>
               {c.id === 'hindi' && nextHindi && <p className="les-next"><b>{T.t('les_next')}:</b> <time dateTime={nextHindi.date}>{T.fmt(nextHindi.date, { weekday: 'long', day: 'numeric', month: 'long' })}</time></p>}
               {c.next && c.id !== 'hindi' && c.next.date >= today && <p className="les-next"><b>{T.t('les_next')}:</b> {T.fmt(c.next.date, { weekday: 'long', day: 'numeric', month: 'long' })}{c.next.theme ? `, ${T.t('les_theme')} ${T.L(c.next.theme)}` : ''}</p>}
-              <small>{c.time ? `${T.t('les_sunday')} ${c.time}. ` : ''}{T.t(c.id === 'hindi' ? 'hindi_dates_note' : c.fixed ? 'courses_fixed' : 'courses_gated')}</small>
+              <small className="lesson-schedule">{c.time ? `${T.t('les_sunday')} ${c.time}. ` : ''}{T.t(c.id === 'hindi' ? 'hindi_dates_note' : c.fixed ? 'courses_fixed' : 'courses_gated')}</small>
+              <div className="lesson-course-actions">
               {c.id === 'hindi' && <a href={compact ? `/${lang}/learning#hindi-schedule` : "#hindi-schedule"} onClick={() => { if (schedule.current) schedule.current.open = true; }}>{T.t('hindi_schedule_link')}</a>}
-              <button type="button" className="btn btn-line" onClick={() => open('lessons', 'lessons', { course: c.id })}>{T.t('les_btn')}</button>
+              <button type="button" className="btn btn-line" onClick={() => open('lessons', 'lessons', { course: c.id })}>{T.t('les_btn')}<span aria-hidden="true"> ↗</span></button>
+              </div></div>
             </article>
           ))}
         </div>

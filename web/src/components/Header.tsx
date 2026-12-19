@@ -3,11 +3,10 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { tr } from '@/lib/i18n';
-import { sectionHref } from '@/lib/pages';
+import { MAIN_NAV_ITEMS, sectionHref } from '@/lib/pages';
 import { LANGS, type Lang } from '@/lib/types';
 
 const NAMES: Record<Lang, string> = { nl: 'Nederlands', en: 'English', hi: 'हिंदी' };
-const NAV_ITEMS = [['', 'nav_home'], ['festivals', 'nav_calendar'], ['learning', 'learning_title'], ['community', 'community_h'], ['store', 'store_h']] as const;
 const motion = (): ScrollBehavior => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 
 export function Header({ lang }: { lang: Lang }) {
@@ -78,7 +77,7 @@ export function Header({ lang }: { lang: Lang }) {
           <span className="brand-copy"><strong translate="no">Mandir Triloki Dhaam</strong><span className="brand-slogan">{T.t('brand_identity')}</span><span className="brand-since">{T.t('brand_since')}</span></span>
         </Link>
         <nav id="main-nav" className={`nav${menuOpen ? ' nav-open' : ''}`} aria-label={T.t('nav_main')}>
-          {NAV_ITEMS.map(([slug, label]) => <Link key={label} prefetch={true} onMouseEnter={() => router.prefetch(`/${lang}${slug ? `/${slug}` : ''}`)} onFocus={() => router.prefetch(`/${lang}${slug ? `/${slug}` : ''}`)} href={`/${lang}${slug ? `/${slug}` : ''}`} aria-current={active(slug) ? 'page' : undefined} onClick={(event) => { setMenuOpen(false); if (active(slug)) { event.preventDefault(); window.scrollTo({ top: 0, behavior: motion() }); } }}>{T.t(label)}<span className="nav-direction" aria-hidden="true">↗</span></Link>)}
+          {MAIN_NAV_ITEMS.map(([slug, label]) => <Link key={label} className={slug === 'learning' ? 'nav-learning' : undefined} prefetch={true} onMouseEnter={() => router.prefetch(`/${lang}${slug ? `/${slug}` : ''}`)} onFocus={() => router.prefetch(`/${lang}${slug ? `/${slug}` : ''}`)} href={`/${lang}${slug ? `/${slug}` : ''}`} aria-current={active(slug) ? 'page' : undefined} onClick={(event) => { setMenuOpen(false); if (active(slug)) { event.preventDefault(); window.scrollTo({ top: 0, behavior: motion() }); } }}>{T.t(label)}<span className="nav-direction" aria-hidden="true">↗</span></Link>)}
           <div className="mobile-languages"><span>{T.t('language_choose')}</span><div className="langs" role="group" aria-label="Taal / Language / भाषा">{LANGS.map(l => <Link key={l} href={`/${l}${rest}`} hrefLang={l} lang={l} aria-current={l === lang ? 'true' : undefined} onClick={() => setMenuOpen(false)}>{NAMES[l]}</Link>)}</div></div>
         </nav>
         <div className="langs desktop-languages" role="group" aria-label="Taal / Language / भाषा">{LANGS.map(l => <Link key={l} href={`/${l}${rest}`} hrefLang={l} lang={l} aria-label={NAMES[l]} aria-current={l === lang ? 'true' : undefined}>{l === 'hi' ? NAMES[l] : l.toUpperCase()}</Link>)}</div>

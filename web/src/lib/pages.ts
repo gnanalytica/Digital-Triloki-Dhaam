@@ -1,3 +1,6 @@
+/** Shared primary navigation keeps the header and footer in the same order. */
+export const MAIN_NAV_ITEMS = [['', 'nav_home'], ['festivals', 'nav_calendar'], ['community', 'community_h'], ['learning', 'learning_title'], ['store', 'store_h']] as const;
+
 /** Detailed pages and their shareable section anchors. */
 export const PAGES = [
   { slug: 'community', anchor: 'community', label: 'community_h' },

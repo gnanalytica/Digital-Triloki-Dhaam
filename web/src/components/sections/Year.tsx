@@ -5,11 +5,13 @@ import knowledge from '@/data/knowledge.json';
 import { googleCalendarURL } from '@/lib/calendar';
 import { festivalsAt } from '@/lib/dates';
 import { festivalEventData, festivalOccurrences } from '@/lib/festival-events';
+import { flyerDetails } from '@/lib/flyer-details';
 import { day, daysBetween, startOf, tr, type T as Tx } from '@/lib/i18n';
 import { moonAt, moons } from '@/lib/moon';
 import { useNow } from '@/lib/useNow';
 import type { FestivalNow, KnowledgeItem, Lang, Site, Tr } from '@/lib/types';
 import { G } from '../Gloss';
+import { Panchang } from '../Panchang';
 import { InlineSignup, useSignup } from '../Signup';
 import { LampRow } from './Lamps';
 import type { WebsiteFile } from '@/lib/website-files';
@@ -80,125 +82,147 @@ function Ring({ year, fests, next, chosen, now, T, onPick }: { year: number; fes
   );
 }
 
-export function Year({ lang, site, today, gallery, preview = false }: { lang: Lang; site: Site; today: string; gallery: WebsiteFile[]; preview?: boolean }) {
+export function Year({ lang, site, today, flyers = [] }: { lang: Lang; site: Site; today: string; flyers?: WebsiteFile[] }) {
   const { open } = useSignup();
-  const T = tr(lang), now = useNow(today), t0 = startOf(now);
-  const fests = festivalsAt(site.festivals, now), next = fests.find((f) => !f.past);
-  const [picked, setPicked] = useState<string | null>(null), [status, setStatus] = useState('');
-  const festivalList = useRef<HTMLOListElement>(null);
-  const selectedFestival = useRef<HTMLButtonElement>(null);
-  const chosen = fests.find((f) => f.id === (picked ?? next?.id)) ?? fests[fests.length - 1];
-  const cd = day(chosen.date), sameMonthEnd = chosen.end && day(chosen.end).getMonth() === cd.getMonth();
-  const daysTo = daysBetween(t0, cd), about = ABOUT.get(EXPLAIN[chosen.id] ?? ''), moon = moonAt(now);
+  const T = tr(lang), now = useNow(today);
+  const fests = festivalsAt(site.festivals, now);
+  const next = fests.find(f => !f.past);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const [scope, setScope] = useState<'upcoming' | 'all'>('upcoming');
+  const [query, setQuery] = useState('');
+  const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [poster, setPoster] = useState<{ href: string; title: string } | null>(null);
+  const chosen = fests.find(f => f.id === picked) ?? next ?? fests[fests.length - 1];
+  const moon = moonAt(now);
+  const datedFlyers = flyers.map(file => ({ file, details: flyerDetails(file) }))
+    .filter(item => item.details && item.details.date >= today)
+    .sort((a, b) => a.details!.date.localeCompare(b.details!.date));
+  const featuredFlyer = datedFlyers.find(item => !next || item.details!.date <= next.date);
   const occurrences = festivalOccurrences(site.festivals);
-  const eventData = { '@context': 'https://schema.org', '@graph': festivalEventData(occurrences, site, T) };
-
-  useEffect(() => {
-    if (!preview) setPicked(new URLSearchParams(window.location.search).get('festival'));
-  }, [preview]);
-  useEffect(() => {
-    const pickFestival = (event: Event) => {
-      const id = (event as CustomEvent<string>).detail;
-      if (site.festivals.some((festival) => festival.id === id)) setPicked(id);
-    };
-    window.addEventListener('mtd:festival', pickFestival);
-    return () => window.removeEventListener('mtd:festival', pickFestival);
-  }, [site.festivals]);
-
-  useEffect(() => {
-    const list = festivalList.current, selected = selectedFestival.current;
-    if (!list || !selected) return;
-    const bounds = list.getBoundingClientRect(), row = selected.getBoundingClientRect();
-    if (row.top >= bounds.top + 8 && row.bottom <= bounds.bottom - 8) return;
-    list.scrollTo({ top: list.scrollTop + row.top - bounds.top - 12,
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-  }, [chosen.id]);
-
-  // Search matches the programme's own names and the other names people use for the same day (Divali, Deepavali, Holi…).
-  function find(q: string) {
-    setStatus('');
-    q = q.trim().toLowerCase();
-    if (q.length < 2) return;
-    const hits = fests.filter((f) => [f.name.nl, f.name.en ?? '', f.name.hi ?? ''].concat(ALIASES[f.id] ?? []).some((n) => n.toLowerCase().includes(q)));
-    if (!hits.length) { setStatus(T.t('find_none')); return; }
-    setPicked((hits.find((f) => !f.past) ?? hits[0]).id);
+  const filtered = fests.filter(f => (scope === 'all' || !f.past) && [f.name.nl, f.name.en ?? '', f.name.hi ?? '', ...(ALIASES[f.id] ?? [])].some(name => name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())));
+  const groups = new Map<string, FestivalNow[]>();
+  for (const f of filtered) {
+    const month = f.date.slice(0, 7);
+    groups.set(month, [...(groups.get(month) ?? []), f]);
   }
+  const months = [...groups];
+  const activeMonth = months.some(([month]) => month === selectedMonth) ? selectedMonth : months[0]?.[0];
+  const monthTabs = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const strip = monthTabs.current;
+    const active = strip?.querySelector<HTMLButtonElement>('[aria-selected="true"]');
+    if (!strip || !active) return;
+    strip.scrollTo({ left: active.offsetLeft - strip.offsetLeft - (strip.clientWidth - active.clientWidth) / 2,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }, [activeMonth]);
+  function pick(id: string, scroll = false) {
+    const festival = fests.find(f => f.id === id);
+    if (!festival) return;
+    setPicked(id); setExpanded(id); setSelectedMonth(festival.date.slice(0, 7));
+    if (festival.past) setScope('all');
+    setQuery('');
+    if (scroll) requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.getElementById(`agenda-${id}`)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest' });
+    }));
+  }
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('festival');
+    if (id) pick(id);
+    const receive = (event: Event) => pick((event as CustomEvent<string>).detail, true);
+    window.addEventListener('mtd:festival', receive);
+    return () => window.removeEventListener('mtd:festival', receive);
+    // Initial bookmarks and explicit festival events, not clock updates, change selection.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [site.festivals]);
+  function showFlyer(file: WebsiteFile, title: string) {
+    setPoster({ href: file.href, title }); dialog.current?.showModal();
+  }
+  const actions = (festival: FestivalNow) => !festival.past && !festival.pending && <div className="agenda-actions">
+    <a target="_blank" rel="noopener noreferrer" href={googleCalendarURL(festival, site, T)}>{T.t('gcal')} <span aria-hidden="true">↗</span></a>
+    <button className="btn btn-line" type="button" onClick={() => open('registration', 'festival', { event: `${festival.id} ${festival.date}` })}>{T.t('reg_h')}</button>
+  </div>;
 
-  return (
-    <section className={"band band-year" + (preview ? " home-calendar" : "")} id="jaar">
-      <div className="wrap">
-        <h2>{T.t('year_h')}</h2>
-        <p className="calendar-hint">{T.t('festival_list_hint')}</p>
-        {!preview && <div className="find">
-          <label htmlFor="fest-find">{T.t('find_label')}</label>
-          <input type="text" id="fest-find" placeholder={T.t('find_ph')} autoComplete="off" onChange={(ev) => find(ev.target.value)} />
-          <span role="status">{status}</span>
-        </div>}
-        <div className="year">
-          <div className="festival-browser">
-          <div className="ring" id="festival-ring">
-            <Ring year={site.year} fests={fests} next={next} chosen={chosen} now={now} T={T} onPick={setPicked} />
-            <div className="ring-centre" key={chosen.id}><span>{T.fmt(cd, { month: 'long' })}</span><b>{sameMonthEnd ? `${cd.getDate()} – ${day(chosen.end!).getDate()}` : cd.getDate()}</b><i translate="no">{T.L(chosen.name)}</i></div>
-          </div>
-          <ol className="festival-list" id="festival-list" ref={festivalList} aria-label={T.t('festival_browse')}>
-            {fests.map((festival) => <li key={festival.id}>
-              <button type="button" ref={festival.id === chosen.id ? selectedFestival : undefined} aria-pressed={festival.id === chosen.id} aria-controls="festival-details" onClick={() => setPicked(festival.id)}>
-                <time dateTime={festival.date}>{T.range(festival)}</time>
-                <span><strong translate="no">{T.L(festival.name)}</strong><small>{T.hours(festival)}{festival.pending ? ` · ${T.t('to_confirm')}` : ''}</small></span>
-              </button>
-            </li>)}
-          </ol>
-          </div>
-          <div className="fest" id="festival-details" aria-live="polite" key={chosen.id}>
-            {next?.id === chosen.id && <span className="badge">{daysTo > 0 ? T.inDays(daysTo) : T.t('today')}</span>}
-            <h3 translate="no">{T.L(chosen.name)}</h3>
-            <div className="when">{T.range(chosen)}</div>
-            {ALIASES[chosen.id] && <p className="alias">{T.t('also')}: {ALIASES[chosen.id].join(', ')}.{ALIAS_NOTE[chosen.id] ? ' ' + T.L(ALIAS_NOTE[chosen.id]) : ''}</p>}
-            <p className="meta">{chosen.past ? T.t('past') : `${T.fmt(cd, { weekday: 'long' })}, ${T.hours(chosen)}`}{chosen.note ? `. ${T.L(chosen.note)}.` : ''}</p>
-            {chosen.pending && <p><span className="flag" style={{ margin: 0 }}>{T.t('to_confirm')}</span></p>}
-            {about && <p><G lang={lang}>{T.L(about)}</G></p>}
-            {chosen.nights && <LampRow festival={chosen} now={now} T={T} />}
-            {!chosen.past && !chosen.pending && (
-              <div className="cal-actions">
-                <a className="btn" target="_blank" rel="noopener" href={googleCalendarURL(chosen, site, T)}>{T.t('gcal')}</a>
-                <a className="btn btn-line" href={`/${lang}/calendar.ics`} download={`mandir-triloki-dhaam-${site.year}.ics`}>{T.t('ics')}</a>
-              </div>
-            )}
-            {!chosen.past && !chosen.pending && (
-              <button type="button" className="btn btn-line" onClick={() => open('registration', 'festival', { event: `${chosen.id} ${chosen.date}` })}>{T.t('reg_h')}</button>
-            )}
-          </div>
-        </div>
-        <InlineSignup location="festival" lang={lang} site={site} today={today} />
-        {!preview && <>
-        <details className="full-year-schedule" id="full-year-programme">
-          <summary>{T.t('schedule_list')}</summary>
-          <div className="full-year-scroll">
-            <table className="schedule-table">
-              <thead><tr><th scope="col">{T.t('schedule_date')}</th><th scope="col">{T.t('schedule_event')}</th><th scope="col">{T.t('schedule_time')}</th></tr></thead>
-              <tbody>{occurrences.map((festival) => <tr key={festival.id}>
-                <td><time dateTime={festival.date}>{T.range(festival)}, {site.year}</time></td>
-                <td>{T.L(festival.name)}{festival.pending && ` (${T.t('to_confirm')})`}</td>
-                <td>{T.hours(festival)}</td>
-              </tr>)}</tbody>
-            </table>
-          </div>
-        </details>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventData).replace(/</g, '\\u003c') }} />
-        <div className="moon-line">
-          <span><i className="moon-new" />{T.t('moon_new')}</span><span><i className="moon-full" />{T.t('moon_full')}</span>
-          <span><b>{T.t('moon_today')}:</b> {T.t('moon_names').split('|')[moon.index]}, {moon.lit}% {T.t('moon_lit')}</span>
-          <span className="muted">{T.t('moon_note')}</span>
-        </div>
-        <div className="schedule-list" id="panchang">
-          <h3>{T.t('panchang_h')}</h3>
-          <p style={{ marginTop: 12 }}>{T.t('panchang_p')}</p>
-          <p style={{ marginTop: 16 }}><a className="btn btn-line" href="https://www.drikpanchang.com/panchang/day-panchang.html" target="_blank" rel="noopener">{T.t('panchang_link')}</a></p>
-        </div>
-        <p className="muted" style={{ marginTop: 28, maxWidth: '80ch', fontSize: '.98rem' }}>{T.t('festival_time_note')} {T.t('calendar_why')}</p>
-
+  return <section className="band band-year festival-page" id="jaar"><div className="wrap">
+    <header className="festival-page-heading"><h2>{T.t('year_h')}</h2><p>{T.t('agenda_intro')}</p></header>
+    {(featuredFlyer || next) && <article className={'festival-featured' + (!featuredFlyer ? ' festival-featured-date' : '')}>
+      {featuredFlyer ? <button className="festival-poster" type="button" aria-label={`${T.t('flyer_open')}: ${T.L(featuredFlyer.details!.title)}`} onClick={() => showFlyer(featuredFlyer.file, T.L(featuredFlyer.details!.title))}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={featuredFlyer.file.href} alt={T.L(featuredFlyer.details!.title)} />
+        <span>{T.t('photo_enlarge')} <span aria-hidden="true">↗</span></span>
+      </button> : next && <div className="festival-feature-date" aria-hidden="true"><span>{T.fmt(next.date, { month: 'long' })}</span><b>{day(next.date).getDate()}</b><span>{T.fmt(next.date, { weekday: 'long' })}</span></div>}
+      <div className="festival-feature-copy"><p className="upcoming-label">{T.t('upcoming_feature')}</p>
+        <h3 translate="no">{featuredFlyer ? T.L(featuredFlyer.details!.title) : T.L(next!.name)}</h3>
+        <p className="festival-feature-time">{featuredFlyer ? T.fmt(featuredFlyer.details!.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : T.range(next!)}<br />{featuredFlyer ? featuredFlyer.details!.hours : T.hours(next!)}</p>
+        {featuredFlyer ? <ol className="featured-programme">{featuredFlyer.details!.programme.map(item => <li key={item.time}><time>{item.time}</time><span>{T.L(item.description)}</span></li>)}</ol> : next && <>
+          {next.pending && <p className="flag">{T.t('to_confirm')}</p>}
+          {next.note && <p>{T.L(next.note)}</p>}
+          <button type="button" className="btn" onClick={() => pick(next.id, true)}>{T.t('upcoming_programme')}</button>
         </>}
       </div>
-    </section>
-  );
+    </article>}
+    <div className="festival-agenda-layout">
+      <div className="festival-agenda" id="festival-list">
+        <div className="agenda-toolbar" id="festival-details"><h3>{T.t('agenda_h')} · {site.year}</h3><div className="agenda-filters" role="group" aria-label={T.t('agenda_filter')}>
+          {(['upcoming', 'all'] as const).map(value => <button key={value} type="button" aria-pressed={scope === value} onClick={() => setScope(value)}>{T.t(value === 'upcoming' ? 'agenda_upcoming' : 'agenda_all')}</button>)}
+        </div></div>
+        <label className="agenda-search"><span>{T.t('find_label')}</span><input type="search" value={query} placeholder={T.t('find_ph')} onChange={event => setQuery(event.target.value)} /></label>
+        {months.length > 0 && <div ref={monthTabs} className="agenda-months agenda-month-tabs" role="tablist" aria-label={T.t('agenda_months')}>
+          {months.map(([month, events], index) => <button key={month} type="button" role="tab" id={`tab-${month}`} aria-selected={month === activeMonth} aria-controls={`month-${month}`} tabIndex={month === activeMonth ? 0 : -1} onClick={() => { setSelectedMonth(month); setExpanded(null); }} onKeyDown={event => {
+            let target = index;
+            if (event.key === 'ArrowRight') target = (index + 1) % months.length;
+            else if (event.key === 'ArrowLeft') target = (index - 1 + months.length) % months.length;
+            else if (event.key === 'Home') target = 0;
+            else if (event.key === 'End') target = months.length - 1;
+            else return;
+            event.preventDefault(); setSelectedMonth(months[target][0]); setExpanded(null);
+            monthTabs.current?.querySelectorAll<HTMLButtonElement>('button')[target]?.focus({ preventScroll: true });
+          }}>{T.fmt(events[0].date, { month: 'short' })}<span>{events.length}</span></button>)}
+        </div>}
+        {!months.length && <p role="status" className="agenda-empty">{T.t(query.trim() ? 'find_none' : 'agenda_empty')}</p>}
+        {months.map(([month, events]) => <section key={month} className="agenda-month" id={`month-${month}`} role="tabpanel" aria-labelledby={`tab-${month}`} tabIndex={0} hidden={month !== activeMonth}>
+          <h3 id={`month-title-${month}`}>{T.fmt(events[0].date, { month: 'long' })}</h3>
+          {events.map(festival => {
+            const isOpen = expanded === festival.id;
+            const about = ABOUT.get(EXPLAIN[festival.id] ?? '');
+            const flyer = flyers.find(file => flyerDetails(file)?.date === festival.date);
+            return <article id={`agenda-${festival.id}`} key={festival.id} className={'agenda-event' + (chosen?.id === festival.id ? ' agenda-selected' : '')}>
+              <button type="button" className="agenda-event-summary" aria-expanded={isOpen} aria-controls={`event-${festival.id}`} onClick={() => { setPicked(festival.id); setExpanded(isOpen ? null : festival.id); }}>
+                <time dateTime={festival.date}><b>{day(festival.date).getDate()}</b><span>{T.fmt(festival.date, { weekday: 'short' })}</span></time>
+                <span className="agenda-event-name"><strong translate="no">{T.L(festival.name)}</strong><small>{T.hours(festival)}{festival.end ? ` · ${T.range(festival)}` : ''}{festival.pending ? ` · ${T.t('to_confirm')}` : ''}</small></span>
+                <span className="agenda-expand" aria-hidden="true">{isOpen ? '−' : '+'}</span>
+              </button>
+              <div id={`event-${festival.id}`} className="agenda-event-detail" hidden={!isOpen}>
+                <p className="agenda-event-date">{T.range(festival)} · {T.hours(festival)}</p>
+                {festival.pending && <p className="flag">{T.t('to_confirm')}</p>}
+                {ALIASES[festival.id] && <p className="alias">{T.t('also')}: {ALIASES[festival.id].join(', ')}{ALIAS_NOTE[festival.id] ? ` — ${T.L(ALIAS_NOTE[festival.id])}` : ''}</p>}
+                {festival.note && <p>{T.L(festival.note)}</p>}
+                {about && <p><G lang={lang}>{T.L(about)}</G></p>}
+                {festival.nights && <LampRow festival={festival} now={now} T={T} />}
+                <p className="muted">{site.temple.name} · {site.temple.street}</p>
+                {flyer && <button className="agenda-flyer" type="button" onClick={() => showFlyer(flyer, T.L(festival.name))}>{T.t('flyer_open')} ↗</button>}
+                {actions(festival)}
+              </div>
+            </article>;
+          })}
+        </section>)}
+      </div>
+      {chosen && <aside className="festival-ring-panel" aria-labelledby="ring-heading"><h3 id="ring-heading">{T.t('calendar_ring')}</h3><p>{T.t('calendar_hint')}</p>
+        <div className="ring" id="festival-ring"><Ring year={site.year} fests={fests} next={next} chosen={chosen} now={now} T={T} onPick={id => pick(id, true)} />
+          <div className="ring-centre" key={chosen.id}><span>{T.fmt(chosen.date, { month: 'long' })}</span><b>{day(chosen.date).getDate()}</b><i translate="no">{T.L(chosen.name)}</i></div>
+        </div>
+        <div className="moon-line"><span><i className="moon-new" />{T.t('moon_new')}</span><span><i className="moon-full" />{T.t('moon_full')}</span><span><b>{T.t('moon_today')}:</b> {T.t('moon_names').split('|')[moon.index]}, {moon.lit}% {T.t('moon_lit')}</span><span>{T.t('moon_note')}</span></div>
+        <a className="agenda-year-download" href={`/${lang}/calendar.ics`} download={`mandir-triloki-dhaam-${site.year}.ics`}>{T.t('ics')} ↓</a>
+        <Panchang lang={lang} today={today} />
+      </aside>}
+    </div>
+    <InlineSignup location="festival" lang={lang} site={site} today={today} />
+    <p className="festival-calendar-note">{T.t('festival_time_note')} {T.t('calendar_why')}</p>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': festivalEventData(occurrences, site, T) }).replace(/</g, '\u003c') }} />
+    <dialog ref={dialog} className="festival-flyer-dialog" aria-label={T.t('flyer_open')} onClose={() => setPoster(null)} onClick={event => { if (event.target !== event.currentTarget) return; const b = event.currentTarget.getBoundingClientRect(); if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) event.currentTarget.close(); }}>
+      <form method="dialog"><button className="photo-dialog-close" aria-label={T.t('photo_close')}><span aria-hidden="true">×</span></button></form>
+      {poster && <figure>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={poster.href} alt={poster.title} /><figcaption>{poster.title}</figcaption></figure>}
+    </dialog>
+  </div></section>;
 }

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import extras from '@/data/extras.json';
 import { tr } from '@/lib/i18n';
+import { MURTI_OUTLINES } from '@/lib/murti-outlines';
 import { murtiSwipeStep } from '@/lib/murti-navigation';
 import type { Lang, Tr } from '@/lib/types';
 import { G } from './Gloss';
@@ -82,7 +83,7 @@ export function MurtiViewer({ lang, compact = false }: { lang: Lang; compact?: b
   return <div ref={viewer} style={{ '--slide-direction': direction } as CSSProperties} className={'altar-viewer altar-portraits' + (compact ? ' altar-compact' : '') + (spot === 0 ? ' altar-overview' : '')}>
     <div className={'murti-stage' + (spot === 0 ? ' altar-panorama' : '')} tabIndex={0} role="group" aria-label={T.t('murti_browse')} onKeyDown={event => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); void move(event.key === 'ArrowRight' ? 1 : -1); } }}
       onPointerDown={(event) => {
-        if (event.pointerType === 'mouse' || !event.isPrimary || (event.target instanceof Element && event.target.closest('button'))) return;
+        if (event.pointerType === 'mouse' || !event.isPrimary || (event.target instanceof Element && event.target.closest('button, [role="button"]'))) return;
         gesture.current = { x: event.clientX, y: event.clientY, id: event.pointerId };
         event.currentTarget.setPointerCapture(event.pointerId);
       }}
@@ -99,12 +100,21 @@ export function MurtiViewer({ lang, compact = false }: { lang: Lang; compact?: b
         {spot === 0 ? <div className="altar-interactive-photo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="altar-full-photo" src={source} alt={T.t('altar_alt')} loading={compact ? 'eager' : 'lazy'} decoding="async" draggable={false} />
-          <div className="altar-hotspots" role="group" aria-label={T.t('murti_browse')}>
-            {extras.spots.map(([x, y], index) => <button key={index} type="button" className="altar-hotspot" style={{ left: `${x}%`, top: `${y}%` }} aria-label={T.L(MURTIS[index].name)} onClick={() => { void choose(index + 1); }}>
-              <span className="altar-hotspot-dot" aria-hidden="true" />
-              <span className="altar-hotspot-label" translate="no">{T.L(MURTIS[index].name)}</span>
-            </button>)}
-          </div>
+          <svg className="altar-hotspots altar-figure-map" viewBox="0 0 1000 427.083" role="group" aria-label={T.t('murti_browse')}>
+            {MURTI_OUTLINES.map((outline, index) => {
+              const label = T.L(MURTIS[index].name);
+              const x = Math.max(75, Math.min(925, extras.spots[index][0] * 10));
+              return <g key={index} className="altar-figure" role="button" tabIndex={0} aria-label={label} onClick={() => { void choose(index + 1); }} onKeyDown={event => {
+                if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); void choose(index + 1); }
+              }}>
+                <path className="altar-figure-contour" d={outline} vectorEffect="non-scaling-stroke" />
+                <g className="altar-figure-name" aria-hidden="true" transform={`translate(${x} 122)`}>
+                  <rect x={-70} y={-20} width={140} height={30} rx={5} />
+                  <text textAnchor="middle" dominantBaseline="middle" y={-4} className="notranslate">{label}</text>
+                </g>
+              </g>;
+            })}
+          </svg>
         </div> : <img className="murti-cutout" src={source} alt={name} loading={compact ? 'eager' : 'lazy'} decoding="async" draggable={false} />}
       </div>
     </div>

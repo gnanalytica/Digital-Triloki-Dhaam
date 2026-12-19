@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "source": "KaalSetu",
+    "docs": "https://kaalsetu.com/developers",
+    "method": "drik ganita, Lahiri ayanamsa, sunrise-based day",
+    "location": {
+      "place": "Custom location",
+      "lat": 51.4416,
+      "lng": 5.4697,
+      "timezone": "Europe/Amsterdam"
+    },
+    "date": "2026-12-19"
+  },
+  "panchang": {
+    "date": "2026-12-19",
+    "location": {
+      "lat": 51.4416,
+      "lng": 5.4697,
+      "timezone": "Europe/Amsterdam"
+    },
+    "tithi": {
+      "index": 10,
+      "name": "Dashami",
+      "deva": "दशमी",
+      "paksha": "Shukla",
+      "full": "Shukla Dashami",
+      "paksha_index": 0,
+      "ends_at": "2026-12-19T17:39:59.980+01:00"
+    },
+    "nakshatra": {
+      "index": 27,
+      "name": "Revati",
+      "pada": 4,
+      "ends_at": "2026-12-19T11:27:35.071+01:00"
+    },
+    "sunrise": "2026-12-19T08:39:50.749+01:00",
+    "sunset": "2026-12-19T16:30:29.778+01:00",
+    "rahu_kaal": {
+      "start": "2026-12-19T10:37:30.506+01:00",
+      "end": "2026-12-19T11:36:20.384+01:00"
+    }
+  }
+}

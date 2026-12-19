@@ -10,9 +10,9 @@
     "hi": "रविवार की पूजा"
   },
   "nav_calendar": {
-    "nl": "Jaarprogramma",
-    "en": "Festivals",
-    "hi": "उत्सव"
+    "nl": "Feestdagen & activiteiten",
+    "en": "Festivals & Events",
+    "hi": "पर्व और कार्यक्रम"
   },
   "nav_ceremonies": {
     "nl": "Rituelen",
@@ -96,8 +96,8 @@
   },
   "all_festivals": {
     "nl": "Bekijk het hele jaarprogramma",
-    "en": "See the full year",
-    "hi": "पूरा वर्ष देखें"
+    "en": "View the annual programme",
+    "hi": "पूरा वार्षिक कार्यक्रम देखें"
   },
   "plan_visit": {
     "nl": "Bereid uw bezoek voor",
@@ -161,7 +161,7 @@
   },
   "year_h": {
     "nl": "Jaarprogramma 2027",
-    "en": "Festivals in 2027",
+    "en": "Annual Programme 2027",
     "hi": "वार्षिक कार्यक्रम 2027"
   },
   "past": {
@@ -1245,9 +1245,9 @@
     "hi": "Google Calendar में जोड़ें"
   },
   "ics": {
-    "nl": "Download het jaarprogramma (.ics)",
-    "en": "Download the year (.ics)",
-    "hi": "वार्षिक कार्यक्रम डाउनलोड करें (.ics)"
+    "nl": "Download de jaarkalender",
+    "en": "Download the annual calendar",
+    "hi": "वार्षिक कैलेंडर डाउनलोड करें"
   },
   "film_label": {
     "nl": "Korte film zonder geluid: het logo van de mandir, dan het altaar met een groet in het Nederlands, Hindi en Engels.",
