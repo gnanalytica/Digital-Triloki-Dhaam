@@ -16,7 +16,7 @@ export function Footer({ lang, site }: { lang: Lang; site: Site }) {
           <div className="motto" lang="sa">धर्मो रक्षति रक्षितः</div>
           <p className="muted" style={{ marginInline: 'auto' }}>{T.t('motto_tr')}</p>
           <nav className="footer-pages" aria-label={T.t('footer_explore')}>
-            {[...MAIN_NAV_ITEMS, ['donate', 'nav_donate']].map(([slug, label]) => <Link key={label} className={slug === 'learning' ? 'nav-learning' : undefined} href={`/${lang}${slug ? `/${slug}` : ''}`}>{T.t(label)}</Link>)}
+            {[...MAIN_NAV_ITEMS, ['donate', 'nav_donate']].map(([slug, label]) => <Link key={label} href={`/${lang}${slug ? `/${slug}` : ''}`}>{T.t(label)}</Link>)}
           </nav>
           <div className="foot">
             <div>

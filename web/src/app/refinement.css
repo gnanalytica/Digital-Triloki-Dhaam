@@ -1700,21 +1700,6 @@ main .lesson-course .lesson-schedule { display: block; margin: 0; padding-top: 1
   .lesson-course-body { padding: 20px; gap: 12px; }
 }
 
-/* The learning destination is distinct without adding another call to action. */
-.top.page-header .nav > a.nav-learning { padding-inline: 12px; background: linear-gradient(155deg, #ffffffed, #f8f6f08c); border: 1px solid #c5aa6f; border-radius: 8px; color: #29264f; box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #c5aa6f1a, 0 3px 8px -5px #29264f40; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.top.page-header .nav > a.nav-learning[aria-current='page'] { background: linear-gradient(155deg, #fffffffa, #efedf4bf); border-color: #a7833c; box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 #a7833c55, 0 3px 8px -5px #29264f40; }
-.top.page-header .nav > a.nav-learning:focus-visible { outline: 2px solid #29264f; outline-offset: 3px; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .top.page-header .nav > a.nav-learning { transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
-  .top.page-header .nav > a.nav-learning:hover { transform: translateY(-1px); border-color: #a7833c; box-shadow: inset 0 1px 0 #fff, 0 5px 12px -6px #29264f55; }
-}
-@media (forced-colors: active) {
-  .top.page-header .nav > a.nav-learning { background: Canvas; color: LinkText; border-color: ButtonText; box-shadow: none; }
-}
-.footer-pages .nav-learning { color: #f3d691; text-decoration-color: #f3d691; }
-@media (max-width: 1200px) {
-  .top.page-header .nav > a.nav-learning { margin-block: 4px; padding-inline: 12px; }
-}
 /* One month at a time; the complete year remains available in the calendar download. */
 .agenda-month-tabs { position: relative; scroll-snap-type: x proximity; }
 .agenda-month-tabs button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; min-height: 46px; padding: 8px 12px; border: 1px solid #d8c7a6; border-radius: 7px; background: #fffdf6; color: var(--maroon); font: inherit; font-size: .9rem; cursor: pointer; scroll-snap-align: center; }
