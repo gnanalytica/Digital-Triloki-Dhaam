@@ -1570,9 +1570,6 @@ button.market-product-image:focus-visible { outline: 3px solid var(--maroon); ou
 .festival-agenda, .festival-ring-panel { min-width: 0; }
 .agenda-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
 .agenda-toolbar h3 { margin: 0; color: var(--indigo); font-size: 1.65rem; }
-.agenda-filters { display: flex; border: 1px solid #d8c7a6; padding: 3px; border-radius: 8px; background: #fffdf6; }
-.agenda-filters button { min-height: 44px; padding: 8px 14px; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; border-radius: 5px; }
-.agenda-filters button[aria-pressed='true'] { background: var(--maroon); color: white; }
 .agenda-search { display: grid; gap: 8px; margin-bottom: 16px; font-size: .9rem; }
 .agenda-search input { width: 100%; min-width: 0; min-height: 48px; padding: 12px 14px; border: 1px solid #bcae93; border-radius: 7px; background: #fffefd; color: var(--ink); font: inherit; }
 .agenda-months { display: flex; overflow-x: auto; gap: 6px; margin: 0 0 28px; padding-bottom: 8px; scrollbar-width: thin; }
@@ -1774,3 +1771,6 @@ main .lesson-course .lesson-schedule { display: block; margin: 0; padding-top: 1
   .altar-figure-contour { transition: fill 150ms ease, stroke 150ms ease; }
   .altar-figure-name { transition: opacity 150ms ease; }
 }
+
+.panchang-shortcut { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; color: var(--maroon); text-underline-offset: 4px; }
+#panchang { scroll-margin-top: calc(var(--header-height, 90px) + 20px); }

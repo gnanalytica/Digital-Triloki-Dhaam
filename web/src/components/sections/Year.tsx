@@ -89,7 +89,6 @@ export function Year({ lang, site, today, flyers = [] }: { lang: Lang; site: Sit
   const next = fests.find(f => !f.past);
   const [picked, setPicked] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
-  const [scope, setScope] = useState<'upcoming' | 'all'>('upcoming');
   const [query, setQuery] = useState('');
   const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -101,14 +100,16 @@ export function Year({ lang, site, today, flyers = [] }: { lang: Lang; site: Sit
     .sort((a, b) => a.details!.date.localeCompare(b.details!.date));
   const featuredFlyer = datedFlyers.find(item => !next || item.details!.date <= next.date);
   const occurrences = festivalOccurrences(site.festivals);
-  const filtered = fests.filter(f => (scope === 'all' || !f.past) && [f.name.nl, f.name.en ?? '', f.name.hi ?? '', ...(ALIASES[f.id] ?? [])].some(name => name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())));
+  const filtered = fests.filter(f => [f.name.nl, f.name.en ?? '', f.name.hi ?? '', ...(ALIASES[f.id] ?? [])].some(name => name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())));
   const groups = new Map<string, FestivalNow[]>();
   for (const f of filtered) {
     const month = f.date.slice(0, 7);
     groups.set(month, [...(groups.get(month) ?? []), f]);
   }
   const months = [...groups];
-  const activeMonth = months.some(([month]) => month === selectedMonth) ? selectedMonth : months[0]?.[0];
+  const defaultMonth = (next ?? fests[fests.length - 1])?.date.slice(0, 7);
+  const activeMonth = months.some(([month]) => month === selectedMonth) ? selectedMonth
+    : months.some(([month]) => month === defaultMonth) ? defaultMonth : months[0]?.[0];
   const monthTabs = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const strip = monthTabs.current;
@@ -121,7 +122,6 @@ export function Year({ lang, site, today, flyers = [] }: { lang: Lang; site: Sit
     const festival = fests.find(f => f.id === id);
     if (!festival) return;
     setPicked(id); setExpanded(id); setSelectedMonth(festival.date.slice(0, 7));
-    if (festival.past) setScope('all');
     setQuery('');
     if (scroll) requestAnimationFrame(() => requestAnimationFrame(() => {
       document.getElementById(`agenda-${id}`)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest' });
@@ -145,7 +145,7 @@ export function Year({ lang, site, today, flyers = [] }: { lang: Lang; site: Sit
   </div>;
 
   return <section className="band band-year festival-page" id="jaar"><div className="wrap">
-    <header className="festival-page-heading"><h2>{T.t('year_h')}</h2><p>{T.t('agenda_intro')}</p></header>
+    <header className="festival-page-heading"><h2>{T.t('year_h')}</h2><p>{T.t('agenda_intro')}</p><a className="panchang-shortcut" href="#panchang">{T.t('panchang_h')} <span aria-hidden="true">↓</span></a></header>
     {(featuredFlyer || next) && <article className={'festival-featured' + (!featuredFlyer ? ' festival-featured-date' : '')}>
       {featuredFlyer ? <button className="festival-poster" type="button" aria-label={`${T.t('flyer_open')}: ${T.L(featuredFlyer.details!.title)}`} onClick={() => showFlyer(featuredFlyer.file, T.L(featuredFlyer.details!.title))}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -164,9 +164,7 @@ export function Year({ lang, site, today, flyers = [] }: { lang: Lang; site: Sit
     </article>}
     <div className="festival-agenda-layout">
       <div className="festival-agenda" id="festival-list">
-        <div className="agenda-toolbar" id="festival-details"><h3>{T.t('agenda_h')} · {site.year}</h3><div className="agenda-filters" role="group" aria-label={T.t('agenda_filter')}>
-          {(['upcoming', 'all'] as const).map(value => <button key={value} type="button" aria-pressed={scope === value} onClick={() => setScope(value)}>{T.t(value === 'upcoming' ? 'agenda_upcoming' : 'agenda_all')}</button>)}
-        </div></div>
+        <div className="agenda-toolbar" id="festival-details"><h3>{T.t('agenda_h')} · {site.year}</h3></div>
         <label className="agenda-search"><span>{T.t('find_label')}</span><input type="search" value={query} placeholder={T.t('find_ph')} onChange={event => setQuery(event.target.value)} /></label>
         {months.length > 0 && <div ref={monthTabs} className="agenda-months agenda-month-tabs" role="tablist" aria-label={T.t('agenda_months')}>
           {months.map(([month, events], index) => <button key={month} type="button" role="tab" id={`tab-${month}`} aria-selected={month === activeMonth} aria-controls={`month-${month}`} tabIndex={month === activeMonth ? 0 : -1} onClick={() => { setSelectedMonth(month); setExpanded(null); }} onKeyDown={event => {
