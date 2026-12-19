@@ -1458,3 +1458,11 @@ html.flow main > section > .wrap > h2 + p, html.flow main > section > .wrap > .l
   .top.page-header .desktop-languages { align-items: center; gap: 12px; padding-left: 18px; border-left: 1px solid #dfd4bf; }
   .top.page-header .header-donate { margin: 0; padding-inline: 18px; }
 }
+
+/* Keep the temple identity and founding year readable as two quiet lines. */
+.top.page-header .brand-slogan { max-width: 240px; line-height: 1.4; }
+.top.page-header .brand-since { display: block; margin-top: 2px; color: var(--muted); font: 500 .6rem/1.35 var(--body); }
+@media (max-width: 1200px) {
+  .top.page-header .brand-slogan { max-width: 190px; }
+  .top.page-header .brand-since { font-size: .56rem; }
+}

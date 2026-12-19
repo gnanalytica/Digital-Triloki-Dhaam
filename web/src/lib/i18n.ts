@@ -96,6 +96,8 @@ const EXTRA: Record<string, Tr> = {
   hero_visit: { nl: 'Plan uw bezoek', en: 'Plan your visit', hi: 'मंदिर आने की जानकारी' },
   hero_festivals: { nl: 'Bekijk de hoogtijdagen', en: 'Explore our festivals', hi: 'हमारे पर्व देखें' },
 
+  brand_identity: { nl: 'De Sanatan Dharma Mandir van Eindhoven', en: 'The Sanatan Dharma Mandir of Eindhoven', hi: 'आइंडहोवन का सनातन धर्म मंदिर' },
+  brand_since: { nl: 'Sinds 2002', en: 'Since 2002', hi: '2002 से' },
   brand_slogan: { nl: 'De Sanatan Dharma mandir van Eindhoven sinds 2002', en: 'The Sanatan Dharma Mandir of Eindhoven since 2002', hi: '2002 से आइंडहोवन का सनातन धर्म मंदिर' },
   nav_inside: { nl: 'De mandir', en: 'The mandir', hi: 'मंदिर' },
   nav_puja: { nl: 'Puja-artikelen', en: 'Puja items', hi: 'पूजा सामग्री' },
