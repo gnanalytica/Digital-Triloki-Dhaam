@@ -13,7 +13,7 @@ export function Sangam({ lang, site }: { lang: Lang; site: Site }) {
   const [voice, setVoice] = useState(false);
   return <section className="band" id="sangam">
     <div className="wrap voices">
-      <h2>{T.t('sangam_title')} — {T.t('voices_h')}</h2>
+      <h2><span translate="no">{T.t('sangam_title')}</span> — {T.t('voices_h')}</h2>
       <div className="sangam-layout">
         <div>
           <YouTubePlayer hideCaption lang={lang} videos={VIDEOS} title={T.t('sangam_playlist')} />

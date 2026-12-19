@@ -48,7 +48,7 @@ export function CommunityPeople({ lang, volunteers }: { lang: Lang; volunteers: 
       {volunteers.map((volunteer) => <article className="volunteer-card" key={`${volunteer.name}-${volunteer.photo}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={volunteer.photo} alt={volunteer.name} loading="lazy" />
-        <h4>{volunteer.name}</h4><p>{T.L(volunteer.description)}</p>
+        <h4 translate="no">{volunteer.name}</h4><p>{T.L(volunteer.description)}</p>
       </article>)}
     </div></>}
     <div className="community-diya" id="diya">

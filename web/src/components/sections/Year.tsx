@@ -138,20 +138,20 @@ export function Year({ lang, site, today, gallery, preview = false }: { lang: La
           <div className="festival-browser">
           <div className="ring" id="festival-ring">
             <Ring year={site.year} fests={fests} next={next} chosen={chosen} now={now} T={T} onPick={setPicked} />
-            <div className="ring-centre" key={chosen.id}><span>{T.fmt(cd, { month: 'long' })}</span><b>{sameMonthEnd ? `${cd.getDate()} – ${day(chosen.end!).getDate()}` : cd.getDate()}</b><i>{T.L(chosen.name)}</i></div>
+            <div className="ring-centre" key={chosen.id}><span>{T.fmt(cd, { month: 'long' })}</span><b>{sameMonthEnd ? `${cd.getDate()} – ${day(chosen.end!).getDate()}` : cd.getDate()}</b><i translate="no">{T.L(chosen.name)}</i></div>
           </div>
           <ol className="festival-list" id="festival-list" ref={festivalList} aria-label={T.t('festival_browse')}>
             {fests.map((festival) => <li key={festival.id}>
               <button type="button" ref={festival.id === chosen.id ? selectedFestival : undefined} aria-pressed={festival.id === chosen.id} aria-controls="festival-details" onClick={() => setPicked(festival.id)}>
                 <time dateTime={festival.date}>{T.range(festival)}</time>
-                <span><strong>{T.L(festival.name)}</strong><small>{T.hours(festival)}{festival.pending ? ` · ${T.t('to_confirm')}` : ''}</small></span>
+                <span><strong translate="no">{T.L(festival.name)}</strong><small>{T.hours(festival)}{festival.pending ? ` · ${T.t('to_confirm')}` : ''}</small></span>
               </button>
             </li>)}
           </ol>
           </div>
           <div className="fest" id="festival-details" aria-live="polite" key={chosen.id}>
             {next?.id === chosen.id && <span className="badge">{daysTo > 0 ? T.inDays(daysTo) : T.t('today')}</span>}
-            <h3>{T.L(chosen.name)}</h3>
+            <h3 translate="no">{T.L(chosen.name)}</h3>
             <div className="when">{T.range(chosen)}</div>
             {ALIASES[chosen.id] && <p className="alias">{T.t('also')}: {ALIASES[chosen.id].join(', ')}.{ALIAS_NOTE[chosen.id] ? ' ' + T.L(ALIAS_NOTE[chosen.id]) : ''}</p>}
             <p className="meta">{chosen.past ? T.t('past') : `${T.fmt(cd, { weekday: 'long' })}, ${T.hours(chosen)}`}{chosen.note ? `. ${T.L(chosen.note)}.` : ''}</p>

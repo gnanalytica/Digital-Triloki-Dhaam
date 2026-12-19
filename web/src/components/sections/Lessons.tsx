@@ -41,7 +41,7 @@ export function Lessons({ lang, site, files, articles, today, compact = false }:
         <div className="lessons">
           {courses.map((c) => (
             <article key={c.id} className="lesson">
-              <h4>{T.L(c.name)}</h4>
+              <h4 translate={c.id === 'hindu-basics' ? 'no' : undefined}>{T.L(c.name)}</h4>
               <p>{T.L(c.desc)}</p>
               {c.id === 'hindi' && nextHindi && <p className="les-next"><b>{T.t('les_next')}:</b> <time dateTime={nextHindi.date}>{T.fmt(nextHindi.date, { weekday: 'long', day: 'numeric', month: 'long' })}</time></p>}
               {c.next && c.id !== 'hindi' && c.next.date >= today && <p className="les-next"><b>{T.t('les_next')}:</b> {T.fmt(c.next.date, { weekday: 'long', day: 'numeric', month: 'long' })}{c.next.theme ? `, ${T.t('les_theme')} ${T.L(c.next.theme)}` : ''}</p>}

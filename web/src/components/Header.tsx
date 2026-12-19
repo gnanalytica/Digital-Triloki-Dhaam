@@ -75,7 +75,7 @@ export function Header({ lang }: { lang: Lang }) {
       <div className="wrap top-row">
         <Link className="brand" href={`/${lang}`} onClick={() => setMenuOpen(false)}>
           <span className="logo">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/logo-refined.png" alt="" width={1024} height={1024} /></span>
-          <span className="brand-copy"><strong>Mandir Triloki Dhaam</strong><span className="brand-slogan">{T.t('brand_identity')}</span><span className="brand-since">{T.t('brand_since')}</span></span>
+          <span className="brand-copy"><strong translate="no">Mandir Triloki Dhaam</strong><span className="brand-slogan">{T.t('brand_identity')}</span><span className="brand-since">{T.t('brand_since')}</span></span>
         </Link>
         <nav id="main-nav" className={`nav${menuOpen ? ' nav-open' : ''}`} aria-label={T.t('nav_main')}>
           {NAV_ITEMS.map(([slug, label]) => <Link key={label} prefetch={true} onMouseEnter={() => router.prefetch(`/${lang}${slug ? `/${slug}` : ''}`)} onFocus={() => router.prefetch(`/${lang}${slug ? `/${slug}` : ''}`)} href={`/${lang}${slug ? `/${slug}` : ''}`} aria-current={active(slug) ? 'page' : undefined} onClick={(event) => { setMenuOpen(false); if (active(slug)) { event.preventDefault(); window.scrollTo({ top: 0, behavior: motion() }); } }}>{T.t(label)}<span className="nav-direction" aria-hidden="true">↗</span></Link>)}

@@ -22,5 +22,5 @@ export function SectionNav({ label, items }: { label: string; items: { id: strin
   // The IDs define the measured sections; translated labels need no new observers.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signature]);
-  return <nav className="section-menu" aria-label={label}><div className="wrap section-menu-track">{items.map(item => <a key={item.id} href={`#${item.id}`} aria-current={active === item.id ? 'location' : undefined} onClick={() => setActive(item.id)}>{item.label}</a>)}</div></nav>;
+  return <nav className="section-menu" aria-label={label}><div className="wrap section-menu-track">{items.map(item => <a key={item.id} translate={item.id === 'sangam' ? 'no' : undefined} href={`#${item.id}`} aria-current={active === item.id ? 'location' : undefined} onClick={() => setActive(item.id)}>{item.label}</a>)}</div></nav>;
 }

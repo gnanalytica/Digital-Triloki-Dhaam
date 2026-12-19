@@ -23,7 +23,7 @@ export function Community({ lang, site, today, gallery, volunteers, coreTeam, pe
     <TemplePeople lang={lang} site={site} people={people} />
     {coreTeam.length > 0 && <div className="wrap core-team" id="core-team"><h3>{T.t('core_team_h')}</h3><div className="core-team-grid">{coreTeam.map(person => <article key={person.name}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <div className="people-portrait core-team-photo"><img src={person.photo} alt={person.name} loading="lazy" /></div><h4>{person.name}</h4><p>{T.L(person.description)}</p>
+      <div className="people-portrait core-team-photo"><img src={person.photo} alt={person.name} loading="lazy" /></div><h4 translate="no">{person.name}</h4><p>{T.L(person.description)}</p>
     </article>)}</div></div>}
     <CommunityPeople lang={lang} volunteers={volunteers} />
   </section>;

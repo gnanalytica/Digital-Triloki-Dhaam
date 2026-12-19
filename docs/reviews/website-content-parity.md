@@ -124,3 +124,9 @@ Validation: TypeScript, 14 relevant tests, English browser review, Dutch homepag
 - Vercel Production configured with SITE_URL=https://trilokidhaam.nl and SITE_INDEXABLE=1; Preview configured with SITE_INDEXABLE=0. Settings apply at the next build.
 - Domain audit: apex trilokidhaam.nl did not resolve on 19 December 2026 despite verified domain ownership in Vercel. No DNS changes or production promotion performed. Restore domain DNS and launch approved code before Search Console submission. Google Business Profile hours remain separately managed.
 - Three SEO regression tests and TypeScript passed.
+
+
+## Proper-name translation audit
+- Sangam now uses the original programme name in Dutch, English and Hindi, including its chapter link. Hindu Basics keeps its original course name in Hindi headings/copy instead of a transliterated brand name.
+- People/core-team/volunteer names and the temple brand are already shared strings; protect their labels with translate=no. Added the same browser-translation hint to Sangam, Hindu Basics and festival-name labels. The murti viewer already protects its name label.
+- Festival/deity/ceremony names retain their original identities (Diwali, Navratri, Krishna, etc.), including native Devanagari spellings in Hindi. Generic labels, explanatory text, service descriptions and navigation remain translated.

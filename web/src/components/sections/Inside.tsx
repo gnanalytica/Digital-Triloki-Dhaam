@@ -44,7 +44,7 @@ export function TemplePeople({ lang, site, people }: { lang: Lang; site: Site; p
             return <article className="person profile" key={person.name}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <div className={`people-portrait${portraits[person.name] ? '' : ' people-photo'}`}><img src={portraits[person.name] ?? person.photo} alt={person.name} width={800} height={1000} loading="lazy" /></div>
-              <div><h4>{person.name}</h4><p>{T.L(person.description)}</p>
+              <div><h4 translate="no">{person.name}</h4><p>{T.L(person.description)}</p>
                 {social && <nav className="profile-socials" aria-label={`${person.name} — ${T.t('social_directory_h')}`}>
                   {([['instagram', 'ic-ig-color', 'Instagram'], ['tiktok', 'ic-tt', 'TikTok'], ['youtube', 'ic-yt-red', 'YouTube'], ['facebook', 'ic-fb-color', 'Facebook']] as const).map(([key, icon, label]) => social[key] && <a key={key} href={social[key]} target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href={'#' + icon} /></svg><span>{label}</span></a>)}
                 </nav>}
