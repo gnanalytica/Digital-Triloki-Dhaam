@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { LESSON_BLOGS } from '@/lib/lesson-blogs';
 import { HINDI_SESSIONS_2027, hindiCurriculumFor, isSampleCurriculum } from '@/lib/hindi-sessions';
@@ -21,21 +21,33 @@ export function Lessons({ lang, site, files }: { lang: Lang; site: Site; files: 
   const T = tr(lang);
   const [picked, setPicked] = useState<Record<string, boolean>>({});
   const [studentVideo, setStudentVideo] = useState(0);
+  const schedule = useRef<HTMLDetailsElement>(null);
+  const courses = site.courses.filter((course) => course.id !== 'hindu-basics');
   const toggle = (id: string) => setPicked((p) => ({ ...p, [id]: !p[id] }));
   const any = Object.values(picked).some(Boolean);
+
+  useEffect(() => {
+    const openSchedule = () => {
+      if (window.location.hash === '#hindi-schedule' && schedule.current) schedule.current.open = true;
+    };
+    openSchedule();
+    window.addEventListener('hashchange', openSchedule);
+    return () => window.removeEventListener('hashchange', openSchedule);
+  }, []);
+
   return (
     <section className="band band-les" id="lessen">
       <div className="wrap">
         <h2>{T.t('les_h')}</h2>
         <p className="lead" style={{ marginTop: 12 }}>{T.t('les_p')}</p>
         <div className="lessons">
-          {site.courses.map((c) => (
+          {courses.map((c) => (
             <article key={c.id} className="lesson">
               <h4>{T.L(c.name)}</h4>
               <p>{T.L(c.desc)}</p>
               {c.next && <p className="les-next"><b>{T.t('les_next')}:</b> {T.fmt(c.next.date, { weekday: 'long', day: 'numeric', month: 'long' })}{c.next.theme ? `, ${T.t('les_theme')} ${T.L(c.next.theme)}` : ''}</p>}
               <small>{c.time ? `${T.t('les_sunday')} ${c.time}. ` : ''}{T.t(c.id === 'hindi' ? 'hindi_dates_note' : c.fixed ? 'courses_fixed' : 'courses_gated')}</small>
-              {c.id === 'hindi' && <a href="#hindi-schedule">{T.t('hindi_schedule_link')}</a>}
+              {c.id === 'hindi' && <a href="#hindi-schedule" onClick={() => { if (schedule.current) schedule.current.open = true; }}>{T.t('hindi_schedule_link')}</a>}
               <button type="button" className={'btn' + (picked[c.id] ? '' : ' btn-line')} aria-pressed={!!picked[c.id]} onClick={() => toggle(c.id)}>{T.t(picked[c.id] ? 'les_picked' : 'les_btn')}</button>
             </article>
           ))}
@@ -43,7 +55,7 @@ export function Lessons({ lang, site, files }: { lang: Lang; site: Site; files: 
         <ContactForm lang={lang} kind="lessons" phone={site.temple.phone} email={site.temple.email} id="les-form" hidden={!any}>
           <fieldset><legend>{T.t('les_which')}</legend>
             <div className="checks">
-              {site.courses.map((c) => <label key={c.id}><input type="checkbox" name="lessons" value={c.name.en ?? c.name.nl} checked={!!picked[c.id]} onChange={() => toggle(c.id)} />{T.L(c.name)}</label>)}
+              {courses.map((c) => <label key={c.id}><input type="checkbox" name="lessons" value={c.name.en ?? c.name.nl} checked={!!picked[c.id]} onChange={() => toggle(c.id)} />{T.L(c.name)}</label>)}
             </div>
           </fieldset>
           <label><span>{T.t('f_name')}</span><input type="text" name="name" required autoComplete="name" /></label>
@@ -52,30 +64,30 @@ export function Lessons({ lang, site, files }: { lang: Lang; site: Site; files: 
           <p className="muted small">{T.t('les_child')}</p>
           <button className="btn">{T.t('les_send')}</button>
         </ContactForm>
+        <details ref={schedule} className="hindi-schedule" id="hindi-schedule">
+          <summary><h3>{T.t('hindi_schedule_h')}</h3></summary>
+          <p>{T.t('hindi_schedule_note')}</p>
+          <table>
+            <thead><tr><th scope="col">{T.t('schedule_date')}</th><th scope="col">{T.t('hindi_topic')}</th></tr></thead>
+            <tbody>{HINDI_SESSIONS_2027.map((session) => {
+              const date = T.fmt(session.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+              const curriculum = hindiCurriculumFor(session.date, files['hindi-curriculum']);
+              return <tr key={session.date}>
+                <td><time dateTime={session.date}>{date}</time></td>
+                <td>{T.L(session.topic)}<br />
+                  {curriculum ? <>
+                    <a href={curriculum.href} target="_blank" rel="noopener noreferrer" aria-label={`${T.t('hindi_curriculum_open')}: ${date}`}>{T.t('hindi_curriculum_open')}</a>
+                    {isSampleCurriculum(curriculum) && <span className="muted"> · {T.t('hindi_curriculum_sample')}</span>}
+                  </> : <span className="muted">{T.t('hindi_curriculum_unavailable')}</span>}
+                </td>
+              </tr>;
+            })}</tbody>
+          </table>
+        </details>
         <div className="student-corner" id="student-corner">
           <h2>{T.t('blog_label')}</h2>
-          <div className="hindi-schedule" id="hindi-schedule">
-            <h3>{T.t('hindi_schedule_h')}</h3>
-            <p>{T.t('hindi_schedule_note')}</p>
-            <table>
-              <thead><tr><th scope="col">{T.t('schedule_date')}</th><th scope="col">{T.t('hindi_topic')}</th></tr></thead>
-              <tbody>{HINDI_SESSIONS_2027.map((session) => {
-                const date = T.fmt(session.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-                const curriculum = hindiCurriculumFor(session.date, files['hindi-curriculum']);
-                return <tr key={session.date}>
-                  <td><time dateTime={session.date}>{date}</time></td>
-                  <td>{T.L(session.topic)}<br />
-                    {curriculum ? <>
-                      <a href={curriculum.href} target="_blank" rel="noopener noreferrer" aria-label={`${T.t('hindi_curriculum_open')}: ${date}`}>{T.t('hindi_curriculum_open')}</a>
-                      {isSampleCurriculum(curriculum) && <span className="muted"> · {T.t('hindi_curriculum_sample')}</span>}
-                    </> : <span className="muted">{T.t('hindi_curriculum_unavailable')}</span>}
-                  </td>
-                </tr>;
-              })}</tbody>
-            </table>
-          </div>
           <StudentResources files={files} lang={lang} />
-          <h3>{T.t('blog_heading')}</h3>
+          <h3 className="student-stories">{T.t('blog_heading')}</h3>
           <p>{T.t('blog_intro')}</p>
           <div className="blog-cards">
             {LESSON_BLOGS.map((blog) => (

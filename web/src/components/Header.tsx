@@ -51,9 +51,7 @@ export function Header({ lang, site, hasGallery }: { lang: Lang; site: Site; has
   useEffect(() => {
     const id = home ? decodeURIComponent(window.location.hash.slice(1)) : '';
     if (!id) return;
-    const route = new URLSearchParams(window.location.search).get('route');
-    const routeAnchor = route === 'ritual' || route === 'talk' ? 'route-contact' : route === 'help' ? 'route-help' : route === 'learn' ? 'route-learn' : id;
-    const go = () => document.getElementById(id === 'wegwijs' ? routeAnchor : id)?.scrollIntoView({ behavior: 'instant' });
+    const go = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
     const timers = [setTimeout(go, 80), setTimeout(go, 600)];
     return () => timers.forEach(clearTimeout);
   }, [home, path]);

@@ -19,8 +19,9 @@ const ROUTES = [
   { id: 'talk', label: 'd_talk', icon: 'M4 5h16v11h-9l-4 4v-4H4zM24 11h4v11h-3v4l-4-4h-8v-2' },
 ] as const;
 type RouteId = (typeof ROUTES)[number]['id'];
-export type RouteGroup = 'visit' | 'contact' | 'help' | 'learn';
+export type RouteGroup = 'all' | 'visit' | 'contact' | 'help' | 'learn';
 const GROUPS: Record<RouteGroup, readonly RouteId[]> = {
+  all: ['first', 'date', 'ritual', 'help', 'learn', 'talk'],
   visit: ['first', 'date'],
   contact: ['ritual', 'talk'],
   help: ['help'],
@@ -43,7 +44,7 @@ export function RouteTabs({ lang, site, today, group = 'visit' }: { lang: Lang; 
     const onAsk = (ev: Event) => {
       const want = (ev as CustomEvent<string>).detail;
       open(want);
-      if (ROUTES.some((r) => r.id === want && GROUPS[group].includes(r.id))) setTimeout(() => document.getElementById(group === 'visit' ? 'wegwijs' : `route-${group}`)?.scrollIntoView(), 80);
+      if (ROUTES.some((r) => r.id === want && GROUPS[group].includes(r.id))) setTimeout(() => document.getElementById(group === 'all' || group === 'visit' ? 'wegwijs' : `route-${group}`)?.scrollIntoView(), 80);
     };
     window.addEventListener('mtd:route', onAsk);
     return () => window.removeEventListener('mtd:route', onAsk);
@@ -178,11 +179,11 @@ export function RouteTabs({ lang, site, today, group = 'visit' }: { lang: Lang; 
   }
 
   return (
-    <section className="band" id={group === 'visit' ? 'wegwijs' : `route-${group}`}>
+    <section className="band" id={group === 'all' || group === 'visit' ? 'wegwijs' : `route-${group}`}>
       <Rangoli variant="a" />
       <div className="wrap">
-        <h2>{T.t(group === 'visit' ? 'nav_visit' : group === 'contact' ? 'route_contact' : group === 'help' ? 'nav_join' : 'les_h')}</h2>
-        {routes.length > 1 && <div className="arcade" role="tablist" ref={tabs} onKeyDown={onKey}>
+        <h2>{T.t(group === 'all' ? 'd_ask' : group === 'visit' ? 'nav_visit' : group === 'contact' ? 'route_contact' : group === 'help' ? 'nav_join' : 'les_h')}</h2>
+        {routes.length > 1 && <div className={'arcade' + (group === 'all' ? ' arcade-all' : '')} role="tablist" ref={tabs} onKeyDown={onKey}>
           {routes.map((r) => (
             <button key={r.id} id={`route-tab-${r.id}`} className="niche" role="tab" data-route={r.id} aria-selected={r.id === pick} aria-controls={`route-panel-${group}`} tabIndex={r.id === pick ? 0 : -1} onClick={() => setPick(r.id)}>
               <svg viewBox="0 0 32 32" aria-hidden="true"><path className="i" d={r.icon} /></svg>{T.t(r.label)}
@@ -190,7 +191,7 @@ export function RouteTabs({ lang, site, today, group = 'visit' }: { lang: Lang; 
           ))}
         </div>}
         <div id={`route-panel-${group}`} className="panel" role={routes.length > 1 ? 'tabpanel' : undefined} aria-labelledby={routes.length > 1 ? `route-tab-${pick}` : undefined} tabIndex={routes.length > 1 ? 0 : undefined} key={pick}>{panel}</div>
-        {group === 'visit' && <p className="muted center" style={{ marginTop: 18 }}>{T.t('hours_note')}</p>}
+        {(group === 'all' || group === 'visit') && <p className="muted center" style={{ marginTop: 18 }}>{T.t('hours_note')}</p>}
       </div>
     </section>
   );

@@ -31,21 +31,18 @@ export default async function Home(props: PageProps) {
       <Hero lang={lang} />
       <Intro {...all} />
       <Garland />
-      <RouteTabs {...all} />
-      <GettingThere lang={lang} site={site} />
-      <RouteTabs {...all} group="contact" />
+      <RouteTabs {...all} group="all" />
       <Sangam lang={lang} site={site} />
       <Inside lang={lang} site={site} />
+      <GettingThere lang={lang} site={site} />
       <Mural image="altar" />
       <Year {...all} gallery={files.gallery} flyers={files.flyers} />
       <Knowledge lang={lang} today={today} />
       <ResourceCorner lang={lang} files={files} />
       <KidsCorner lang={lang} />
       <Lessons lang={lang} site={site} files={files} />
-      <RouteTabs {...all} group="learn" />
       <Mural image="shiva" variant="b" />
       <Together {...all} volunteers={getWebsiteVolunteers()} />
-      <RouteTabs {...all} group="help" />
       <Follow {...all} />
       <Puja lang={lang} site={site} items={getWebsitePujaItems()} />
       <More {...all} />
