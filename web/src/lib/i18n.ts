@@ -102,7 +102,7 @@ const EXTRA: Record<string, Tr> = {
   nav_inside: { nl: 'De mandir', en: 'The mandir', hi: 'मंदिर' },
   nav_puja: { nl: 'Puja-artikelen', en: 'Puja items', hi: 'पूजा सामग्री' },
   nav_faq: { nl: 'Veelgestelde vragen', en: 'FAQ', hi: 'अक्सर पूछे जाने वाले प्रश्न' },
-  sangam_title: { nl: 'Samenkomst', en: 'Sangam', hi: 'संगम' },
+  sangam_title: { nl: 'Sangam', en: 'Sangam', hi: 'संगम' },
   sangam_desc: { nl: 'Bekijk verhalen van toegewijden in onze YouTube-afspeellijst.', en: 'Watch devotees’ stories in our YouTube playlist.', hi: 'हमारी YouTube प्लेलिस्ट में भक्तों की कहानियाँ देखें।' },
   sangam_story_h: { nl: 'Ervaringen van toegewijden', en: 'Devotees’ experiences', hi: 'भक्तों के अनुभव' },
   sangam_story_p: { nl: 'Sangam betekent een samenkomst: een ontmoetingsplaats voor talen, generaties en verhalen. Luister naar persoonlijke ervaringen over geloof, verbondenheid en de mandir, en deel desgewenst ook uw eigen verhaal.', en: 'Sangam means a coming together: a meeting point for languages, generations and stories. Listen to personal experiences of faith, belonging and the mandir, and share your own story if you wish.', hi: 'संगम का अर्थ है मिलन: भाषाओं, पीढ़ियों और कहानियों का मिलन-स्थल। आस्था, अपनापन और मंदिर से जुड़े व्यक्तिगत अनुभव सुनें और चाहें तो अपनी कहानी भी साझा करें।' },
