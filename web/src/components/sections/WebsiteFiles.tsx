@@ -2,56 +2,60 @@
 import { useEffect, useRef, useState } from 'react';
 import { tr } from '@/lib/i18n';
 import { flyerDetails } from '@/lib/flyer-details';
+import { useHorizontalCarousel } from '@/lib/useHorizontalCarousel';
 import type { Lang } from '@/lib/types';
 import type { WebsiteFile, WebsiteFiles, WebsiteFolder } from '@/lib/website-files';
 
 export function PhotoGallery({ files, lang }: { files: WebsiteFile[]; lang: Lang }) {
   const T = tr(lang);
-  const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [viewing, setViewing] = useState(false);
+  const [selected, setSelected] = useState<WebsiteFile | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const { track, hasOverflow, scroll: scrollGallery } = useHorizontalCarousel(files.length);
 
   useEffect(() => {
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(true);
   }, []);
   useEffect(() => {
-    if (!playing || viewing || files.length < 2) return;
-    const timer = window.setInterval(() => setIndex((n) => (n + 1) % files.length), 5000);
+    if (!playing || viewing || !hasOverflow) return;
+    const timer = window.setInterval(() => scrollGallery(1), 5000);
     return () => window.clearInterval(timer);
-  }, [files.length, playing, viewing]);
+  }, [hasOverflow, playing, scrollGallery, viewing]);
 
-  const current = index % files.length;
-  const file = files[current];
   return (
     <div className="gallery website-gallery" id="photos-gallery">
-      <h3>{T.t('photos_gallery')}</h3>
-      <figure>
-        <button type="button" className="website-gallery-frame" aria-label={`${T.t('photo_enlarge')}: ${file.title}`} onClick={() => {
-          if (!dialog.current) throw new Error('Photo dialog is unavailable');
-          dialog.current.showModal();
-          setViewing(true);
-        }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={file.href} alt="" />
-        </button>
-        <figcaption>{file.title} · {T.t('photo_enlarge')}</figcaption>
-      </figure>
-      {files.length > 1 && <div className="website-gallery-controls">
-        <button type="button" onClick={() => setIndex((n) => (n + files.length - 1) % files.length)}>{T.t('photo_previous')}</button>
-        <button type="button" onClick={() => setPlaying((value) => !value)}>{T.t(playing ? 'photo_pause' : 'photo_play')}</button>
-        <button type="button" onClick={() => setIndex((n) => (n + 1) % files.length)}>{T.t('photo_next')}</button>
-        <span>{current + 1} / {files.length}</span>
-      </div>}
-      <dialog ref={dialog} className="photo-dialog" aria-label={`${T.t('photo_enlarge')}: ${file.title}`} onClose={() => setViewing(false)} onKeyDown={(event) => {
+      <div className="gallery-heading">
+        <h3>{T.t('photos_gallery')}</h3>
+        {hasOverflow && <div className="gallery-carousel-controls">
+          <button type="button" aria-label={T.t('photo_previous')} title={T.t('photo_previous')} onClick={() => scrollGallery(-1)}><span aria-hidden="true">‹</span></button>
+          <button type="button" aria-label={T.t(playing ? 'photo_pause' : 'photo_play')} title={T.t(playing ? 'photo_pause' : 'photo_play')} onClick={() => setPlaying((value) => !value)}><span aria-hidden="true">{playing ? 'Ⅱ' : '▶'}</span></button>
+          <button type="button" aria-label={T.t('photo_next')} title={T.t('photo_next')} onClick={() => scrollGallery(1)}><span aria-hidden="true">›</span></button>
+        </div>}
+      </div>
+      <div ref={track} className="website-gallery-track" role="region" aria-label={T.t('photos_gallery')} tabIndex={0} onWheel={() => setPlaying(false)} onTouchMove={() => setPlaying(false)} onKeyDown={() => setPlaying(false)}>
+        {files.map((file) => <figure className="website-gallery-item" key={file.href}>
+          <button type="button" className="website-gallery-frame" aria-label={`${T.t('photo_enlarge')}: ${file.title}`} onClick={() => {
+            if (!dialog.current) throw new Error('Photo dialog is unavailable');
+            setSelected(file);
+            dialog.current.showModal();
+            setViewing(true);
+          }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={file.href} alt="" loading="lazy" />
+          </button>
+          <figcaption>{file.title}</figcaption>
+        </figure>)}
+      </div>
+      <dialog ref={dialog} className="photo-dialog" aria-label={selected ? `${T.t('photo_enlarge')}: ${selected.title}` : T.t('photo_enlarge')} onClose={() => setViewing(false)} onKeyDown={(event) => {
         if (event.key === 'Escape') { event.preventDefault(); event.currentTarget.close(); }
       }}>
-        <form method="dialog"><button className="btn btn-line">{T.t('photo_close')}</button></form>
-        <figure>
+        <form method="dialog"><button className="photo-dialog-close" aria-label={T.t('photo_close')} title={T.t('photo_close')}><span aria-hidden="true">×</span></button></form>
+        {selected && <figure>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={file.href} alt={file.title} />
-          <figcaption>{file.title}</figcaption>
-        </figure>
+          <img src={selected.href} alt={selected.title} />
+          <figcaption>{selected.title}</figcaption>
+        </figure>}
       </dialog>
     </div>
   );

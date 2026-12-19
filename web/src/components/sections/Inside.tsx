@@ -4,10 +4,13 @@ import extras from '@/data/extras.json';
 import { tr } from '@/lib/i18n';
 import type { Lang, Site, Tr } from '@/lib/types';
 import { G } from '../Gloss';
+import { YouTubePlayer } from '../YouTubePlayer';
 
 // The murtis are listed in the order supplied for the altar photograph. The general descriptions need the pandit's
 // check, and the pandit will add a video for each.
 const MURTIS = extras.murtis as { name: Tr; body: Tr }[];
+const PARKING_VIDEO = [{ id: 'kGwoHtNhrU0' }];
+const ROUTE_VIDEO = [{ id: 'kYCeOv0Q8Jw' }];
 
 /** Inside the mandir: the altar with numbered murtis and the people. */
 export function Inside({ lang, site }: { lang: Lang; site: Site }) {
@@ -90,7 +93,7 @@ export function GettingThere({ lang, site }: { lang: Lang; site: Site }) {
             <a target="_blank" rel="noopener" href="https://maps.app.goo.gl/SR1n7n2FVQM8eQgu9?g_st=ac">{T.t('park_map')}</a>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="parking-image" src="/assets/parking.jpg" alt={T.t('park_image')} width={1600} height={1273} loading="lazy" />
-            <iframe className="practical-video" src="https://www.youtube-nocookie.com/embed/kGwoHtNhrU0" title={T.t('park_video')} loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen />
+            <YouTubePlayer lang={lang} videos={PARKING_VIDEO} title={T.t('park_video')} />
             <a target="_blank" rel="noopener" href="https://www.youtube.com/shorts/kGwoHtNhrU0">{T.t('park_video')} (YouTube)</a>
           </div>
           <div><h4>{T.t('prac_ov')}</h4><p>{T.t('prac_ov_p')} <b>{x.street}, {x.postal}</b>.</p><p style={{ marginTop: 10 }}><a target="_blank" rel="noopener" href="https://9292.nl/">9292.nl</a></p></div>
@@ -98,7 +101,7 @@ export function GettingThere({ lang, site }: { lang: Lang; site: Site }) {
             <p><b>{x.street}, {x.postal}</b></p>
             <iframe className="practical-map" title={T.t('map_title')} src={`https://maps.google.com/maps?q=${encodeURIComponent(`${x.street}, ${x.postal}`)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             <a className="btn btn-line" target="_blank" rel="noopener" href={x.maps}>{T.t('route')}</a>
-            <iframe className="practical-video" src="https://www.youtube-nocookie.com/embed/kYCeOv0Q8Jw" title={T.t('route_video')} loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen />
+            <YouTubePlayer lang={lang} videos={ROUTE_VIDEO} title={T.t('route_video')} />
             <a target="_blank" rel="noopener" href="https://www.youtube.com/shorts/kYCeOv0Q8Jw">{T.t('route_video')} (YouTube)</a>
           </div>
         </div>
