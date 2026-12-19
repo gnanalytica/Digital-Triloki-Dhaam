@@ -2,39 +2,33 @@
 import { useEffect, useRef, useState } from 'react';
 import { tr } from '@/lib/i18n';
 import { flyerDetails } from '@/lib/flyer-details';
-import { useHorizontalCarousel } from '@/lib/useHorizontalCarousel';
 import type { Lang } from '@/lib/types';
 import type { WebsiteFile, WebsiteFiles, WebsiteFolder } from '@/lib/website-files';
+import { FrameCarousel } from '../FrameCarousel';
 
 export function PhotoGallery({ files, lang }: { files: WebsiteFile[]; lang: Lang }) {
   const T = tr(lang);
   const [playing, setPlaying] = useState(false);
   const [viewing, setViewing] = useState(false);
   const [selected, setSelected] = useState<WebsiteFile | null>(null);
+  const [index, setIndex] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
-  const { track, hasOverflow, scroll: scrollGallery } = useHorizontalCarousel(files.length);
+  const file = files[index % files.length];
 
   useEffect(() => {
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(true);
   }, []);
   useEffect(() => {
-    if (!playing || viewing || !hasOverflow) return;
-    const timer = window.setInterval(() => scrollGallery(1), 5000);
-    return () => window.clearInterval(timer);
-  }, [hasOverflow, playing, scrollGallery, viewing]);
+    if (!playing || viewing || files.length < 2) return;
+    const timer = window.setTimeout(() => setIndex((current) => (current + 1) % files.length), 5000);
+    return () => window.clearTimeout(timer);
+  }, [files.length, index, playing, viewing]);
 
   return (
     <div className="gallery website-gallery" id="photos-gallery">
-      <div className="gallery-heading">
-        <h3>{T.t('photos_gallery')}</h3>
-        {hasOverflow && <div className="gallery-carousel-controls">
-          <button type="button" aria-label={T.t('photo_previous')} title={T.t('photo_previous')} onClick={() => scrollGallery(-1)}><span aria-hidden="true">‹</span></button>
-          <button type="button" aria-label={T.t(playing ? 'photo_pause' : 'photo_play')} title={T.t(playing ? 'photo_pause' : 'photo_play')} onClick={() => setPlaying((value) => !value)}><span aria-hidden="true">{playing ? 'Ⅱ' : '▶'}</span></button>
-          <button type="button" aria-label={T.t('photo_next')} title={T.t('photo_next')} onClick={() => scrollGallery(1)}><span aria-hidden="true">›</span></button>
-        </div>}
-      </div>
-      <div ref={track} className="website-gallery-track" role="region" aria-label={T.t('photos_gallery')} tabIndex={0} onWheel={() => setPlaying(false)} onTouchMove={() => setPlaying(false)} onKeyDown={() => setPlaying(false)}>
-        {files.map((file) => <figure className="website-gallery-item" key={file.href}>
+      <h3>{T.t('photos_gallery')}</h3>
+      <figure>
+        <FrameCarousel previous={T.t('photo_previous')} next={T.t('photo_next')} onMove={files.length > 1 ? (direction) => setIndex((current) => (current + direction + files.length) % files.length) : undefined}>
           <button type="button" className="website-gallery-frame" aria-label={`${T.t('photo_enlarge')}: ${file.title}`} onClick={() => {
             if (!dialog.current) throw new Error('Photo dialog is unavailable');
             setSelected(file);
@@ -44,9 +38,12 @@ export function PhotoGallery({ files, lang }: { files: WebsiteFile[]; lang: Lang
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={file.href} alt="" loading="lazy" />
           </button>
-          <figcaption>{file.title}</figcaption>
-        </figure>)}
-      </div>
+        </FrameCarousel>
+        <figcaption>{file.title}</figcaption>
+      </figure>
+      {files.length > 1 && <div className="gallery-carousel-controls">
+        <button type="button" aria-label={T.t(playing ? 'photo_pause' : 'photo_play')} title={T.t(playing ? 'photo_pause' : 'photo_play')} onClick={() => setPlaying((value) => !value)}><span aria-hidden="true">{playing ? 'Ⅱ' : '▶'}</span></button>
+      </div>}
       <dialog ref={dialog} className="photo-dialog" aria-label={selected ? `${T.t('photo_enlarge')}: ${selected.title}` : T.t('photo_enlarge')} onClose={() => setViewing(false)} onKeyDown={(event) => {
         if (event.key === 'Escape') { event.preventDefault(); event.currentTarget.close(); }
       }}>
