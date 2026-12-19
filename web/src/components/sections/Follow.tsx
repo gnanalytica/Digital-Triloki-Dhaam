@@ -8,6 +8,7 @@ import { useNow } from '@/lib/useNow';
 import type { KnowledgeItem, Lang, Reel, Site, Video as SiteVideo } from '@/lib/types';
 import type { T as Tx } from '@/lib/i18n';
 import { Feathers } from '../Ornament';
+import { YouTubePlayer } from '../YouTubePlayer';
 import { WhatsAppIcon } from './Small';
 
 const VERSES = (knowledge.items as KnowledgeItem[]).filter((k) => k.verse);
@@ -16,22 +17,26 @@ type Kind = (typeof KINDS)[number];
 const BATCH = 6;
 
 /** Embeds are loaded only after the visitor selects play. */
-function MediaCarousel({ items, platform, T }: { items: { id: string; label: string }[]; platform: 'youtube' | 'instagram'; T: Tx }) {
+function MediaCarousel({ items, platform, T, lang }: { items: { id: string; label: string }[]; platform: 'youtube' | 'instagram'; T: Tx; lang: Lang }) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
+  if (platform === 'youtube') return <article className="card card-media youtube-feed">
+    <small>YouTube</small>
+    <YouTubePlayer lang={lang} title={T.t('feed_video')} videos={items.map((item) => ({ ...item, thumbnail: `/assets/yt-${item.id}.jpg` }))} />
+  </article>;
   const item = items[index];
-  const url = platform === 'youtube' ? `https://www.youtube.com/watch?v=${item.id}` : `https://www.instagram.com/reel/${item.id}/`;
-  const embed = platform === 'youtube' ? `https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1` : `${url}embed/`;
+  const url = `https://www.instagram.com/reel/${item.id}/`;
+  const embed = `${url}embed/`;
   return (
     <article className="card card-media">
       {playing
         ? <iframe key={item.id} src={embed} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen title={item.label} />
         : <button type="button" className="video" aria-label={`${T.t('s_play')}: ${item.label}`} onClick={() => setPlaying(true)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img loading="lazy" alt="" src={`/assets/${platform === 'youtube' ? 'yt' : 'ig'}-${item.id}.jpg`} />
+            <img loading="lazy" alt="" src={`/assets/ig-${item.id}.jpg`} />
           </button>}
-      <small>{platform === 'youtube' ? 'YouTube' : 'Instagram'}</small><h3>{item.label}</h3>
-      <p className="media-link"><a href={url} target="_blank" rel="noopener">{platform === 'youtube' ? 'YouTube' : T.t('s_ig_open')}</a></p>
+      <small>Instagram</small><h3>{item.label}</h3>
+      <p className="media-link"><a href={url} target="_blank" rel="noopener">{T.t('s_ig_open')}</a></p>
       {items.length > 1 && <div className="media-controls">
         <button type="button" onClick={() => setIndex((n) => (n + items.length - 1) % items.length)}>{T.t('video_previous')}</button>
         <span aria-live="polite">{index + 1} / {items.length}</span>
@@ -62,8 +67,8 @@ export function Follow({ lang, site, today }: { lang: Lang; site: Site; today: s
         <div className={'verse' + (k.verse!.length < 3 ? ' one' : '')} lang="sa">{k.verse}</div><div className="roman" lang="sa-Latn">{k.roman}</div>
       </article>
     )),
-    video: site.videos.length ? [<MediaCarousel key="youtube" platform="youtube" T={T} items={site.videos.map((v: SiteVideo) => ({ id: v.id, label: T.L(v.title) }))} />] : [],
-    ig: site.reels.length ? [<MediaCarousel key="instagram" platform="instagram" T={T} items={site.reels.map((g: Reel) => ({ id: g.id, label: T.fmt(g.date, { day: 'numeric', month: 'long', year: 'numeric' }) }))} />] : [],
+    video: site.videos.length ? [<MediaCarousel key="youtube" platform="youtube" T={T} lang={lang} items={site.videos.map((v: SiteVideo) => ({ id: v.id, label: T.L(v.title) }))} />] : [],
+    ig: site.reels.length ? [<MediaCarousel key="instagram" platform="instagram" T={T} lang={lang} items={site.reels.map((g: Reel) => ({ id: g.id, label: T.fmt(g.date, { day: 'numeric', month: 'long', year: 'numeric' }) }))} />] : [],
   };
   // Mixed: one of each kind in turn until every kind runs out. It never repeats or pads itself to look endless.
   let items: React.ReactNode[] = [];

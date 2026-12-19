@@ -102,7 +102,7 @@ export function Lessons({ lang, site, files }: { lang: Lang; site: Site; files: 
           <div className="student-videos">
             <h3>{T.t('student_videos')}</h3>
             <div className="sangam-layout">
-              <YouTubePlayer lang={lang} videos={STUDENT_VIDEOS} title={T.t('student_videos')} onIndexChange={setStudentVideo} />
+              <YouTubePlayer lang={lang} videos={STUDENT_VIDEOS.map((video) => ({ ...video, label: T.L(video.description) }))} title={T.t('student_videos')} onIndexChange={setStudentVideo} />
               <div className="sangam-story"><p aria-live="polite">{T.L(STUDENT_VIDEOS[studentVideo].description)}</p></div>
             </div>
           </div>

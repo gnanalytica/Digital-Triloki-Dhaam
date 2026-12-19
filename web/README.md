@@ -40,7 +40,8 @@ its own, for sharing and for search engines: `/visit` · `/festivals` · `/knowl
 is assembled from the sections in `src/components/sections/`.
 
 Sangam plays the video IDs listed in `src/lib/sangam-videos.ts` in order and loops back to the first video.
-Update that list when the playlist changes. YouTube must allow each video to be embedded; the viewer can skip
+Update that list when the playlist changes. YouTube videos appear as a scrollable strip of thumbnails; selecting
+one opens a player that stops when closed. YouTube must allow each video to be embedded; the viewer can skip
 an unavailable video with the next or previous button. The student videos and their starting offsets and
 translated descriptions are maintained in `src/components/sections/Lessons.tsx`; both use the same player.
 
@@ -154,8 +155,9 @@ the JPGs, and commit. Once automatic sync is enabled, its OneDrive folders becom
 
 The website uses each filename without its extension as the title. For example,
 `Holi celebration.jpg` appears as “Holi celebration”; learning-resource cards replace underscores with spaces.
-Gallery photos are displayed in a square 10 cm frame (smaller on narrow screens); clicking a photo opens a
-larger view on the same page. The slideshow pauses while that view is open.
+Gallery photos appear in a horizontally scrollable strip with square 10 cm frames (smaller on narrow screens).
+The arrow controls wrap around; clicking a photo opens a larger view on the same page, with a close button.
+The slideshow pauses while that view is open or when the visitor scrolls the strip manually.
 Rename files to change their titles. Titles are not
 automatically translated, and a filename alone does not provide structured event dates. Empty sections are
 hidden. All copied files become publicly accessible; publish only content you have permission to share.

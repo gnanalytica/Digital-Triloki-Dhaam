@@ -16,6 +16,8 @@ const EXTRA: Record<string, Tr> = {
   video_next: { nl: 'Volgende video', en: 'Next video', hi: 'अगला वीडियो' },
   video_play: { nl: 'Video afspelen', en: 'Play video', hi: 'वीडियो चलाएँ' },
   video_pause: { nl: 'Video pauzeren', en: 'Pause video', hi: 'वीडियो रोकें' },
+  video_close: { nl: 'Sluit video', en: 'Close video', hi: 'वीडियो बंद करें' },
+  video_error: { nl: 'De video kon niet worden geladen. Open deze op YouTube.', en: 'The video could not be loaded. Open it on YouTube.', hi: 'वीडियो लोड नहीं हुआ। इसे YouTube पर खोलें।' },
   video_open: { nl: 'Bekijk deze video op YouTube', en: 'Watch this video on YouTube', hi: 'यह वीडियो YouTube पर देखें' },
   student_videos: { nl: 'Leren in beeld', en: 'Learning in action', hi: 'सीखने की झलकियाँ' },
   sangam_error: { nl: 'De afspeellijst kon niet worden geladen. Open deze op YouTube.', en: 'The playlist could not be loaded. Open it on YouTube.', hi: 'प्लेलिस्ट लोड नहीं हुई। इसे YouTube पर खोलें।' },
