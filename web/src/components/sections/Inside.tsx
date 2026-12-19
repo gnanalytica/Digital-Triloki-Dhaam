@@ -38,7 +38,7 @@ export function TemplePeople({ lang, site, people }: { lang: Lang; site: Site; p
               'Pandit Vinay Narain': '/assets/people/pandit-vinay-cutout.webp',
               'Pandita Krishna Didi Ji': '/assets/people/krishna-didiji-cutout.webp',
               'Pandit Raghav Narain': '/assets/people/raghav-panditji-cutout.webp',
-              'Pandit Harry Narain': '/assets/people/harry-narain-cutout.webp',
+              'Harry Narain': '/assets/people/harry-narain-cutout.webp',
             };
             const social = person.name === 'Pandit Vinay Narain' ? site.pandit : person.name === 'Pandita Krishna Didi Ji' ? site.pandita : undefined;
             return <article className="person profile" key={person.name}>
