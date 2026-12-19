@@ -1559,3 +1559,6 @@ button.market-product-image:focus-visible { outline: 3px solid var(--maroon); ou
   .altar-hotspot { width: 5%; height: 44px; }
   .altar-hotspot-dot { width: 8px; height: 8px; border-width: 1px; box-shadow: 0 0 0 3px #d9a02145; }
 }
+
+.home-people .temple-community-people { padding-block: 0; }
+.home-people .temple-community-people > #people { margin-top: 0; }

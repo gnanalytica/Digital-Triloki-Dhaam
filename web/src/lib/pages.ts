@@ -20,7 +20,7 @@ export function sectionHref(lang: string, anchor: string): string {
   const routes: Record<string, string> = {
     wegwijs: '', 'getting-there': '', 'visit-entry': '', 'visit-service': '', faq: '', binnen: '',
     jaar: 'festivals', 'festival-list': 'festivals', 'festival-details': 'festivals',
-    community: 'community', people: 'community', 'core-team': 'community', samen: 'community', 'photos-gallery': 'community', sangam: 'community', volg: 'community', verbinden: 'community', 'volunteer-form': 'community',
+    community: 'community', people: '', 'core-team': 'community', samen: 'community', 'photos-gallery': 'community', sangam: 'community', volg: 'community', verbinden: 'community', 'volunteer-form': 'community',
     puja: 'store', 'route-services': 'store', 'route-contact': 'store',
     contact: 'contact', 'route-conversation': 'contact', 'contact-channels': 'contact',
     doneren: 'donate', lessen: 'learning', 'les-form': 'learning', 'learning-highlight': 'learning', learning: 'learning',

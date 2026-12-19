@@ -37,7 +37,7 @@ const EXTRA: Record<string, Tr> = {
   contact_intro: { nl: 'Een vraag, een gesprek of een ceremonie? Neem rechtstreeks contact op of stuur hieronder uw verzoek.', en: 'A question, a conversation or a ceremony? Contact us directly or send your request below.', hi: 'प्रश्न, बातचीत या संस्कार के लिए सीधे संपर्क करें या नीचे अपना अनुरोध भेजें।' },
   volunteer_h: { nl: 'Vrijwilligerswerk / Seva', en: 'Volunteer / Seva', hi: 'स्वयंसेवा / सेवा' },
   community_h: { nl: 'Onze gemeenschap', en: 'Our Community', hi: 'हमारा समुदाय' },
-  community_p: { nl: 'Ontmoet de mensen van de mandir, bekijk onze verhalen en foto’s, en ontdek hoe u kunt meedoen.', en: 'Meet the people of the mandir, explore our stories and photos, and discover opportunities to participate.', hi: 'मंदिर के लोगों से मिलें, हमारी कहानियाँ और तस्वीरें देखें और जुड़ने के अवसर जानें।' },
+  community_p: { nl: 'Ontdek verhalen en foto’s uit onze gemeenschap, maak kennis met ons kernteam en bekijk hoe u kunt meedoen.', en: 'Explore our community stories and photos, meet our core team and discover opportunities to participate.', hi: 'हमारे समुदाय की कहानियाँ और तस्वीरें देखें, मुख्य टीम से परिचित हों और जुड़ने के अवसर जानें।' },
   signup_h: { nl: 'Aanmelden', en: 'Registration', hi: 'पंजीकरण' },
   signup_type: { nl: 'Waarvoor wilt u zich aanmelden?', en: 'What would you like to sign up for?', hi: 'आप किसके लिए पंजीकरण करना चाहते हैं?' },
   signup_event: { nl: 'Een hoogtijdag of evenement', en: 'A festival or event', hi: 'पर्व या कार्यक्रम' },

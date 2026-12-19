@@ -31,7 +31,7 @@ export function Inside({ lang, site, showViewer = true }: { lang: Lang; site: Si
 export function TemplePeople({ lang, site, people }: { lang: Lang; site: Site; people: WebsiteVolunteer[] }) {
   const T = tr(lang);
   return <div className="wrap temple-community-people">
-        <h3 className="sub" id="people">{T.t('ppl_h')}</h3>
+        <h2 className="sub" id="people">{T.t('ppl_h')}</h2>
         <div className="people">
           {people.map((person) => {
             const portraits: Record<string, string> = {
