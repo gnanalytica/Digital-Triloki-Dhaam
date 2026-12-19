@@ -1,3 +1,4 @@
+import { pageSeo } from '@/lib/seo';
 import { SectionRedirect } from '@/components/SectionRedirect';
 import { notFound } from 'next/navigation';
 import { LESSON_BLOGS } from '@/lib/lesson-blogs';
@@ -12,7 +13,7 @@ export const generateStaticParams = () => LESSON_BLOGS.map(({ slug }) => ({ slug
 export async function generateMetadata({ params }: Props) {
   const { lang, slug } = await params;
   const blog = LESSON_BLOGS.find((item) => item.slug === slug);
-  return blog && isLang(lang) ? { title: tr(lang).L(blog.title) } : {};
+  return blog && isLang(lang) ? { ...pageSeo(lang, 'learning', tr(lang).L(blog.title)), robots: { index: false, follow: true } } : {};
 }
 
 export default async function BlogPage({ params }: Props) {

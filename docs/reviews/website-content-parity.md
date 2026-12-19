@@ -115,3 +115,12 @@ Validation: TypeScript, 14 relevant tests, English browser review, Dutch homepag
 - Navigation: route prefetching on links/hover/focus, a shared loading skeleton, and metadata-keyed cached file hashes. Development first-route compilation can still be slow; production navigation performance has not been benchmarked.
 - Found and removed a hydration race: ScrollFlow mutated SSR classes/styles before streamed client components hydrated. Motion now uses CSS view timelines with reduced-motion/fallback handling and no element-level DOM mutations. Fresh browser initial/cross-page checks reported no console errors.
 - TypeScript, diff checks and 12 targeted tests passed (including preview-price omission and hash-cache invalidation). Desktop visual review completed; Learning and Hindi Store fit at 320px with no page overflow. Catalogue search and Community section order verified. No live form submissions or deployment.
+
+
+## SEO preparation
+- Added distinct Dutch, English and Hindi descriptions, matching canonical/language links, social sharing metadata, and home-page HinduTemple structured data from canonical contact/service facts.
+- Legacy client redirect pages point their canonical metadata at the destination and are noindex. Preview/development builds cannot become indexable even if SITE_INDEXABLE is accidentally enabled.
+- Sitemap uses absolute canonical URLs and includes only the 24 primary pages when indexing is enabled. No invented update timestamps, coordinates, ratings or event rich-result claims.
+- Vercel Production configured with SITE_URL=https://trilokidhaam.nl and SITE_INDEXABLE=1; Preview configured with SITE_INDEXABLE=0. Settings apply at the next build.
+- Domain audit: apex trilokidhaam.nl did not resolve on 19 December 2026 despite verified domain ownership in Vercel. No DNS changes or production promotion performed. Restore domain DNS and launch approved code before Search Console submission. Google Business Profile hours remain separately managed.
+- Three SEO regression tests and TypeScript passed.

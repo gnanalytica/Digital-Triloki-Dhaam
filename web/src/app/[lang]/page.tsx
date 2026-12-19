@@ -1,3 +1,4 @@
+import { templeSchema } from '@/lib/seo';
 import Link from 'next/link';
 import { Hero } from '@/components/sections/Hero';
 import { Upcoming } from '@/components/sections/Upcoming';
@@ -7,6 +8,7 @@ export const revalidate = 3600;
 export default async function Home(props: PageProps) {
   const { lang, site, today, T } = await pageContext(props);
   return <main id="main" className="home-flow">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(templeSchema(site, lang)).replace(/</g, '\\u003c') }} />
     <Hero lang={lang} site={site} today={today} />
     <Upcoming lang={lang} site={site} today={today} flyers={getWebsiteFiles().flyers} />
     <section className="band home-destinations"><div className="wrap">

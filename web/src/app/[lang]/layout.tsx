@@ -1,3 +1,4 @@
+import { siteOrigin, isIndexable, pageSeo } from '@/lib/seo';
 import type { Metadata, Viewport } from 'next';
 import { Palanquin, Tiro_Devanagari_Hindi } from 'next/font/google';
 import { notFound } from 'next/navigation';
@@ -25,15 +26,14 @@ export const viewport: Viewport = { themeColor: '#7a1528' };
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
-  const T = tr(lang), site = getSite();
+  const site = getSite();
   return {
-    metadataBase: process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined,
+    ...pageSeo(lang),
+    metadataBase: new URL(siteOrigin()),
     title: { default: `${site.temple.name} Eindhoven`, template: `%s · ${site.temple.name}` },
-    description: T.t('welcome_p'),
-    alternates: { languages: Object.fromEntries(LANGS.map((l) => [l, `/${l}`])) },
     icons: { icon: '/assets/logo.png' },
     // Not indexed until the content has been checked: see .env.example.
-    robots: process.env.SITE_INDEXABLE === '1' ? undefined : { index: false, follow: false },
+    robots: isIndexable() ? { index: true, follow: true } : { index: false, follow: false },
   };
 }
 

@@ -7,14 +7,10 @@ import { KidsCorner } from '@/components/sections/More';
 import { Lessons } from '@/components/sections/Lessons';
 import { getLessonContent } from '@/lib/lesson-content';
 import { getWebsiteFiles } from '@/lib/website-files';
-import { LANGS } from '@/lib/types';
 import { pageContext, titled, type PageProps } from '@/lib/page';
 
 export const revalidate = 3600;
-export async function generateMetadata(props: PageProps) {
-  const { lang } = await pageContext(props);
-  return { ...await titled('learning_title')(props), alternates: { canonical: `/${lang}/learning`, languages: Object.fromEntries(LANGS.map((language) => [language, `/${language}/learning`])) } };
-}
+export const generateMetadata = titled('learning_title', 'learning');
 
 export default async function LearningCentre(props: PageProps) {
   const { lang, site, today, T } = await pageContext(props);
