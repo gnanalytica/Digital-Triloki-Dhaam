@@ -28,17 +28,15 @@ export function Puja({ lang, site, items, previews = [], children }: { lang: Lan
   const T = tr(lang);
   return (
     <section className="band band-shop" id="puja">
-      <div className="wrap">
-        <h1 className="detail-page-title">{T.t('store_h')}</h1>
-        <h3 className="store-products-heading">{T.t('shop_h')}</h3>
-        <div className={'shop' + (!items.length ? ' shop-contact-only' : '')}>
-          <div>
-            <p className="lead"><G lang={lang}>{T.t('shop_p')}</G></p>
-            <WhatsApp site={site} T={T} text={T.t('shop_msg')} label={T.t('shop_btn')} />
-
-          </div>
-
+      <div className="wrap store-intro">
+        <div className="store-intro-copy"><h1 className="detail-page-title">{T.t('store_h')}</h1>
+          <p className="lead">{T.t('store_intro')}</p>
+          <div className="store-intro-links"><a href="#products">{T.t('store_browse')} <span aria-hidden="true">↓</span></a><a href="#route-services">{T.t('store_services')} <span aria-hidden="true">↓</span></a></div>
         </div>
+        <aside className="store-contact" aria-label={T.t('store_enquiries')}>
+          <h2>{T.t('store_enquiries')}</h2><p>{T.t('store_contact_note')}</p>
+          <div>{[site.temple.tel, site.temple.tel2].filter((tel): tel is string => !!tel).map((tel, index) => <a key={tel} href={whatsappURL(tel, T.t('shop_msg'))} target="_blank" rel="noopener noreferrer"><WhatsAppIcon /><span>WhatsApp <strong>{index === 0 ? site.temple.phone : site.temple.phone2}</strong></span><span aria-hidden="true">↗</span></a>)}</div>
+        </aside>
       </div>
       <SectionNav label={T.t('store_h')} items={[{ id: 'products', label: T.t('shop_h') }, { id: 'route-services', label: T.t('store_services') }]} />
       <div className="wrap"><Marketplace lang={lang} site={site} items={items} previews={previews} /></div>
