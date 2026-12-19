@@ -644,7 +644,12 @@
   .gallery-carousel-controls button, .photo-dialog-close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--maroon); border-radius: 50%; background: #fff; color: var(--maroon); cursor: pointer; font: 600 1.4rem/1 var(--body); }
   .gallery-carousel-controls button:hover, .photo-dialog-close:hover { background: var(--lotus); }
   .gallery-carousel-controls button:disabled { opacity: .5; cursor: not-allowed; }
+  .photo-flow { display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .photo-flow::-webkit-scrollbar { display: none; }
+  .photo-flow-item { flex: 0 0 min(10cm, 75%); min-width: 0; }
+  .photo-flow-item:only-child { flex-basis: min(10cm, 100%); }
   .website-gallery-frame { display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 1px solid var(--line); background: #fff; cursor: zoom-in; }
+  .website-gallery-frame:focus-visible { outline-offset: -3px; }
   .website-gallery-frame img { width: 100%; height: 100%; object-fit: contain; }
   .website-gallery figcaption, .website-flyers figcaption { margin-top: 8px; }
   .website-gallery-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
