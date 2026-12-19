@@ -1848,3 +1848,9 @@ main .lesson-course .lesson-schedule { display: block; margin: 0; padding-top: 1
   .youtube-gallery-playlist .media-thumbnails img { width: 86px; height: 54px; aspect-ratio: auto; }
   .youtube-gallery-playlist .media-thumbnails button > .media-thumbnail-label { grid-column: 2; grid-row: 1; }
 }
+
+/* Channel guidance belongs to Vinay's biography; links remain in one social row. */
+.profile-channel-descriptions { display: grid; gap: 12px; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.profile-channel-descriptions > div { min-width: 0; }
+.profile-channel-descriptions dt { color: var(--indigo); font-size: .88rem; font-weight: 600; }
+.profile-channel-descriptions dd { margin: 4px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.65; }

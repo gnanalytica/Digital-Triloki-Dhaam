@@ -45,6 +45,9 @@ export function TemplePeople({ lang, site, people }: { lang: Lang; site: Site; p
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <div className={`people-portrait${portraits[person.name] ? '' : ' people-photo'}`}><img src={portraits[person.name] ?? person.photo} alt={person.name} width={800} height={1000} loading="lazy" /></div>
               <div><h4 translate="no">{person.name}</h4><p>{T.L(person.description)}</p>
+                {person.name === 'Pandit Vinay Narain' && <dl className="profile-channel-descriptions">
+                  {[['Instagram & TikTok', 'vinay_channels_short'], ['YouTube', 'vinay_channels_youtube'], ['Facebook', 'vinay_channels_facebook']].map(([label, key]) => <div key={key}><dt translate="no">{label}</dt><dd>{T.t(key)}</dd></div>)}
+                </dl>}
                 {social && <nav className="profile-socials" aria-label={`${person.name} — ${T.t('social_directory_h')}`}>
                   {([['instagram', 'ic-ig-color', 'Instagram'], ['tiktok', 'ic-tt', 'TikTok'], ['youtube', 'ic-yt-red', 'YouTube'], ['facebook', 'ic-fb-color', 'Facebook']] as const).map(([key, icon, label]) => social[key] && <a key={key} href={social[key]} target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href={'#' + icon} /></svg><span>{label}</span></a>)}
                 </nav>}
