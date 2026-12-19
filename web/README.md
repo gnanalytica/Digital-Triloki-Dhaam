@@ -56,7 +56,8 @@ tables and passages are preserved. When editing an English fragment, update its 
 a missing source entry fails rather than silently displaying stale text. Have translations reviewed by a
 native speaker and the pandit.
 
-The 2027 Hindi lesson dates and proposed topics are in `src/lib/hindi-sessions.ts`. The topics adapt the original
+The collapsible Hindi schedule is in Lessons and courses; its 2027 dates and proposed topics are in
+`src/lib/hindi-sessions.ts`. The topics adapt the original
 eight-week sample to 11 sessions and need the teacher's confirmation. The original PDF is still a sample with
 its own weekly timetable, not the 2027 schedule; the OneDrive sync can replace it.
 Each date links to `hindi-curriculum/Hindi_Lesson_YYYY-MM-DD.pdf`. These files initially contain copies of the
