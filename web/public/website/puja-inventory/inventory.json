@@ -1,39 +1,127 @@
 {
-  "_example": true,
   "items": [
     {
-      "id": "diya",
+      "id": "durga",
       "name": {
-        "nl": "diya",
-        "en": "diya",
-        "hi": "दीया"
+        "nl": "Durga",
+        "en": "Durga",
+        "hi": "दुर्गा"
       },
       "description": {
-        "nl": "Voorbeeldartikel — geen echt aanbod.",
-        "en": "Example item — not a real offering.",
-        "hi": "उदाहरण सामग्री — वास्तविक बिक्री नहीं।"
+        "nl": "Hoogte: 21 cm.",
+        "en": "Height: 21 cm.",
+        "hi": "ऊँचाई: 21 सेमी।"
       },
-      "image": "diya.jpg",
-      "price": 2.5,
+      "image": "durga.webp",
+      "price": 45,
       "currency": "EUR",
-      "available": false
+      "available": true
     },
     {
-      "id": "hawan_samagri",
+      "id": "hanuman",
       "name": {
-        "nl": "hawan samagri",
-        "en": "hawan samagri",
-        "hi": "हवन सामग्री"
+        "nl": "Hanuman ji",
+        "en": "Hanuman ji",
+        "hi": "हनुमान जी"
       },
       "description": {
-        "nl": "Voorbeeldartikel — geen echt aanbod.",
-        "en": "Example item — not a real offering.",
-        "hi": "उदाहरण सामग्री — वास्तविक बिक्री नहीं।"
+        "nl": "Hoogte: 14 cm.",
+        "en": "Height: 14 cm.",
+        "hi": "ऊँचाई: 14 सेमी।"
       },
-      "image": "hawan_samagri.jpg",
-      "price": 4.5,
+      "image": "hanuman.webp",
+      "price": 35,
       "currency": "EUR",
-      "available": false
+      "available": true
+    },
+    {
+      "id": "shiv",
+      "name": {
+        "nl": "Shiv ji",
+        "en": "Shiv ji",
+        "hi": "शिव जी"
+      },
+      "description": {
+        "nl": "Hoogte: 19 cm.",
+        "en": "Height: 19 cm.",
+        "hi": "ऊँचाई: 19 सेमी।"
+      },
+      "image": "shiv.webp",
+      "price": 45,
+      "currency": "EUR",
+      "available": true
+    },
+    {
+      "id": "ganesh",
+      "name": {
+        "nl": "Ganesh ji",
+        "en": "Ganesh ji",
+        "hi": "गणेश जी"
+      },
+      "description": {
+        "nl": "Hoogte: 18 cm.",
+        "en": "Height: 18 cm.",
+        "hi": "ऊँचाई: 18 सेमी।"
+      },
+      "image": "ganesh.webp",
+      "price": 40,
+      "currency": "EUR",
+      "available": true
+    },
+    {
+      "id": "natraj",
+      "name": {
+        "nl": "Natraj",
+        "en": "Natraj",
+        "hi": "नटराज"
+      },
+      "description": {
+        "nl": "Hoogte: 21 cm.",
+        "en": "Height: 21 cm.",
+        "hi": "ऊँचाई: 21 सेमी।"
+      },
+      "image": "natraj.webp",
+      "price": 50,
+      "currency": "EUR",
+      "available": true
+    },
+    {
+      "id": "saraswatie",
+      "name": {
+        "nl": "Saraswatie ji",
+        "en": "Saraswatie ji",
+        "hi": "सरस्वती जी"
+      },
+      "description": {
+        "nl": "Hoogte: 15 cm.",
+        "en": "Height: 15 cm.",
+        "hi": "ऊँचाई: 15 सेमी।"
+      },
+      "image": "saraswatie.webp",
+      "price": 35,
+      "currency": "EUR",
+      "available": true
+    },
+    {
+      "id": "mala",
+      "name": {
+        "nl": "Mala",
+        "en": "Mala",
+        "hi": "माला"
+      },
+      "description": {
+        "nl": "Vraag via WhatsApp naar de verschillende uitvoeringen en prijzen.",
+        "en": "Ask via WhatsApp about the available options and prices.",
+        "hi": "उपलब्ध विकल्पों और कीमतों के लिए WhatsApp पर संपर्क करें।"
+      },
+      "image": "mala.webp",
+      "images": [
+        "mala-selection.webp"
+      ],
+      "price": 15,
+      "priceMax": 20,
+      "currency": "EUR",
+      "available": true
     }
   ]
 }

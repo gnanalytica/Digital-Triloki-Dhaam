@@ -3,7 +3,7 @@ import path from 'node:path';
 import type { Tr } from './types';
 
 export type WebsiteVolunteer = { name: string; description: Tr; photo: string };
-export type WebsitePujaItem = { id: string; name: Tr; description: Tr; image: string; price: number; currency: string; available: boolean };
+export type WebsitePujaItem = { id: string; name: Tr; description: Tr; image: string; price: number; priceMax?: number; images?: string[]; currency: string; available: boolean };
 
 function object(value: unknown, context: string): Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error(`${context}: expected an object`);
@@ -76,6 +76,8 @@ export function getWebsitePujaItems(root = path.join(process.cwd(), 'public', 'w
     if (ids.has(id)) throw new Error(`${context}: duplicate id`);
     ids.add(id);
     if (typeof data.price !== 'number' || !Number.isFinite(data.price) || data.price < 0) throw new Error(`${context}: invalid price`);
+    if (data.priceMax !== undefined && (typeof data.priceMax !== 'number' || !Number.isFinite(data.priceMax) || data.priceMax < data.price)) throw new Error(`${context}: invalid maximum price`);
+    if (data.images !== undefined && (!Array.isArray(data.images) || data.images.length > 10)) throw new Error(`${context}: images must be an array of up to ten local filenames`);
     const currency = text(data.currency, `${context}.currency`);
     if (!/^[A-Z]{3}$/.test(currency)) throw new Error(`${context}: invalid currency`);
     if (typeof data.available !== 'boolean') throw new Error(`${context}: available must be true or false`);
@@ -85,6 +87,8 @@ export function getWebsitePujaItems(root = path.join(process.cwd(), 'public', 'w
       description: translated(data.description, `${context}.description`),
       image: image(data.image, root, 'puja-inventory', `${context}.image`),
       price: data.price,
+      ...(data.priceMax !== undefined ? { priceMax: data.priceMax as number } : {}),
+      ...(Array.isArray(data.images) ? { images: data.images.map((name, index) => image(name, root, 'puja-inventory', `${context}.images[${index}]`)) } : {}),
       currency,
       available: data.available,
     };

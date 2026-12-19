@@ -3,6 +3,8 @@ import type { Festival, Lang, Tr } from './types';
 
 // Copy that only exists on the real site (the mockups had no working forms).
 const EXTRA: Record<string, Tr> = {
+  product_photos: { nl: 'Artikelfoto’s', en: 'Product photos', hi: 'सामग्री की तस्वीरें' },
+  product_photo: { nl: 'Artikelfoto', en: 'Product photo', hi: 'सामग्री की तस्वीर' },
   vinay_channels_short: { nl: 'Korte reflecties en dagelijkse inspiratie.', en: 'Short reflections and daily inspiration.', hi: 'संक्षिप्त चिंतन और दैनिक प्रेरणा।' },
   vinay_channels_youtube: { nl: 'Langere lezingen, verdieping en praktische oefeningen.', en: 'Longer talks, deeper insights and practical exercises.', hi: 'विस्तृत प्रवचन, गहन विचार और व्यावहारिक अभ्यास।' },
   vinay_channels_facebook: { nl: 'Gesprekken, gedeelde ervaringen en verbondenheid.', en: 'Conversations, shared experiences and community.', hi: 'संवाद, साझा अनुभव और समुदाय से जुड़ाव।' },
