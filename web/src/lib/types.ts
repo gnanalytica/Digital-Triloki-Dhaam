@@ -29,10 +29,12 @@ export type Ceremony = { id: string; name: Tr; gloss?: Tr; desc?: Tr; urgent?: b
 export type Course = { id: string; name: Tr; desc: Tr; fixed?: boolean; time?: string; next?: { date: string; theme?: Tr } };
 export type Video = { id: string; title: Tr };
 export type Reel = { id: string; date: string };
+export type SocialProfiles = Partial<Record<'instagram' | 'facebook' | 'youtube' | 'tiktok', string>>;
 
 export type Site = {
   /** The pandit's own channels, apart from the mandir's. */
-  pandit?: { instagram: string; facebook: string; youtube: string; tiktok: string };
+  pandit?: SocialProfiles;
+  pandita?: SocialProfiles;
   temple: {
     name: string; legalName: string; street: string; postal: string; phone: string; tel: string; email: string;
     phone2?: string; tel2?: string;

@@ -56,9 +56,10 @@ export function Inside({ lang, site }: { lang: Lang; site: Site }) {
             {site.pandit && (<>
               <p>{T.t('ppl_follow')}</p>
               <ul className="pandit-links">
-                {([['instagram', 'ic-ig-color', 'Instagram', 'ppl_short'], ['tiktok', 'ic-tt', 'TikTok', 'ppl_short'], ['youtube', 'ic-yt-red', 'YouTube', 'ppl_long'], ['facebook', 'ic-fb-color', 'Facebook', 'ppl_talk']] as const).map(([key, icon, label, about]) => (
-                  <li key={key}><a target="_blank" rel="noopener" href={site.pandit![key]}><svg aria-hidden="true"><use href={'#' + icon} /></svg><span><b>{label}</b><span>{T.t(about)}</span></span></a></li>
-                ))}
+                {([['instagram', 'ic-ig-color', 'Instagram', 'ppl_short'], ['tiktok', 'ic-tt', 'TikTok', 'ppl_short'], ['youtube', 'ic-yt-red', 'YouTube', 'ppl_long'], ['facebook', 'ic-fb-color', 'Facebook', 'ppl_talk']] as const).map(([key, icon, label, about]) => {
+                  const href = site.pandit?.[key];
+                  return href && <li key={key}><a target="_blank" rel="noopener" href={href}><svg aria-hidden="true"><use href={'#' + icon} /></svg><span><b>{label}</b><span>{T.t(about)}</span></span></a></li>;
+                })}
               </ul>
               <p>{T.t('ppl_share')}</p>
             </>)}
@@ -67,7 +68,9 @@ export function Inside({ lang, site }: { lang: Lang; site: Site }) {
           <article className="person profile">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/assets/krishna-didiji.jpg" alt="Pandita Krishna Didi Ji" width={1200} height={1600} loading="lazy" />
-            <div><h4>Pandita Krishna Didi Ji</h4><p>{T.t('ppl_krishna_bio')}</p></div>
+            <div><h4>Pandita Krishna Didi Ji</h4><p>{T.t('ppl_krishna_bio')}</p>
+              {site.pandita?.facebook && <ul className="pandit-links"><li><a target="_blank" rel="noopener" href={site.pandita.facebook}><svg aria-hidden="true"><use href="#ic-fb-color" /></svg><span><b>Facebook</b><span>{T.t('ppl_talk')}</span></span></a></li></ul>}
+            </div>
           </article>
           <article className="person profile">
             {/* eslint-disable-next-line @next/next/no-img-element */}
