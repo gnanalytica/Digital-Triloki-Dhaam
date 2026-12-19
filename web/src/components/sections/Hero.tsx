@@ -45,7 +45,7 @@ export function Hero({ lang, site, today }: { lang: Lang; site: Site; today: str
           <h1>{T.t('hero_title')}</h1>
           <p className="welcome-description">{T.t('hero_description')}</p>
           <div className="welcome-actions">
-            <a className="btn" href={`/${lang}/visit#wegwijs`} onClick={() => window.dispatchEvent(new CustomEvent('mtd:route', { detail: 'first' }))}>{T.t('hero_visit')}</a>
+            <a className="btn" href={`/${lang}#wegwijs`} onClick={() => window.dispatchEvent(new CustomEvent('mtd:route', { detail: 'first' }))}>{T.t('hero_visit')}</a>
             <a className="welcome-festivals" href={`/${lang}/festivals#jaar`}>{T.t('hero_festivals')}</a>
           </div>
         </div>

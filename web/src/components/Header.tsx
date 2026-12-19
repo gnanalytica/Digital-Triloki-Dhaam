@@ -7,7 +7,7 @@ import { sectionHref } from '@/lib/pages';
 import { LANGS, type Lang } from '@/lib/types';
 
 const NAMES: Record<Lang, string> = { nl: 'Nederlands', en: 'English', hi: 'हिंदी' };
-const NAV_ITEMS = [['', 'nav_home'], ['visit', 'nav_visit'], ['festivals', 'nav_calendar'], ['learning', 'learning_title'], ['community', 'community_h'], ['store', 'store_h']] as const;
+const NAV_ITEMS = [['', 'nav_home'], ['festivals', 'nav_calendar'], ['learning', 'learning_title'], ['community', 'community_h'], ['store', 'store_h']] as const;
 const motion = (): ScrollBehavior => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 
 export function Header({ lang }: { lang: Lang }) {

@@ -18,7 +18,7 @@ export function isLearningAnchor(anchor: string): boolean {
 }
 export function sectionHref(lang: string, anchor: string): string {
   const routes: Record<string, string> = {
-    wegwijs: 'visit', 'getting-there': 'visit', 'visit-entry': 'visit', 'visit-service': 'visit', faq: 'visit', binnen: 'visit',
+    wegwijs: '', 'getting-there': '', 'visit-entry': '', 'visit-service': '', faq: '', binnen: '',
     jaar: 'festivals', 'festival-list': 'festivals', 'festival-details': 'festivals',
     community: 'community', people: 'community', 'core-team': 'community', samen: 'community', 'photos-gallery': 'community', sangam: 'community', volg: 'community', verbinden: 'community', 'volunteer-form': 'community',
     puja: 'store', 'route-services': 'store', 'route-contact': 'store',

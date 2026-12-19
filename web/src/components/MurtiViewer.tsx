@@ -20,6 +20,7 @@ export function MurtiViewer({ lang, compact = false }: { lang: Lang; compact?: b
   const gesture = useRef<{ x: number; y: number; id: number } | null>(null);
   const request = useRef(0);
   const selected = useRef(0);
+  const portraitStrip = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = viewer.current;
@@ -43,9 +44,9 @@ export function MurtiViewer({ lang, compact = false }: { lang: Lang; compact?: b
     }
   }, [spot]);
 
-  const move = async (delta: number) => {
+  const choose = async (index: number) => {
     const from = selected.current;
-    const next = Math.max(0, Math.min(MURTIS.length, from + delta));
+    const next = Math.max(0, Math.min(MURTIS.length, index));
     if (next === from) return;
     const token = ++request.current;
     const image = new Image();
@@ -53,10 +54,18 @@ export function MurtiViewer({ lang, compact = false }: { lang: Lang; compact?: b
     try { await image.decode(); } catch { return; }
     if (token !== request.current) return;
     setPrevious(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? null : from);
-    setDirection(delta > 0 ? 1 : -1);
+    setDirection(next > from ? 1 : -1);
     selected.current = next;
     setSpot(next);
   };
+  const move = (delta: number) => choose(selected.current + delta);
+  useEffect(() => {
+    const strip = portraitStrip.current;
+    const active = strip?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+    if (!strip || !active) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+    strip.scrollTo({ left: active.offsetLeft - strip.offsetLeft - (strip.clientWidth - active.clientWidth) / 2, behavior: motion });
+  }, [spot]);
   const finishSwipe = (event: PointerEvent<HTMLDivElement>) => {
     const start = gesture.current;
     gesture.current = null;
@@ -71,7 +80,7 @@ export function MurtiViewer({ lang, compact = false }: { lang: Lang; compact?: b
   const source = imageSource(spot);
 
   return <div ref={viewer} style={{ '--slide-direction': direction } as CSSProperties} className={'altar-viewer altar-portraits' + (compact ? ' altar-compact' : '') + (spot === 0 ? ' altar-overview' : '')}>
-    <div className={'murti-stage' + (spot === 0 ? ' altar-panorama' : '')}
+    <div className={'murti-stage' + (spot === 0 ? ' altar-panorama' : '')} tabIndex={0} role="group" aria-label={T.t('murti_browse')} onKeyDown={event => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); void move(event.key === 'ArrowRight' ? 1 : -1); } }}
       onPointerDown={(event) => {
         if (event.pointerType === 'mouse' || !event.isPrimary) return;
         gesture.current = { x: event.clientX, y: event.clientY, id: event.pointerId };
@@ -89,6 +98,16 @@ export function MurtiViewer({ lang, compact = false }: { lang: Lang; compact?: b
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className={spot === 0 ? 'altar-full-photo' : 'murti-cutout'} src={source} alt={murti ? name : T.t('altar_alt')} loading={compact ? 'eager' : 'lazy'} decoding="async" draggable={false} />
       </div>
+    </div>
+    <div ref={portraitStrip} className="murti-portrait-strip" role="group" aria-label={T.t('murti_browse')}>
+      {Array.from({ length: MURTIS.length + 1 }, (_, index) => {
+        const label = index === 0 ? T.t('altar_overview_title') : T.L(MURTIS[index - 1].name);
+        return <button key={index} type="button" aria-pressed={spot === index} onClick={() => { void choose(index); }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <span className={'murti-thumb' + (index === 0 ? ' murti-thumb-temple' : '')}><img src={imageSource(index)} alt="" loading="lazy" draggable={false} /></span>
+          <span translate="no">{label}</span>
+        </button>;
+      })}
     </div>
     <div className="altar-caption">
       <div className="altar-meta">

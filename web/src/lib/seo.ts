@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { Lang, Site } from './types';
 
-export const SEO_PAGES = ['', 'visit', 'festivals', 'learning', 'community', 'store', 'contact', 'donate'] as const;
+export const SEO_PAGES = ['', 'festivals', 'learning', 'community', 'store', 'contact', 'donate'] as const;
 export function siteOrigin(env = process.env): string {
   const url = new URL(env.SITE_URL || 'https://trilokidhaam.nl');
   if (!['https:', 'http:'].includes(url.protocol)) throw new Error('SITE_URL must be an HTTP(S) URL');

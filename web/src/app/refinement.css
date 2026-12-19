@@ -1506,3 +1506,35 @@ button.market-product-image:focus-visible { outline: 3px solid var(--maroon); ou
 .market-product-dialog figure { margin: 0; }
 .market-product-dialog img { display: block; width: 100%; height: auto; max-height: 65dvh; object-fit: contain; }
 .market-product-dialog figcaption { margin-top: 16px; text-align: center; font-size: 1.25rem; }
+
+/* The temple viewer and arrival guide now belong to the homepage flow. */
+.home-flow > #binnen, .home-flow > #wegwijs { scroll-margin-top: calc(var(--header-height, 80px) + 20px); }
+.home-flow > .home-visit { padding-block: clamp(40px, 6vw, 72px); }
+.home-visit > .wrap > h2 { margin-bottom: 24px; }
+
+/* A quiet portrait gallery: visitors choose the pace of darshan. */
+.altar-portraits { max-width: 860px; }
+.altar-portraits .murti-stage { height: 440px; }
+.altar-portraits .altar-panorama { height: 440px; }
+.murti-slide-panorama { padding: 24px; }
+.murti-slide-panorama .altar-full-photo { border-radius: 6px; }
+.murti-portrait-strip { position: relative; display: flex; gap: 12px; padding: 16px 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; background: #fcf8ed; border-top: 1px solid #dfcfad; scrollbar-width: thin; scrollbar-color: #b98f2f60 transparent; }
+.murti-portrait-strip button { flex: 0 0 78px; display: grid; align-content: start; gap: 8px; padding: 4px; background: transparent; color: var(--ink); border: 0; border-radius: 8px; cursor: pointer; font: inherit; font-size: .78rem; line-height: 1.3; text-align: center; scroll-snap-align: center; }
+.murti-thumb { display: grid; place-items: center; height: 70px; border: 1px solid #d8c7a6; border-radius: 50%; overflow: hidden; background: #fffdf6; }
+.murti-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 5px; }
+.murti-thumb-temple img { object-fit: cover; padding: 0; }
+.murti-portrait-strip button[aria-pressed='true'] { color: var(--maroon); font-weight: 600; }
+.murti-portrait-strip button[aria-pressed='true'] .murti-thumb { border: 2px solid var(--maroon); background: #f5e8ce; }
+.murti-portrait-strip button:focus-visible, .murti-stage:focus-visible { outline: 2px solid var(--maroon); outline-offset: -2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .altar-caption .altar-name, .altar-caption .altar-description { animation: murti-caption-enter 360ms ease-out both; }
+  .murti-portrait-strip .murti-thumb { transition: border-color 180ms ease, background 180ms ease; }
+}
+@keyframes murti-caption-enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 600px) {
+  .altar-portraits .murti-stage, .altar-portraits .altar-panorama { height: 330px; }
+  .murti-slide-panorama { padding: 14px; }
+  .murti-portrait-strip { gap: 8px; padding: 12px; }
+  .murti-portrait-strip button { flex-basis: 68px; }
+  .murti-thumb { height: 60px; }
+}

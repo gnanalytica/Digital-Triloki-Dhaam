@@ -82,7 +82,7 @@ export function RouteTabs({ lang, site, today, group = 'visit', embedded = false
         <div>
           <p><G lang={lang}>{T.t('first_p')}</G></p>
           {group !== 'all' && <ul className="visit-guidelines">{site.etiquette.map((e) => <li key={e.nl}><G lang={lang}>{T.L(e)}</G></li>)}</ul>}
-          {group !== 'all' && <p><Link href={`/${lang}/visit#binnen`}>{T.t('in_h')}</Link></p>}
+          {group !== 'all' && <p><Link href={`/${lang}#binnen`}>{T.t('in_h')}</Link></p>}
         </div>
       </>
     );
