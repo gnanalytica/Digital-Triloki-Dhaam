@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
 import copy from '@/data/site.json';
-import type { Ceremony, Course, Festival, ProgrammePart, Reel, Site, Tr, Video } from './types';
+import type { Ceremony, Course, Festival, ProgrammePart, Reel, Site, SocialProfiles, Tr, Video } from './types';
 
 // content/ at the root of the repository is the single source of truth for facts: address, contact details,
 // service times, the IBAN and every festival date. This module reads those YAML files at build time.
@@ -21,7 +21,7 @@ type TempleYml = {
   social: { youtube: string; instagram: string; facebook_group: string; facebook_group_invite?: string; whatsapp_group?: string; tiktok?: string };
   people: PersonYml[];
 };
-type PersonYml = { name: string; roles: string[]; social?: { instagram: string; facebook: string; youtube: string; tiktok: string } };
+type PersonYml = { name: string; roles: string[]; social?: SocialProfiles };
 type FestivalYml = {
   id: string; date?: string; dates?: string[]; end_date?: string; start_time?: string; end_time?: string; name: Tr; note?: Tr;
   every_evening?: boolean; verify?: boolean;
@@ -90,6 +90,7 @@ export function getSite(): Site {
     },
     service: { start: temple.weekly_service.start, end: temple.weekly_service.end, cancelled: (temple.weekly_service.no_service_dates ?? []).map(iso) },
     pandit: temple.people.find((p) => p.roles.includes('pandit'))?.social,
+    pandita: temple.people.find((p) => p.roles.includes('pandita'))?.social,
     programme,
     festivals,
     year: fest.year,
