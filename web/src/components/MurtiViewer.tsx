@@ -82,7 +82,7 @@ export function MurtiViewer({ lang, compact = false }: { lang: Lang; compact?: b
   return <div ref={viewer} style={{ '--slide-direction': direction } as CSSProperties} className={'altar-viewer altar-portraits' + (compact ? ' altar-compact' : '') + (spot === 0 ? ' altar-overview' : '')}>
     <div className={'murti-stage' + (spot === 0 ? ' altar-panorama' : '')} tabIndex={0} role="group" aria-label={T.t('murti_browse')} onKeyDown={event => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); void move(event.key === 'ArrowRight' ? 1 : -1); } }}
       onPointerDown={(event) => {
-        if (event.pointerType === 'mouse' || !event.isPrimary) return;
+        if (event.pointerType === 'mouse' || !event.isPrimary || (event.target instanceof Element && event.target.closest('button'))) return;
         gesture.current = { x: event.clientX, y: event.clientY, id: event.pointerId };
         event.currentTarget.setPointerCapture(event.pointerId);
       }}
@@ -96,7 +96,16 @@ export function MurtiViewer({ lang, compact = false }: { lang: Lang; compact?: b
       </div>}
       <div key={source} className={'murti-slide' + (spot === 0 ? ' murti-slide-panorama' : '') + (previous !== null ? ' murti-slide-in' : '')}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={spot === 0 ? 'altar-full-photo' : 'murti-cutout'} src={source} alt={murti ? name : T.t('altar_alt')} loading={compact ? 'eager' : 'lazy'} decoding="async" draggable={false} />
+        {spot === 0 ? <div className="altar-interactive-photo">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="altar-full-photo" src={source} alt={T.t('altar_alt')} loading={compact ? 'eager' : 'lazy'} decoding="async" draggable={false} />
+          <div className="altar-hotspots" role="group" aria-label={T.t('murti_browse')}>
+            {extras.spots.map(([x, y], index) => <button key={index} type="button" className="altar-hotspot" style={{ left: `${x}%`, top: `${y}%` }} aria-label={T.L(MURTIS[index].name)} onClick={() => { void choose(index + 1); }}>
+              <span className="altar-hotspot-dot" aria-hidden="true" />
+              <span className="altar-hotspot-label" translate="no">{T.L(MURTIS[index].name)}</span>
+            </button>)}
+          </div>
+        </div> : <img className="murti-cutout" src={source} alt={name} loading={compact ? 'eager' : 'lazy'} decoding="async" draggable={false} />}
       </div>
     </div>
     <div ref={portraitStrip} className="murti-portrait-strip" role="group" aria-label={T.t('murti_browse')}>
@@ -110,6 +119,7 @@ export function MurtiViewer({ lang, compact = false }: { lang: Lang; compact?: b
       })}
     </div>
     <div className="altar-caption">
+      {spot > 0 && <button type="button" className="altar-back" onClick={() => { void choose(0); }}><span aria-hidden="true">←</span>{T.t('murti_back')}</button>}
       <div className="altar-meta">
         <div className="altar-name" aria-live="polite" translate="no" key={spot}><h3>{name}</h3></div>
         <div className="altar-controls" role="group" aria-label={T.t('murti_browse')}>

@@ -3,6 +3,7 @@ import type { Festival, Lang, Tr } from './types';
 
 // Copy that only exists on the real site (the mockups had no working forms).
 const EXTRA: Record<string, Tr> = {
+  murti_back: { nl: 'Terug naar het altaar', en: 'Back to temple view', hi: 'मंदिर के पूरे दृश्य पर लौटें' },
   studio_classes: { nl: 'Samen leren en oefenen', en: 'Learn and practise together', hi: 'मिलकर सीखें और अभ्यास करें' },
   studio_wisdom: { nl: 'Mantra’s, verhalen en betekenis', en: 'Mantras, stories and meaning', hi: 'मंत्र, कथाएँ और उनका अर्थ' },
   studio_watch: { nl: 'Lees, luister en ontdek', en: 'Read, listen and explore', hi: 'पढ़ें, सुनें और जानें' },
@@ -58,7 +59,7 @@ const EXTRA: Record<string, Tr> = {
   upcoming_programme: { nl: 'Bekijk het programma', en: 'See the programme', hi: 'कार्यक्रम देखें' },
   upcoming_other: { nl: 'Meer aankondigingen', en: 'More announcements', hi: 'अन्य सूचनाएँ' },
   altar_overview_title: { nl: 'Binnen in onze mandir', en: 'Inside our mandir', hi: 'हमारे मंदिर के भीतर' },
-  altar_overview_description: { nl: 'Alle murti’s samen op het altaar van Mandir Triloki Dhaam. Gebruik de pijlen om ze één voor één te leren kennen.', en: 'All the murtis together at Mandir Triloki Dhaam. Use the arrows to meet each one.', hi: 'मंदिर त्रिलोकी धाम की वेदी पर सभी मूर्तियाँ एक साथ। तीरों की सहायता से हर मूर्ति के बारे में जानें।' },
+  altar_overview_description: { nl: 'Alle murti’s samen op het altaar van Mandir Triloki Dhaam. Gebruik de pijlen om ze één voor één te leren kennen.', en: 'All the murtis together at Mandir Triloki Dhaam. Select a highlighted murti or a portrait below to learn more.', hi: 'मंदिर त्रिलोकी धाम की वेदी पर सभी मूर्तियाँ एक साथ। तीरों की सहायता से हर मूर्ति के बारे में जानें।' },
 
   festival_view: { nl: 'Weergave jaarprogramma', en: 'Festival view', hi: 'पर्व देखने का तरीका' },
   festival_ring_view: { nl: 'Jaarring', en: 'Lunar ring', hi: 'वर्ष चक्र' },
