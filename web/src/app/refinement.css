@@ -1804,3 +1804,47 @@ main .lesson-course .lesson-schedule { display: block; margin: 0; padding-top: 1
   .panchang-footnote { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .panchang-footnote a { grid-column: auto; grid-row: auto; }
 }
+
+/* Learning in action: a balanced viewing area and a readable three-video playlist. */
+.student-videos > h3 { margin-bottom: 24px; color: var(--indigo); }
+.student-video-library { max-width: none; width: 100%; margin-top: 0; }
+.youtube-gallery-playlist { display: grid; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 28px; row-gap: 12px; align-items: start; }
+.youtube-gallery-playlist .youtube-gallery-item { min-width: 0; margin: 0; }
+.youtube-gallery-playlist .frame-carousel { position: relative; display: block; }
+.youtube-gallery-playlist .frame-carousel-content { width: 100%; min-width: 0; }
+.youtube-gallery-playlist .inline-video-stage { border: 1px solid #d8c7a6; border-radius: 10px; }
+.youtube-gallery-playlist .video img { object-fit: cover; }
+.youtube-gallery-playlist .frame-carousel-arrow { position: absolute; z-index: 1; left: 12px; top: 50%; translate: 0 -50%; width: 44px; height: 44px; background: #fffdf6e8; border-color: #d8c7a6; box-shadow: 0 2px 6px #1a1c4e15; }
+.youtube-gallery-playlist .frame-carousel-arrow-next { left: auto; right: 12px; }
+.youtube-gallery-playlist .inline-play { width: 58px; height: 58px; font-size: 21px; }
+.youtube-gallery-playlist .media-caption { margin: 16px 0 0; gap: 16px; font-size: .96rem; line-height: 1.65; }
+.youtube-gallery-playlist .media-caption > span:first-child { max-width: 65ch; }
+.youtube-gallery-playlist .media-thumbnails { display: grid; gap: 12px; min-width: 0; padding: 0; margin: 0; overflow: visible; }
+.youtube-gallery-playlist .media-thumbnails button { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; height: auto; min-height: 94px; padding: 10px; background: #fffdf6; color: var(--ink); border: 1px solid #d8c7a6; border-radius: 8px; opacity: 1; text-align: start; font: inherit; overflow: hidden; }
+.youtube-gallery-playlist .media-thumbnails img { grid-column: 1; grid-row: 1; display: block; width: 90px; height: 62px; object-fit: cover; border-radius: 4px; }
+.youtube-gallery-playlist .media-thumbnails button > .media-thumbnail-number { grid-column: 1; grid-row: 1; position: static; place-self: end; margin: 0 4px 4px 0; padding: 1px 5px; background: #1a1c4ee8; color: white; font-size: .72rem; border-radius: 3px; }
+.youtube-gallery-playlist .media-thumbnails button > .media-thumbnail-label { position: static; grid-column: 2; grid-row: 1; padding: 0; background: transparent; color: inherit; font-size: .86rem; line-height: 1.6; }
+.youtube-gallery-playlist .media-thumbnails button[aria-pressed='true'] { background: #f1e8d5; border-color: #b98f2f; outline: none; box-shadow: inset 3px 0 #b98f2f; }
+.youtube-gallery-playlist .media-thumbnails button:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; }
+.youtube-gallery-playlist .media-external { grid-column: 1 / -1; margin: 0; font-size: .9rem; }
+.youtube-gallery-playlist .media-external a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (prefers-reduced-motion: no-preference) {
+  .youtube-gallery-playlist .media-thumbnails button { transition: background 160ms ease, border-color 160ms ease; }
+}
+@media (max-width: 1000px) {
+  .youtube-gallery-playlist { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .youtube-gallery-playlist .media-thumbnails { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .youtube-gallery-playlist .media-thumbnails button { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; padding: 8px; }
+  .youtube-gallery-playlist .media-thumbnails img { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .youtube-gallery-playlist .media-thumbnails button > .media-thumbnail-label { grid-column: 1; grid-row: 2; font-size: .82rem; }
+}
+@media (max-width: 600px) {
+  .youtube-gallery-playlist { gap: 16px; }
+  .youtube-gallery-playlist .frame-carousel-arrow { width: 40px; height: 44px; left: 8px; }
+  .youtube-gallery-playlist .frame-carousel-arrow-next { left: auto; right: 8px; }
+  .youtube-gallery-playlist .inline-play { width: 48px; height: 48px; font-size: 18px; }
+  .youtube-gallery-playlist .media-thumbnails { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .youtube-gallery-playlist .media-thumbnails button { grid-template-columns: 86px minmax(0, 1fr); min-height: 80px; gap: 12px; padding: 10px; }
+  .youtube-gallery-playlist .media-thumbnails img { width: 86px; height: 54px; aspect-ratio: auto; }
+  .youtube-gallery-playlist .media-thumbnails button > .media-thumbnail-label { grid-column: 2; grid-row: 1; }
+}

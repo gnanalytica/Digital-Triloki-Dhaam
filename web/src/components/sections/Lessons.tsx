@@ -99,7 +99,7 @@ export function Lessons({ lang, site, files, articles, today, compact = false }:
           <div className="student-videos">
             <h3>{T.t('student_videos')}</h3>
             <div className="student-video-library">
-              <YouTubePlayer lang={lang} videos={STUDENT_VIDEOS.map((video) => ({ ...video, label: T.L(video.description) }))} title={T.t('student_videos')} />
+              <YouTubePlayer layout="playlist" lang={lang} videos={STUDENT_VIDEOS.map((video) => ({ ...video, label: T.L(video.description) }))} title={T.t('student_videos')} />
             </div>
           </div>
         </div>

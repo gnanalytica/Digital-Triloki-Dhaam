@@ -52,8 +52,8 @@ function loadYouTube(): Promise<YouTube> {
   return youtubeAPI;
 }
 
-export function YouTubePlayer({ lang, videos, title, onIndexChange, portrait = false, hideCaption = false }: {
-  lang: Lang; videos: readonly YouTubeVideo[]; title: string; onIndexChange?: (index: number) => void; portrait?: boolean; hideCaption?: boolean;
+export function YouTubePlayer({ lang, videos, title, onIndexChange, portrait = false, hideCaption = false, layout = 'gallery' }: {
+  lang: Lang; videos: readonly YouTubeVideo[]; title: string; onIndexChange?: (index: number) => void; portrait?: boolean; hideCaption?: boolean; layout?: 'gallery' | 'playlist';
 }) {
   const T = tr(lang);
   const container = useRef<HTMLDivElement>(null);
@@ -143,7 +143,7 @@ export function YouTubePlayer({ lang, videos, title, onIndexChange, portrait = f
   }, [index]);
   const video = videos[index];
   const label = video.label ?? (videos.length === 1 ? title : `${title} · ${index + 1}`);
-  return <div className={`youtube-gallery inline-media${portrait ? ' inline-media-portrait' : ''}`}>
+  return <div className={`youtube-gallery inline-media${portrait ? ' inline-media-portrait' : ''}${layout === 'playlist' ? ' youtube-gallery-playlist' : ''}`}>
     <figure className="youtube-gallery-item">
       <FrameCarousel previous={T.t('video_previous')} next={T.t('video_next')} onMove={videos.length > 1 ? move : undefined} wide>
         <div className="inline-video-stage">
@@ -162,7 +162,8 @@ export function YouTubePlayer({ lang, videos, title, onIndexChange, portrait = f
       {videos.map((item, n) => <button key={`${item.id}-${n}`} type="button" aria-pressed={n === index} aria-label={item.label ?? `${title} · ${n + 1}`} onClick={() => select(n)}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={item.thumbnail ?? `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`} alt="" loading="lazy" />
-        <span>{n + 1}</span>
+        <span className="media-thumbnail-number">{n + 1}</span>
+        {layout === 'playlist' && <span className="media-thumbnail-label">{item.label ?? `${title} · ${n + 1}`}</span>}
       </button>)}
     </div>}
     <p className="media-external"><a href={`https://www.youtube.com/watch?v=${video.id}${video.start ? `&t=${video.start}s` : ''}`} target="_blank" rel="noopener noreferrer">{T.t('video_open')}</a></p>
