@@ -155,9 +155,9 @@ the JPGs, and commit. Once automatic sync is enabled, its OneDrive folders becom
 
 The website uses each filename without its extension as the title. For example,
 `Holi celebration.jpg` appears as “Holi celebration”; learning-resource cards replace underscores with spaces.
-Gallery photos appear one at a time in a square 10 cm frame (smaller on narrow screens), advancing automatically
-unless reduced motion is requested. The arrows wrap around; clicking a photo opens a larger view on the same page.
-The slideshow can be paused and also pauses while the larger view is open.
+Gallery photos flow continuously side by side in square 10 cm frames (smaller on narrow screens), unless reduced
+motion is requested. The arrows wrap around and visitors can swipe the strip without a visible scrollbar. Clicking a
+photo opens a larger view on the same page. The flow can be paused and also pauses while the larger view is open.
 Rename files to change their titles. Titles are not
 automatically translated, and a filename alone does not provide structured event dates. Empty sections are
 hidden. All copied files become publicly accessible; publish only content you have permission to share.
