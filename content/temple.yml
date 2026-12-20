@@ -112,7 +112,7 @@ donations:
   # An online donation link is to follow from the mandir. Use {amount} where the
   # provider accepts an amount in the address; leave null until it is supplied.
   online_link: null
-  suggested_amounts: [5, 10, 20, 50]
+  suggested_amounts: [5, 11, 21, 31, 51]
   bank: ING
   methods:
     - bank_transfer
