@@ -42,14 +42,9 @@ body:has(.launch-ceremony[open]) { overflow: hidden; }
 .launch-button { display: block; width: 100%; min-height: 56px; padding: 14px 20px; border: 1px solid #f1d687; border-radius: 8px; background: linear-gradient(110deg, #f8e6a3, #d0a536); color: #350b13; font: 600 1.08rem/1.4 var(--body); cursor: pointer; box-shadow: 0 6px 24px #d5b66a22; }
 .launch-button:hover:not(:disabled) { background: #ffe8a6; }
 .launch-button:disabled { cursor: default; opacity: 1; }
-.launch-skip { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 10px; color: #f0dfb8; font-size: .86rem; text-decoration: underline; text-underline-offset: 4px; }
 .launch-card :focus-visible { outline: 2px solid #fff1bd; outline-offset: 4px; }
-.launch-access summary { min-height: 44px; padding: 10px; cursor: pointer; color: #f0dfb8; }
-.launch-access form { display: grid; gap: 12px; margin-top: 12px; text-align: left; }
+.launch-access { display: grid; gap: 12px; margin-top: 12px; text-align: left; }
 .launch-access input { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #d5b66a; border-radius: 6px; background: #fff9e9; color: #350b13; font: 400 1rem/1.5 var(--body); }
-.launch-official { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 10px; padding: 10px 16px; border: 1px solid #d5b66a80; border-radius: 6px; background: transparent; color: #f0dfb8; font: 500 .95rem/1.4 var(--body); cursor: pointer; }
-.launch-test-note, .launch-confirm p { margin: 12px 0; color: #e7d2a4; font-size: .88rem; line-height: 1.6; }
-.launch-confirm { border-top: 1px solid #d5b66a80; margin-top: 16px; padding-top: 4px; }
 .launch-error { color: #ffe2bd; font-size: .9rem; margin-top: 12px; }
 .launch-phase-opening .launch-card { opacity: 0; transform: scale(.96); pointer-events: none; }
 .launch-phase-opening .launch-curtain-left { transform: translateX(-103%); }
@@ -106,3 +101,5 @@ body:has(.launch-ceremony[open]) { overflow: hidden; }
 .launch-bell-button:hover .launch-temple-bell, .launch-bell-button:focus-visible .launch-temple-bell, .launch-bell-ringing .launch-temple-bell { animation: launch-bell-swing .8s ease-in-out; }
 @keyframes launch-bell-swing { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(15deg); } 45% { transform: rotate(-12deg); } 70% { transform: rotate(7deg); } }
 @media (prefers-reduced-motion: reduce) { .launch-bell-button .launch-temple-bell { animation: none; } }
+
+.launch-notice { margin: 0; color: #e7d2a4; text-align: center; font-size: .88rem; line-height: 1.6; }
