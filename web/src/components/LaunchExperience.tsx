@@ -153,7 +153,7 @@ export function LaunchExperience({ lang, children }: { lang: Lang; children: Rea
             : <div className="launch-confirm"><p>{control.confirm}</p><button className="launch-button" type="button" disabled={busy} onClick={() => void send('launch', { confirm: true })}>{busy ? control.busy : control.start}</button><button className="launch-official" type="button" onClick={() => setConfirm(false)}>{control.cancel}</button></div>}
           <Link className="launch-skip" href={`/${lang}`}>{copy.skip}</Link>
         </div> : <details className="launch-access"><summary>{control.organiser}</summary><form onSubmit={event => { event.preventDefault(); void send('authorise', { code }); }}>
-          <label htmlFor="launch-code">{control.code}</label><input id="launch-code" type="password" autoComplete="off" value={code} onChange={event => setCode(event.target.value)} required maxLength={128} />
+          <label htmlFor="launch-code">{control.code}</label><input id="launch-code" type="text" autoComplete="off" value={code} onChange={event => setCode(event.target.value)} required maxLength={128} />
           <button className="launch-button" type="submit" disabled={busy}>{busy ? control.busy : control.unlock}</button>
         </form></details>)}
         {error && <p className="launch-error" role="alert">{error}</p>}
