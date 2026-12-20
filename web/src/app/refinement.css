@@ -1995,3 +1995,37 @@ main .lesson-course .lesson-schedule { display: block; margin: 0; padding-top: 1
 @media (max-width: 1200px) {
   .language-options { right: auto; left: 50%; transform: translateX(-50%); }
 }
+
+/* Balance platform links by the space available inside each section. */
+.hero-socials { container: hero-platforms / inline-size; }
+.welcome-hero .hero-socials > div { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
+.welcome-hero .hero-socials a { grid-column: span 2; justify-content: center; min-width: 0; }
+@container hero-platforms (max-width: 559px) {
+  .welcome-hero .hero-socials > div { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .welcome-hero .hero-socials a:nth-child(4):nth-last-child(2) { grid-column: 2 / span 2; }
+}
+@container hero-platforms (max-width: 359px) {
+  .welcome-hero .hero-socials a { flex-direction: column; gap: 4px; padding-block: 6px; min-height: 60px; }
+}
+
+#verbinden > .wrap { container: platform-directory / inline-size; }
+#verbinden .social-directory { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 16px; }
+.social-directory .social-channel { grid-column: span 2; display: block; }
+.social-directory .social-channel-link { height: 100%; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; align-items: start; gap: 14px; padding: 18px; }
+.social-directory .social-platform-icon { width: 30px; height: 30px; }
+.social-directory .social-channel-copy { width: 100%; }
+.social-directory .social-channel-copy h3 { font-size: 1.1rem; line-height: 1.35; }
+.social-directory .social-channel-action { grid-column: 1; justify-self: start; min-height: 32px; white-space: normal; }
+@container platform-directory (max-width: 999px) {
+  #verbinden .social-directory { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .social-directory .social-channel:nth-child(4):nth-last-child(2) { grid-column: 2 / span 2; }
+}
+@container platform-directory (max-width: 579px) {
+  #verbinden .social-directory { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .social-directory .social-channel:nth-child(4):nth-last-child(2) { grid-column: span 2; }
+  .social-directory .social-channel:nth-child(5):last-child { grid-column: 2 / span 2; }
+  .social-directory .social-channel-link { padding: 14px; gap: 12px; }
+  .social-directory .social-channel-copy h3 { font-size: 1rem; }
+}
+.profile-socials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+.profile-socials a { min-height: 44px; min-width: 0; }
