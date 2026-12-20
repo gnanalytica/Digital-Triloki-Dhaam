@@ -580,9 +580,9 @@
     "hi": "अभी लिखा जाना है"
   },
   "greet": {
-    "nl": "Ram Ram",
-    "en": "Ram Ram",
-    "hi": "राम राम"
+    "nl": "Namaskar",
+    "en": "Namaskar",
+    "hi": "नमस्कार"
   },
   "word_h": {
     "nl": "Sarnami woord van de week",
@@ -770,9 +770,9 @@
     "hi": "बातचीत में शामिल हों, साझा करें और जुड़े रहें"
   },
   "ppl_share": {
-    "nl": "Deel dit gerust met iemand die behoefte heeft aan meer rust en ruimte. Ram Ram, Namaskar 🙏",
-    "en": "Feel free to share this with someone who could also use a little more calm and space in their head. Ram Ram, Namaskar 🙏",
-    "hi": "इसे किसी ऐसे व्यक्ति के साथ ज़रूर साझा करें जिसे मन में थोड़ी और शांति और जगह की ज़रूरत हो। राम राम, नमस्कार 🙏"
+    "nl": "Deel dit gerust met iemand die behoefte heeft aan meer rust en ruimte. Namaskar 🙏",
+    "en": "Feel free to share this with someone who could also use a little more calm and space in their head. Namaskar 🙏",
+    "hi": "इसे किसी ऐसे व्यक्ति के साथ ज़रूर साझा करें जिसे मन में थोड़ी और शांति और जगह की ज़रूरत हो। नमस्कार 🙏"
   },
   "ppl_ph": {
     "nl": "Bestuurslid: naam, rol en foto volgen",
@@ -1135,9 +1135,9 @@
     "hi": "WhatsApp पर जुड़ें"
   },
   "ft_wa_msg": {
-    "nl": "Ram Ram, ik ontvang graag de berichten van Mandir Triloki Dhaam.",
-    "en": "Ram Ram, I would like to receive updates from Mandir Triloki Dhaam.",
-    "hi": "राम राम, मैं मंदिर त्रिलोकी धाम की सूचनाएँ पाना चाहता/चाहती हूँ।"
+    "nl": "Namaskar, ik ontvang graag de berichten van Mandir Triloki Dhaam.",
+    "en": "Namaskar, I would like to receive updates from Mandir Triloki Dhaam.",
+    "hi": "नमस्कार, मैं मंदिर त्रिलोकी धाम की सूचनाएँ पाना चाहता/चाहती हूँ।"
   },
   "ft_wa_note": {
     "nl": "Het WhatsApp-nummer moet nog door het bestuur worden bevestigd.",

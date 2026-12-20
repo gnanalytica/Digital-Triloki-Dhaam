@@ -76,7 +76,7 @@ const EXTRA: Record<string, Tr> = {
   visit_service: { nl: 'Tijdens de dienst', en: 'During the service', hi: 'पूजा के दौरान' },
   visit_route_videos: { nl: 'Bekijk de route naar de parkeerplaats en de ingang', en: 'Watch the parking and entrance guides', hi: 'पार्किंग और प्रवेश के मार्गदर्शक वीडियो देखें' },
   ppl_channels: { nl: 'Volg Pandit Vinay', en: 'Follow Pandit Vinay', hi: 'पंडित विनय से जुड़े रहें' },
-  contact_wa_message: { nl: 'Ram Ram, ik heb een vraag voor Mandir Triloki Dhaam.', en: 'Ram Ram, I have a question for Mandir Triloki Dhaam.', hi: 'राम राम, मंदिर त्रिलोकी धाम से मेरा एक प्रश्न है।' },
+  contact_wa_message: { nl: 'Namaskar, ik heb een vraag voor Mandir Triloki Dhaam.', en: 'Namaskar, I have a question for Mandir Triloki Dhaam.', hi: 'नमस्कार, मंदिर त्रिलोकी धाम से मेरा एक प्रश्न है।' },
   contact_us: { nl: 'Contact', en: 'Contact Us', hi: 'संपर्क करें' },
   contact_intro: { nl: 'Een vraag, een gesprek of een ceremonie? Neem rechtstreeks contact op of stuur hieronder uw verzoek.', en: 'A question, a conversation or a ceremony? Contact us directly or send your request below.', hi: 'प्रश्न, बातचीत या संस्कार के लिए सीधे संपर्क करें या नीचे अपना अनुरोध भेजें।' },
   volunteer_h: { nl: 'Vrijwilligerswerk / Seva', en: 'Volunteer / Seva', hi: 'स्वयंसेवा / सेवा' },
