@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { createLaunchBells } from '@/lib/launch-bells';
 import type { Lang } from '@/lib/types';
 import { LAUNCH_SECONDS, launchSecondsRemaining } from '@/lib/launch';
 import './LaunchExperience.css';
@@ -30,6 +31,25 @@ const COPY = {
   },
 };
 
+const BELLS = {
+  nl: { on: 'Tempelbellen aan', off: 'Tempelbellen uit' },
+  en: { on: 'Temple bells on', off: 'Temple bells off' },
+  hi: { on: 'मंदिर की घंटियाँ चालू', off: 'मंदिर की घंटियाँ बंद' },
+};
+
+// Stable positions keep server and client rendering identical.
+const CELEBRATION = Array.from({ length: 56 }, (_, index) => ({
+  petal: index % 3 !== 0,
+  style: {
+    '--fall-x': `${(index * 37 + 11) % 100}%`,
+    '--fall-drift': `${(index % 2 ? 1 : -1) * (22 + index % 65)}px`,
+    '--fall-delay': `${(index % 9) * 0.09}s`,
+    '--fall-duration': `${3.2 + (index % 7) * 0.16}s`,
+    '--fall-turn': `${(index % 2 ? 1 : -1) * (240 + index * 13)}deg`,
+    '--petal-color': ['#f5ad45', '#d55272', '#f4c864', '#e994a0'][index % 4],
+  } as CSSProperties,
+}));
+
 const CONTROL = {
   nl: { waiting: 'De website opent zodra de ceremonie begint.', organiser: 'Toegang voor organisatoren', code: 'Launchcode', unlock: 'Ontgrendel de bediening', test: 'Test de gordijnen', testNote: 'Deze test opent de website alleen in uw browser. Bezoekers blijven wachten.', testLabel: 'Test — alleen in deze browser', live: 'Open voor iedereen', confirm: 'Dit opent de website voor alle bezoekers na tien seconden. Deze opening kan hierna niet worden teruggedraaid.', start: 'Start de officiële opening', cancel: 'Annuleren', invalid: 'De code is niet geldig. Controleer de code en probeer opnieuw.', error: 'De bediening is tijdelijk niet beschikbaar. Probeer het opnieuw.', statusError: 'De openingsstatus kon niet worden opgehaald. Er wordt opnieuw verbinding gemaakt.', busy: 'Even geduld…', tooMany: 'Te veel pogingen. Wacht een minuut en probeer opnieuw.' },
   en: { waiting: 'The website will open when the ceremony begins.', organiser: 'Organiser access', code: 'Launch code', unlock: 'Unlock launch controls', test: 'Test the curtains', testNote: 'This test opens the website only in your browser. Other visitors keep waiting.', testLabel: 'Rehearsal — this browser only', live: 'Launch for everyone', confirm: 'This opens the website for all visitors after ten seconds. The opening cannot be undone here.', start: 'Start the official launch', cancel: 'Cancel', invalid: 'The code is not valid. Check it and try again.', error: 'Launch controls are temporarily unavailable. Please try again.', statusError: 'The launch status could not be loaded. Reconnecting…', busy: 'Please wait…', tooMany: 'Too many attempts. Wait a minute and try again.' },
@@ -51,6 +71,26 @@ export function LaunchExperience({ lang, children }: { lang: Lang; children: Rea
   const [confirm, setConfirm] = useState(false);
   const [error, setError] = useState('');
   const [statusError, setStatusError] = useState(false);
+  const [bellsEnabled, setBellsEnabled] = useState(true);
+  const bells = useRef<ReturnType<typeof createLaunchBells>>(null);
+
+  useEffect(() => {
+    if (!bellsEnabled) return;
+    const enable = () => {
+      try {
+        bells.current ??= createLaunchBells();
+        bells.current?.enable();
+      } catch { /* Audio is optional; the visual ceremony always continues. */ }
+    };
+    window.addEventListener('pointerdown', enable);
+    window.addEventListener('keydown', enable);
+    return () => {
+      window.removeEventListener('pointerdown', enable);
+      window.removeEventListener('keydown', enable);
+    };
+  }, [bellsEnabled]);
+
+  useEffect(() => () => { bells.current?.close(); bells.current = null; }, []);
 
   useEffect(() => {
     // `open` also renders closed curtains before hydration. Upgrade to a native
@@ -98,10 +138,12 @@ export function LaunchExperience({ lang, children }: { lang: Lang; children: Rea
 
   useEffect(() => {
     if (phase !== 'opening') return;
-    const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 180 : 2400;
+    if (bellsEnabled) bells.current?.ring();
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const duration = reduced ? (bellsEnabled ? 5100 : 180) : 5200;
     const timer = window.setTimeout(() => setPhase('open'), duration);
     return () => window.clearTimeout(timer);
-  }, [phase]);
+  }, [phase, bellsEnabled]);
 
   useEffect(() => {
     if (phase !== 'open') return;
@@ -135,8 +177,13 @@ export function LaunchExperience({ lang, children }: { lang: Lang; children: Rea
       <div className="launch-curtain launch-curtain-left" aria-hidden="true" />
       <div className="launch-curtain launch-curtain-right" aria-hidden="true" />
       <div className="launch-valance" aria-hidden="true"><svg viewBox="0 0 1200 130" preserveAspectRatio="none"><path d="M0 0H1200V52Q1125 145 1050 52Q975 145 900 52Q825 145 750 52Q675 145 600 52Q525 145 450 52Q375 145 300 52Q225 145 150 52Q75 145 0 52Z" fill="#500b19" stroke="#d5b66a" strokeWidth="3" /></svg></div>
+      {phase === 'opening' && <div className="launch-celebration" aria-hidden="true">{CELEBRATION.map((piece, index) => <i key={index} className={piece.petal ? 'launch-petal' : 'launch-confetti'} style={piece.style} />)}</div>}
       <section className="launch-card">
-        <nav className="launch-languages" aria-label={copy.language}>{(['nl', 'en', 'hi'] as const).map(language => <Link key={language} href={`/${language}/launch`} hrefLang={language} lang={language} aria-current={language === lang ? 'page' : undefined}>{language === 'hi' ? 'हिंदी' : language.toUpperCase()}</Link>)}</nav>
+        <nav className="launch-languages" aria-label={copy.language}>{(['nl', 'en', 'hi'] as const).map(language => <Link key={language} href={`/${language}/launch`} hrefLang={language} lang={language} aria-current={language === lang ? 'page' : undefined}>{language === 'hi' ? 'हिंदी' : language.toUpperCase()}</Link>)}<button className="launch-sound" type="button" aria-pressed={bellsEnabled} onClick={() => {
+          if (bellsEnabled) { bells.current?.close(); bells.current = null; }
+          else { try { bells.current = createLaunchBells(); bells.current?.enable(); } catch { /* Sound is optional. */ } }
+          setBellsEnabled(!bellsEnabled);
+        }}><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M6 9a6 6 0 0 1 12 0c0 6 3 6 3 8H3c0-2 3-2 3-8Zm4 11h4M12 1v2" />{!bellsEnabled && <path d="m3 3 18 18" />}</svg>{bellsEnabled ? BELLS[lang].on : BELLS[lang].off}</button></nav>
         <img className="launch-emblem" src="/assets/logo-refined.png" alt="Mandir Triloki Dhaam" width="80" height="110" />
         <p className="launch-welcome">{copy.ready}</p>
         <h1 id="launch-title">{copy.title}</h1>
