@@ -1589,6 +1589,8 @@ button.market-product-image:focus-visible { outline: 3px solid var(--maroon); ou
 .agenda-event { border-bottom: 1px solid #d8c7a6; scroll-margin-top: calc(var(--header-height, 90px) + 20px); background: #fffdf680; }
 .agenda-event-summary { display: grid; grid-template-columns: 52px minmax(0, 1fr) 24px; gap: 16px; align-items: center; padding: 18px 12px; width: 100%; border: 0; background: transparent; color: var(--ink); cursor: pointer; text-align: start; font: inherit; }
 .agenda-event-summary time { display: grid; text-align: center; color: var(--maroon); }
+.agenda-lesson .agenda-event-summary { text-decoration: none; }
+.agenda-lesson .agenda-event-name strong { color: var(--indigo); }
 .agenda-event-summary time b { font: 400 2rem/1.1 var(--display); }
 .agenda-event-summary time span { font-size: .8rem; }
 .agenda-event-name strong { display: block; font-size: 1.08rem; line-height: 1.5; }

@@ -665,9 +665,9 @@
     "hi": "अन्य नाम"
   },
   "find_ph": {
-    "nl": "Zoek een feest, bijvoorbeeld Diwali of Phagwa",
-    "en": "Find a festival, for example Diwali or Phagwa",
-    "hi": "पर्व खोजें, जैसे दिवाली या फगवा"
+    "nl": "Bijvoorbeeld Diwali of Hindilessen",
+    "en": "For example Diwali or Hindi classes",
+    "hi": "जैसे दिवाली या हिंदी कक्षाएँ"
   },
   "find_none": {
     "nl": "Niet gevonden in het jaarprogramma.",
@@ -675,9 +675,9 @@
     "hi": "वार्षिक कार्यक्रम में नहीं मिला।"
   },
   "find_label": {
-    "nl": "Zoek een feest",
-    "en": "Find a festival",
-    "hi": "पर्व खोजें"
+    "nl": "Zoek in het programma",
+    "en": "Search the programme",
+    "hi": "कार्यक्रम खोजें"
   },
   "ph": {
     "nl": "Placeholder",

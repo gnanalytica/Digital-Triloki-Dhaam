@@ -1,10 +1,13 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import heritage from '@/data/heritage.json';
 import knowledge from '@/data/knowledge.json';
 import { googleCalendarURL } from '@/lib/calendar';
 import { festivalsAt } from '@/lib/dates';
 import { festivalEventData, festivalOccurrences } from '@/lib/festival-events';
+import { annualProgramme, type ProgrammeEntry } from '@/lib/annual-programme';
+import { HINDI_SESSIONS_2027 } from '@/lib/hindi-sessions';
 import { flyerDetails } from '@/lib/flyer-details';
 import { day, daysBetween, startOf, tr, type T as Tx } from '@/lib/i18n';
 import { moonAt, moons } from '@/lib/moon';
@@ -100,14 +103,17 @@ export function Year({ lang, site, today, flyers = [] }: { lang: Lang; site: Sit
     .sort((a, b) => a.details!.date.localeCompare(b.details!.date));
   const featuredFlyer = datedFlyers.find(item => !next || item.details!.date <= next.date);
   const occurrences = festivalOccurrences(site.festivals);
-  const filtered = fests.filter(f => [f.name.nl, f.name.en ?? '', f.name.hi ?? '', ...(ALIASES[f.id] ?? [])].some(name => name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())));
-  const groups = new Map<string, FestivalNow[]>();
+  const programme = annualProgramme(fests, HINDI_SESSIONS_2027, site.courses.find(course => course.id === 'hindi'), site.year);
+  const filtered = programme.filter(entry => [entry.name.nl, entry.name.en ?? '', entry.name.hi ?? '',
+    ...(entry.kind === 'festival' ? ALIASES[entry.id] ?? [] : Object.values(entry.topic)),
+  ].some(name => name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())));
+  const groups = new Map<string, ProgrammeEntry[]>();
   for (const f of filtered) {
     const month = f.date.slice(0, 7);
     groups.set(month, [...(groups.get(month) ?? []), f]);
   }
   const months = [...groups];
-  const defaultMonth = (next ?? fests[fests.length - 1])?.date.slice(0, 7);
+  const defaultMonth = (programme.find(entry => entry.kind === 'festival' ? !entry.festival.past : entry.date >= today) ?? programme[programme.length - 1])?.date.slice(0, 7);
   const activeMonth = months.some(([month]) => month === selectedMonth) ? selectedMonth
     : months.some(([month]) => month === defaultMonth) ? defaultMonth : months[0]?.[0];
   const monthTabs = useRef<HTMLDivElement>(null);
@@ -181,7 +187,15 @@ export function Year({ lang, site, today, flyers = [] }: { lang: Lang; site: Sit
         {!months.length && <p role="status" className="agenda-empty">{T.t(query.trim() ? 'find_none' : 'agenda_empty')}</p>}
         {months.map(([month, events]) => <section key={month} className="agenda-month" id={`month-${month}`} role="tabpanel" aria-labelledby={`tab-${month}`} tabIndex={0} hidden={month !== activeMonth}>
           <h3 id={`month-title-${month}`}>{T.fmt(events[0].date, { month: 'long' })}</h3>
-          {events.map(festival => {
+          {events.map(entry => {
+            if (entry.kind === 'lesson') return <article id={`agenda-${entry.id}`} key={entry.id} className="agenda-event agenda-lesson">
+              <Link className="agenda-event-summary" href={`/${lang}/learning#hindi-schedule`}>
+                <time dateTime={entry.date}><b>{day(entry.date).getDate()}</b><span>{T.fmt(entry.date, { weekday: 'short' })}</span></time>
+                <span className="agenda-event-name"><strong>{T.L(entry.name)}</strong><small>{entry.time}</small><small>{T.t('hindi_schedule_link')}</small></span>
+                <span className="agenda-expand" aria-hidden="true">↗</span>
+              </Link>
+            </article>;
+            const festival = entry.festival;
             const isOpen = expanded === festival.id;
             const about = ABOUT.get(EXPLAIN[festival.id] ?? '');
             const flyer = flyers.find(file => flyerDetails(file)?.date === festival.date);
