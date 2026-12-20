@@ -35,6 +35,7 @@ const config: NextConfig = {
     return [
       // Dutch is the default language (content/temple.yml -> web.default_language).
       { source: '/', destination: '/nl', permanent: false },
+      { source: '/launch', destination: '/nl/launch', permanent: false },
       ...Object.entries(LEGACY).flatMap(([destination, slugs]) =>
         slugs.map((slug) => ({ source: `/${slug}`, destination, permanent: true })),
       ),
