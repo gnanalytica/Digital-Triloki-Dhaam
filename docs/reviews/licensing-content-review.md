@@ -1,5 +1,7 @@
 # Licensing and content review
 
+**Subsequent update:** the pandit has now confirmed the website organisation/contact, photo/video and PDF publication permissions, and content accuracy through WhatsApp replies supplied by Sandeep. See [the updated confirmation record](privacy-temple-confirmation.md). The findings below describe the original audit, not the current confirmation status. Supporting consent/licence documents were not independently inspected.
+
 Scope: current production source (commit e3fc442), public assets and downloadable PDFs, plus a live Learning Centre check. Read-only review of the public website: no forms submitted, no private Google Sheets or consent records accessed, no content removed or deployment made. The cancelled Om audio feature is absent.
 
 This review identifies evidence and clearance gaps; it does not certify every asset's ownership or establish that a copyright infringement occurred. Absence of a permission record in Git does not prove that the temple lacks permission. The temple must confirm records held elsewhere.
