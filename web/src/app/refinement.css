@@ -2009,7 +2009,7 @@ main .lesson-course .lesson-schedule { display: block; margin: 0; padding-top: 1
 }
 
 #verbinden > .wrap { container: platform-directory / inline-size; }
-#verbinden .social-directory { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 16px; }
+#verbinden .social-directory { grid-template-columns: repeat(10, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 16px; }
 .social-directory .social-channel { grid-column: span 2; display: block; }
 .social-directory .social-channel-link { height: 100%; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; align-items: start; gap: 14px; padding: 18px; }
 .social-directory .social-platform-icon { width: 30px; height: 30px; }
