@@ -93,12 +93,12 @@ weekly_service:
     - start: "15:00"
       end: "15:30"
       title:
-        nl: Aarti en Prasadh
-        en: Aarti and Prasadh
+        nl: Aarti en Prasad
+        en: Aarti and Prasad
       description:
-        nl: Eerbetuiging aan de goden met muziek, gevolgd door prasadh en panchamrit.
+        nl: Eerbetuiging aan de goden met muziek, gevolgd door prasad en panchamrit.
         en: >-
-          Homage to the deities accompanied by music, followed by prasadh and
+          Homage to the deities accompanied by music, followed by prasad and
           panchamrit (milk with five ingredients).
 
 # IMPORTANT: the mandir is NOT open outside the Sunday service and the dates in

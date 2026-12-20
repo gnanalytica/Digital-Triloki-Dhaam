@@ -78,9 +78,9 @@ export function Header({ lang }: { lang: Lang }) {
         </Link>
         <nav id="main-nav" className={`nav${menuOpen ? ' nav-open' : ''}`} aria-label={T.t('nav_main')}>
           {MAIN_NAV_ITEMS.map(([slug, label]) => <Link key={label} prefetch={true} onMouseEnter={() => router.prefetch(`/${lang}${slug ? `/${slug}` : ''}`)} onFocus={() => router.prefetch(`/${lang}${slug ? `/${slug}` : ''}`)} href={`/${lang}${slug ? `/${slug}` : ''}`} aria-current={active(slug) ? 'page' : undefined} onClick={(event) => { setMenuOpen(false); if (active(slug)) { event.preventDefault(); window.scrollTo({ top: 0, behavior: motion() }); } }}>{T.t(label)}<span className="nav-direction" aria-hidden="true">↗</span></Link>)}
-          <div className="mobile-languages"><span>{T.t('language_choose')}</span><div className="langs" role="group" aria-label="Taal / Language / भाषा">{LANGS.map(l => <Link key={l} href={`/${l}${rest}`} hrefLang={l} lang={l} aria-current={l === lang ? 'true' : undefined} onClick={() => setMenuOpen(false)}>{NAMES[l]}</Link>)}</div></div>
+
         </nav>
-        <div className="langs desktop-languages" role="group" aria-label="Taal / Language / भाषा">{LANGS.map(l => <Link key={l} href={`/${l}${rest}`} hrefLang={l} lang={l} aria-label={NAMES[l]} aria-current={l === lang ? 'true' : undefined}>{l === 'hi' ? NAMES[l] : l.toUpperCase()}</Link>)}</div>
+        <div className="langs desktop-languages" role="group" aria-label="Taal / Language / भाषा">{LANGS.map(l => <Link key={l} href={`/${l}`} hrefLang={l} lang={l} aria-label={NAMES[l]} aria-current={l === lang ? 'true' : undefined} onClick={() => setMenuOpen(false)}><span className="language-short">{l === 'hi' ? NAMES[l] : l.toUpperCase()}</span><span className="language-full">{NAMES[l]}</span></Link>)}</div>
         <Link className="header-donate" href={`/${lang}/donate`} onClick={() => setMenuOpen(false)} aria-current={active('donate') ? 'page' : undefined}>{T.t('nav_donate')}</Link>
         <button ref={menuButton} type="button" className="menu-toggle" aria-controls="main-nav" aria-expanded={menuOpen} onClick={() => setMenuOpen(value => !value)}><span className="menu-lines" aria-hidden="true"><span /><span /></span><span>{T.t(menuOpen ? 'menu_close' : 'menu_open')}</span></button>
       </div>

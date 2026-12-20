@@ -1955,3 +1955,14 @@ main .lesson-course .lesson-schedule { display: block; margin: 0; padding-top: 1
 .sample-curriculum { margin-block: 20px; padding: 18px; border: 1px solid #d8c7a6; border-radius: 8px; background: #fffdf6; }
 .sample-curriculum p { margin-top: 8px; color: var(--muted); font-size: .9rem; }
 @media (max-width: 760px) { .privacy-layout { grid-template-columns: minmax(0, 1fr); } .privacy-contact { order: -1; } }
+
+/* Languages stay visible without opening the mobile menu. Language changes start at Home. */
+.language-full { display: none; }
+@media (max-width: 1200px) {
+  .top.page-header .top-row { grid-template-areas: 'brand donate toggle' 'language language language' 'navigation navigation navigation'; }
+  .top.page-header .desktop-languages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; padding-top: 8px; margin-top: 8px; border-top: 1px solid #e4d7bd; }
+  .top.page-header .desktop-languages a { display: flex; justify-content: center; min-height: 44px; padding: 7px 4px; border: 1px solid transparent; border-radius: 6px; font-size: .88rem; line-height: 1.4; color: var(--indigo); }
+  .top.page-header .desktop-languages a[aria-current] { background: #f3ead8; border-color: #dac496; color: var(--maroon); text-decoration: none; }
+  .desktop-languages .language-short { display: none; }
+  .desktop-languages .language-full { display: inline; }
+}
