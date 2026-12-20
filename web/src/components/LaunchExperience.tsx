@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import type { Lang } from '@/lib/types';
 import { LAUNCH_SECONDS, launchSecondsRemaining } from '@/lib/launch';
@@ -41,7 +40,6 @@ const CONTROL = {
 export function LaunchExperience({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   const copy = COPY[lang];
   const control = CONTROL[lang];
-  const router = useRouter();
   const [phase, setPhase] = useState<'closed' | 'countdown' | 'opening' | 'open'>('closed');
   const [seconds, setSeconds] = useState(LAUNCH_SECONDS);
   const [deadline, setDeadline] = useState<number | null>(null);
@@ -111,8 +109,8 @@ export function LaunchExperience({ lang, children }: { lang: Lang; children: Rea
     const heading = document.querySelector<HTMLElement>('#main h1');
     heading?.setAttribute('tabindex', '-1');
     heading?.focus({ preventScroll: true });
-    router.replace(`/${lang}`, { scroll: false });
-  }, [phase, lang, router]);
+    window.location.replace(`/${lang}`);
+  }, [phase, lang]);
 
   async function send(action: string, extra: Record<string, unknown> = {}) {
     setBusy(true); setError('');
@@ -133,7 +131,7 @@ export function LaunchExperience({ lang, children }: { lang: Lang; children: Rea
 
   return <>
     <div inert={phase !== 'open'} aria-hidden={phase !== 'open'}>{children}</div>
-    {phase !== 'open' && <dialog open ref={dialog} className={`launch-ceremony launch-${phase}`} aria-modal="true" aria-labelledby="launch-title" aria-describedby="launch-intro" onCancel={event => event.preventDefault()}>
+    {phase !== 'open' && <dialog open ref={dialog} className={`launch-ceremony launch-phase-${phase}`} aria-modal="true" aria-labelledby="launch-title" aria-describedby="launch-intro" onCancel={event => event.preventDefault()}>
       <div className="launch-curtain launch-curtain-left" aria-hidden="true" />
       <div className="launch-curtain launch-curtain-right" aria-hidden="true" />
       <div className="launch-valance" aria-hidden="true"><svg viewBox="0 0 1200 130" preserveAspectRatio="none"><path d="M0 0H1200V52Q1125 145 1050 52Q975 145 900 52Q825 145 750 52Q675 145 600 52Q525 145 450 52Q375 145 300 52Q225 145 150 52Q75 145 0 52Z" fill="#500b19" stroke="#d5b66a" strokeWidth="3" /></svg></div>

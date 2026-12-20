@@ -51,10 +51,10 @@ body:has(.launch-ceremony[open]) { overflow: hidden; }
 .launch-test-note, .launch-confirm p { margin: 12px 0; color: #e7d2a4; font-size: .88rem; line-height: 1.6; }
 .launch-confirm { border-top: 1px solid #d5b66a80; margin-top: 16px; padding-top: 4px; }
 .launch-error { color: #ffe2bd; font-size: .9rem; margin-top: 12px; }
-.launch-opening .launch-card { opacity: 0; transform: scale(.96); pointer-events: none; }
-.launch-opening .launch-curtain-left { transform: translateX(-103%); }
-.launch-opening .launch-curtain-right { transform: translateX(103%); }
-.launch-opening .launch-valance { transform: translateY(-105%); }
+.launch-phase-opening .launch-card { opacity: 0; transform: scale(.96); pointer-events: none; }
+.launch-phase-opening .launch-curtain-left { transform: translateX(-103%); }
+.launch-phase-opening .launch-curtain-right { transform: translateX(103%); }
+.launch-phase-opening .launch-valance { transform: translateY(-105%); }
 @media (max-width: 600px), (max-height: 760px) {
   .launch-card { width: min(560px, calc(100% - 24px)); max-height: calc(100svh - 24px); padding: 18px; }
   .launch-languages { margin-bottom: 8px; }
@@ -68,6 +68,6 @@ body:has(.launch-ceremony[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .launch-curtain, .launch-valance, .launch-card { transition: opacity .15s ease; }
-  .launch-opening .launch-curtain, .launch-opening .launch-valance { opacity: 0; transform: none; }
-  .launch-opening .launch-card { transform: none; }
+  .launch-phase-opening .launch-curtain, .launch-phase-opening .launch-valance { opacity: 0; transform: none; }
+  .launch-phase-opening .launch-card { transform: none; }
 }
