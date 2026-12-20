@@ -1956,13 +1956,27 @@ main .lesson-course .lesson-schedule { display: block; margin: 0; padding-top: 1
 .sample-curriculum p { margin-top: 8px; color: var(--muted); font-size: .9rem; }
 @media (max-width: 760px) { .privacy-layout { grid-template-columns: minmax(0, 1fr); } .privacy-contact { order: -1; } }
 
-/* Languages stay visible without opening the mobile menu. Language changes start at Home. */
-.language-full { display: none; }
+/* One compact language disclosure, with native language names and a clear current choice. */
+.language-picker { grid-area: language; position: relative; }
+.top.page-header .language-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; margin: 0; padding: 8px 10px; border: 1px solid #d8c7a6; border-radius: 7px; color: var(--indigo); background: #fffdf6; font: 600 .85rem/1.3 var(--body); cursor: pointer; }
+.language-toggle svg { width: 20px; height: 20px; flex-shrink: 0; }
+.language-chevron { color: var(--muted); font-size: .85rem; }
+.language-options { position: absolute; top: calc(100% + 8px); right: 0; z-index: 40; min-width: 190px; padding: 6px; border: 1px solid #d8c7a6; border-radius: 10px; background: #fffdf8; box-shadow: 0 8px 24px #1a1c4e1f; }
+.language-options[hidden] { display: none; }
+.language-options a { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 46px; padding: 10px 12px; color: var(--indigo); text-decoration: none; border-radius: 5px; font-size: .95rem; }
+.language-options a[aria-current] { background: #f3ead8; color: var(--maroon); font-weight: 600; }
+.language-options a:hover { background: #f5f0e7; }
+.language-toggle:focus-visible, .language-options a:focus-visible { outline: 2px solid var(--maroon); outline-offset: 3px; }
 @media (max-width: 1200px) {
-  .top.page-header .top-row { grid-template-areas: 'brand donate toggle' 'language language language' 'navigation navigation navigation'; }
-  .top.page-header .desktop-languages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; padding-top: 8px; margin-top: 8px; border-top: 1px solid #e4d7bd; }
-  .top.page-header .desktop-languages a { display: flex; justify-content: center; min-height: 44px; padding: 7px 4px; border: 1px solid transparent; border-radius: 6px; font-size: .88rem; line-height: 1.4; color: var(--indigo); }
-  .top.page-header .desktop-languages a[aria-current] { background: #f3ead8; border-color: #dac496; color: var(--maroon); text-decoration: none; }
-  .desktop-languages .language-short { display: none; }
-  .desktop-languages .language-full { display: inline; }
+  .top.page-header { overflow: visible; }
+  .top.page-header .top-row { grid-template-columns: minmax(0, 1fr) auto auto auto; grid-template-areas: 'brand language donate toggle' 'navigation navigation navigation navigation'; column-gap: 8px; }
+}
+@media (max-width: 600px) {
+  .top.page-header .language-toggle { gap: 4px; padding-inline: 6px; font-size: .8rem; }
+  .language-toggle svg { width: 17px; height: 17px; }
+  .language-chevron { display: none; }
+  .top.page-header .top-row { column-gap: 5px; }
+}
+@media (max-width: 1200px) {
+  .language-options { right: auto; left: 50%; transform: translateX(-50%); }
 }

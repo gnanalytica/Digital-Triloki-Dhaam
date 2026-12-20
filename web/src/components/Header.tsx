@@ -12,9 +12,17 @@ const motion = (): ScrollBehavior => matchMedia('(prefers-reduced-motion: reduce
 export function Header({ lang }: { lang: Lang }) {
   const T = tr(lang), pathname = usePathname() ?? `/${lang}`, router = useRouter();
   const rest = pathname.replace(/^\/(nl|en|hi)(?=\/|$)/, '');
+  const [languageOpen, setLanguageOpen] = useState(false);
+  const languagePicker = useRef<HTMLDivElement>(null), languageButton = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false), [read, setRead] = useState(0), [far, setFar] = useState(false);
   const header = useRef<HTMLElement>(null), menuButton = useRef<HTMLButtonElement>(null);
-  useEffect(() => { setMenuOpen(false); }, [pathname]);
+  useEffect(() => { setMenuOpen(false); setLanguageOpen(false); }, [pathname]);
+  useEffect(() => {
+    if (!languageOpen) return;
+    const dismiss = (event: PointerEvent) => { if (event.target instanceof Node && !languagePicker.current?.contains(event.target)) setLanguageOpen(false); };
+    document.addEventListener('pointerdown', dismiss);
+    return () => document.removeEventListener('pointerdown', dismiss);
+  }, [languageOpen]);
   useEffect(() => {
     if (!header.current) return;
     const observer = new ResizeObserver(() => document.documentElement.style.setProperty('--header-height', `${header.current?.getBoundingClientRect().height ?? 80}px`));
@@ -80,9 +88,18 @@ export function Header({ lang }: { lang: Lang }) {
           {MAIN_NAV_ITEMS.map(([slug, label]) => <Link key={label} prefetch={true} onMouseEnter={() => router.prefetch(`/${lang}${slug ? `/${slug}` : ''}`)} onFocus={() => router.prefetch(`/${lang}${slug ? `/${slug}` : ''}`)} href={`/${lang}${slug ? `/${slug}` : ''}`} aria-current={active(slug) ? 'page' : undefined} onClick={(event) => { setMenuOpen(false); if (active(slug)) { event.preventDefault(); window.scrollTo({ top: 0, behavior: motion() }); } }}>{T.t(label)}<span className="nav-direction" aria-hidden="true">↗</span></Link>)}
 
         </nav>
-        <div className="langs desktop-languages" role="group" aria-label="Taal / Language / भाषा">{LANGS.map(l => <Link key={l} href={`/${l}`} hrefLang={l} lang={l} aria-label={NAMES[l]} aria-current={l === lang ? 'true' : undefined} onClick={() => setMenuOpen(false)}><span className="language-short">{l === 'hi' ? NAMES[l] : l.toUpperCase()}</span><span className="language-full">{NAMES[l]}</span></Link>)}</div>
+        <div className="language-picker" ref={languagePicker} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setLanguageOpen(false); }} onKeyDown={(event) => {
+          if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setLanguageOpen(false); languageButton.current?.focus(); }
+        }}>
+          <button ref={languageButton} className="language-toggle" type="button" aria-label={`${T.t('language_choose')}: ${NAMES[lang]}`} aria-expanded={languageOpen} aria-controls="language-options" onClick={() => { setLanguageOpen(value => !value); setMenuOpen(false); }}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" /></svg><span>{lang === 'hi' ? NAMES[lang] : lang.toUpperCase()}</span><span className="language-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div className="language-options" id="language-options" hidden={!languageOpen}>
+            {LANGS.map(l => <Link key={l} href={`/${l}`} hrefLang={l} lang={l} aria-current={l === lang ? 'true' : undefined} onClick={() => { setLanguageOpen(false); setMenuOpen(false); }}><span>{NAMES[l]}</span>{l === lang && <span aria-hidden="true">✓</span>}</Link>)}
+          </div>
+        </div>
         <Link className="header-donate" href={`/${lang}/donate`} onClick={() => setMenuOpen(false)} aria-current={active('donate') ? 'page' : undefined}>{T.t('nav_donate')}</Link>
-        <button ref={menuButton} type="button" className="menu-toggle" aria-controls="main-nav" aria-expanded={menuOpen} onClick={() => setMenuOpen(value => !value)}><span className="menu-lines" aria-hidden="true"><span /><span /></span><span>{T.t(menuOpen ? 'menu_close' : 'menu_open')}</span></button>
+        <button ref={menuButton} type="button" className="menu-toggle" aria-controls="main-nav" aria-expanded={menuOpen} onClick={() => { setLanguageOpen(false); setMenuOpen(value => !value); }}><span className="menu-lines" aria-hidden="true"><span /><span /></span><span>{T.t(menuOpen ? 'menu_close' : 'menu_open')}</span></button>
       </div>
     </header>
     <button className="to-top" type="button" hidden={!far} aria-label={T.t('to_top')} onClick={() => window.scrollTo({ top: 0, behavior: motion() })} />
