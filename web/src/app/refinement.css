@@ -724,10 +724,23 @@ html.flow .hero-ornament .rangoli { rotate: calc((var(--m, 0) - .3) * 35deg); op
   .home-flow .year { grid-template-columns: 1fr; }
 }
 
-.lesson-article { margin-top: 16px; }
+.blog-card { min-width: 0; }
+.lesson-article { margin-top: 16px; width: 100%; min-width: 0; }
 .lesson-article > summary { cursor: pointer; color: var(--maroon); font-weight: 600; padding-block: 8px; }
 .blog-card:has(.lesson-article[open]) { grid-column: 1 / -1; }
-.lesson-article .blog-content { padding-top: 24px; max-width: 75ch; }
+.lesson-article .blog-content { width: 100%; min-width: 0; padding-top: 24px; max-width: 75ch; }
+.blog-content .scroll { width: 100%; min-width: 0; max-width: 100%; overscroll-behavior-x: contain; }
+.blog-content .grid > * { min-width: 0; }
+@media (max-width: 600px) {
+  .blog-card { padding: 18px; }
+  .lesson-article .blog-content { padding: 18px 14px; }
+  .blog-content .tile, .blog-content .blog-lesson, .blog-content .gita-card,
+  .blog-content .deity-card, .blog-content .mantra-card, .blog-content .poem-box { padding: 14px; }
+  .blog-content .quote, .blog-content .quote-box, .blog-content .highlight,
+  .blog-content .attention-box, .blog-content .learning-box { padding: 14px; }
+  .blog-content h2 { margin-top: 28px; font-size: 1.5rem; }
+  .blog-content h3 { font-size: 1.2rem; }
+}
 .home-flow #kennis { margin-block: 0; }
 
 /* A single prominent donation action stays available in the header. */

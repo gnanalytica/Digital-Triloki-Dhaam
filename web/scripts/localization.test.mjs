@@ -30,7 +30,8 @@ test('language dictionaries preserve substitution tokens and protected programme
       assert.deepEqual(tokens(translated), tokens(english), `${lang}: tokens in ${key}`);
     }
   }
-  for (const lang of ['nl', 'en', 'hi']) assert.equal(tr(lang).t('sangam_title'), 'Sangam');
+  for (const lang of ['nl', 'en']) assert.equal(tr(lang).t('sangam_title'), 'Sangam');
+  assert.equal(tr('hi').t('sangam_title'), 'संगम');
   for (const lang of ['nl', 'hi']) assert.equal(tr(lang).t('moon_names').split('|').length, 8);
 });
 test('known gallery and document labels are localized without changing unknown filenames', () => {
