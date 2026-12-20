@@ -291,7 +291,7 @@
   },
   "join_translate_p": {
     "nl": "Deze website is beschikbaar in het Nederlands, Engels en Hindi. Help mee om de vertalingen te verbeteren en na te kijken.",
-    "en": "This site is in Dutch, English and Hindi. Translations are made and checked by the community.",
+    "en": "This website is available in Dutch, English and Hindi. Help us improve and review the translations.",
     "hi": "यह वेबसाइट डच, अंग्रेज़ी और हिंदी में उपलब्ध है। अनुवादों को बेहतर बनाने और जाँचने में सहयोग करें।"
   },
   "join_fix_h": {
@@ -395,9 +395,9 @@
     "hi": "भेज दिया गया। इस मॉकअप में वास्तव में कुछ नहीं भेजा जाता।"
   },
   "f_private": {
-    "nl": "Alleen de pandit leest dit bericht.",
-    "en": "Only the pandit reads this message.",
-    "hi": "यह संदेश केवल पंडित जी पढ़ते हैं।"
+    "nl": "Uw bericht wordt vertrouwelijk behandeld. De pandit en de hoofdontwikkelaar van de website hebben toegang tot formulierinzendingen.",
+    "en": "Your message is treated confidentially. The pandit and the core website developer can access form submissions.",
+    "hi": "आपका संदेश गोपनीय रखा जाता है। फ़ॉर्म से भेजी गई जानकारी पंडित जी और वेबसाइट के मुख्य डेवलपर देख सकते हैं।"
   },
   "c_ask": {
     "nl": "Namaste. Hoe kunnen wij u helpen?",

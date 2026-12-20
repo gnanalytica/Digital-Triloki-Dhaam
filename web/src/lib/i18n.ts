@@ -161,7 +161,7 @@ const EXTRA: Record<string, Tr> = {
   video_open: { nl: 'Bekijk deze video op YouTube', en: 'Watch this video on YouTube', hi: 'यह वीडियो YouTube पर देखें' },
   student_videos: { nl: 'Leren in beeld', en: 'Learning in action', hi: 'सीखने की झलकियाँ' },
   sangam_error: { nl: 'De afspeellijst kon niet worden geladen. Open deze op YouTube.', en: 'The playlist could not be loaded. Open it on YouTube.', hi: 'प्लेलिस्ट लोड नहीं हुई। इसे YouTube पर खोलें।' },
-  photos_gallery: { nl: 'Fotogalerij', en: 'Photos Gallery', hi: "फ़ोटो गैलरी" },
+  photos_gallery: { nl: 'Fotogalerij', en: 'Photo Gallery', hi: "फ़ोटो गैलरी" },
   photo_previous: { nl: 'Vorige foto', en: 'Previous photo', hi: "पिछली फ़ोटो" },
   photo_next: { nl: 'Volgende foto', en: 'Next photo', hi: "अगली फ़ोटो" },
   photo_pause: { nl: 'Pauzeer diavoorstelling', en: 'Pause slideshow', hi: 'स्लाइड शो रोकें' },
@@ -270,9 +270,9 @@ const EXTRA: Record<string, Tr> = {
   don_pick: { nl: 'Kies een bedrag', en: 'Choose an amount', hi: 'राशि चुनें' },
   don_other: { nl: 'Ander bedrag', en: 'Other amount', hi: 'अन्य राशि' },
   don_give: { nl: 'Geef € {amount}', en: 'Give € {amount}', hi: '€ {amount} दान करें' },
-  don_how: { nl: 'Maak € {amount} over naar het IBAN hierboven, met omschrijving “Donatie”. Online betalen volgt binnenkort.', en: 'Transfer € {amount} to the IBAN above, with the reference “Donatie”. Paying online will follow soon.', hi: 'ऊपर दिए IBAN पर € {amount} भेजें, विवरण में “Donatie” लिखें। ऑनलाइन भुगतान शीघ्र आएगा।' },
+  don_how: { nl: 'Maak € {amount} over naar het IBAN hierboven, met omschrijving “Donatie”.', en: 'Transfer € {amount} to the IBAN above, with the payment reference “Donatie” (donation).', hi: 'ऊपर दिए IBAN पर € {amount} भेजें, भुगतान विवरण में “Donatie” (दान) लिखें।' },
   home_more: { nl: 'Verder op de site', en: 'More on this site', hi: 'साइट पर और' },
-  all_festivals: { nl: 'Het hele jaarprogramma', en: 'The whole year', hi: 'पूरा वार्षिक कार्यक्रम' },
+  all_festivals: { nl: 'Het hele jaarprogramma', en: 'View the annual programme', hi: 'पूरा वार्षिक कार्यक्रम' },
 };
 const S = { ...(strings as Record<string, Tr>), ...EXTRA };
 
