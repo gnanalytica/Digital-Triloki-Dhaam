@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { LESSON_BLOGS } from '@/lib/lesson-blogs';
-import { HINDI_SESSIONS_2027, hindiCurriculumFor, isSampleCurriculum } from '@/lib/hindi-sessions';
+import { HINDI_SESSIONS_2027, hindiCurriculumFor } from '@/lib/hindi-sessions';
 import { tr } from '@/lib/i18n';
 import type { Lang, Site, Tr } from '@/lib/types';
 import type { WebsiteFiles } from '@/lib/website-files';
@@ -22,7 +22,6 @@ export function Lessons({ lang, site, files, articles, today, compact = false }:
   const T = tr(lang);
   const { open } = useSignup();
   const schedule = useRef<HTMLDetailsElement>(null);
-  const sampleCurriculum = files['hindi-curriculum'].find(isSampleCurriculum);
   const courses = compact ? site.courses.filter((course) => course.id === 'hindi' || course.id === 'hindu-basics') : site.courses;
   const nextHindi = HINDI_SESSIONS_2027.find((session) => session.date >= today);
 
@@ -62,7 +61,6 @@ export function Lessons({ lang, site, files, articles, today, compact = false }:
         <details ref={schedule} className="hindi-schedule" id="hindi-schedule">
           <summary><h3>{T.t('hindi_schedule_h')}</h3></summary>
           <p>{T.t('hindi_schedule_note')}</p>
-          {sampleCurriculum && <div className="sample-curriculum"><a href={sampleCurriculum.href} target="_blank" rel="noopener noreferrer">{T.t('hindi_sample_open')}</a><p>{T.t('hindi_sample_note')}</p></div>}
           <table>
             <thead><tr><th scope="col">{T.t('schedule_date')}</th><th scope="col">{T.t('hindi_topic')}</th></tr></thead>
             <tbody>{HINDI_SESSIONS_2027.map((session) => {

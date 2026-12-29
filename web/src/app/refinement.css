@@ -1974,8 +1974,6 @@ main .lesson-course .lesson-schedule { display: block; margin: 0; padding-top: 1
 .form-privacy a { color: var(--maroon); text-underline-offset: 3px; }
 .footer-privacy { margin-block: 24px; }
 .people-dated { max-width: 70ch; color: var(--muted); font-size: .9rem; line-height: 1.7; margin-block: 16px 28px; }
-.sample-curriculum { margin-block: 20px; padding: 18px; border: 1px solid #d8c7a6; border-radius: 8px; background: #fffdf6; }
-.sample-curriculum p { margin-top: 8px; color: var(--muted); font-size: .9rem; }
 @media (max-width: 760px) { .privacy-layout { grid-template-columns: minmax(0, 1fr); } .privacy-contact { order: -1; } }
 
 /* One compact language disclosure, with native language names and a clear current choice. */
