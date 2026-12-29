@@ -80,10 +80,11 @@ The collapsible Hindi schedule is in Lessons and courses; its 2027 dates and pro
 `src/lib/hindi-sessions.ts`. The topics adapt the original
 eight-week sample to 11 sessions and need the teacher's confirmation. The original PDF is still a sample with
 its own weekly timetable, not the 2027 schedule; the OneDrive sync can replace it.
-Each date links to `hindi-curriculum/Hindi_Lesson_YYYY-MM-DD.pdf`. These files initially contain copies of the
-sample and are labelled accordingly until replaced. Keep each filename exactly the same when uploading its
-real lesson PDF. When OneDrive sync is enabled, put the files in the matching OneDrive folder as well: otherwise
-the next sync removes them from the website. A missing file is shown as unavailable rather than a broken link.
+Each date links to its matching `hindi-curriculum/Hindi_Lesson_YYYY-MM-DD.pdf` when present. The bundled files
+are identical copies of the sample, not date-specific lesson materials. A notice identifies the sample content.
+Keep each filename exactly the same when uploading its real lesson PDF. When OneDrive sync is
+enabled, put the files in the matching OneDrive folder as well: otherwise the next sync removes them from the website.
+A missing file is shown as unavailable rather than a broken link.
 
 The altar photo and the transparent logo are `public/assets/altar.jpg` and `public/assets/logo.png`. The altar
 markers and descriptions are in `src/data/extras.json`, in the left-to-right order supplied for the photograph;

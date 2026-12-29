@@ -68,12 +68,13 @@ export function Lessons({ lang, site, files, articles, today, compact = false }:
             <tbody>{HINDI_SESSIONS_2027.map((session) => {
               const date = T.fmt(session.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
               const curriculum = hindiCurriculumFor(session.date, files['hindi-curriculum']);
+              const curriculumLabel = T.t('hindi_curriculum_open');
               return <tr key={session.date}>
                 <td><time dateTime={session.date}>{date}</time></td>
                 <td>{T.L(session.topic)}<br />
-                  {curriculum && !isSampleCurriculum(curriculum) ? <>
-                    <a href={curriculum.href} target="_blank" rel="noopener noreferrer" aria-label={`${T.t('hindi_curriculum_open')}: ${date}`}>{T.t('hindi_curriculum_open')}</a>
-                  </> : <span className="muted">{T.t('hindi_curriculum_unavailable')}</span>}
+                  {curriculum
+                    ? <a href={curriculum.href} target="_blank" rel="noopener noreferrer" aria-label={`${curriculumLabel}: ${date}`}>{curriculumLabel}</a>
+                    : <span className="muted">{T.t('hindi_curriculum_unavailable')}</span>}
                 </td>
               </tr>;
             })}</tbody>
