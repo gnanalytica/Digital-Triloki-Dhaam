@@ -7,17 +7,22 @@ export type ProgrammeEntry =
 
 const PLACEHOLDER_FLYER = '/assets/flyer-details-pending.svg';
 
-function programmeMediaName(entry: ProgrammeEntry): string {
+function programmeMediaName(entry: { id: string; date: string }): string {
   return entry.id.endsWith(`-${entry.date}`) ? entry.id : `${entry.id}-${entry.date}`;
 }
 
-export function programmeFlyer(entry: ProgrammeEntry, flyers: WebsiteFile[]): { href: string; placeholder: boolean } {
+/** The flyer named `<event-id>-<YYYY-MM-DD>` for this event, if one has been uploaded. */
+export function matchingFlyer(entry: { id: string; date: string }, flyers: WebsiteFile[]): WebsiteFile | undefined {
   const title = programmeMediaName(entry);
   const matches = flyers.filter(file => file.title === title);
-  const file = matches.find(item => item.href.toLowerCase().endsWith('.jpg')) ?? matches[0];
-  return file
-    ? { href: file.contentHash ? `${file.href}?v=${file.contentHash}` : file.href, placeholder: false }
-    : { href: PLACEHOLDER_FLYER, placeholder: true };
+  return matches.find(item => item.href.toLowerCase().endsWith('.jpg')) ?? matches[0];
+}
+
+export const flyerHref = (file: WebsiteFile) => file.contentHash ? `${file.href}?v=${file.contentHash}` : file.href;
+
+export function programmeFlyer(entry: ProgrammeEntry, flyers: WebsiteFile[]): { href: string; placeholder: boolean } {
+  const file = matchingFlyer(entry, flyers);
+  return file ? { href: flyerHref(file), placeholder: false } : { href: PLACEHOLDER_FLYER, placeholder: true };
 }
 
 export function programmePhotos(entry: ProgrammeEntry, gallery: WebsiteFile[]): WebsiteFile[] {
