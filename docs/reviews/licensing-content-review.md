@@ -36,7 +36,7 @@ Action: record author, source, permission/licence, attribution and permitted reu
 3. **Two similarly labelled resources:** `Cursus Hindoe basics.pdf` and `Cursus Hindoe-basics.pdf` both appear as “Hindu Basics — course materials”. They are different files (different hashes), so do not simply deduplicate/delete them. Add edition/year labels after confirming which is current.
 4. **Ageing facts:** “nine years old”, “for 24 years” and “around 25 years ago” will drift. Prefer a confirmed start year or a dated biography. Confirm education credentials and roles with the profile owners; supplied wording alone is not independent credential verification.
 5. **Current schedule gap:** live Hindu Basics text still says “Dates for 2026/2027 to follow.” Confirm/update the forthcoming dates. Do not manufacture a schedule.
-6. **AI-assisted visual accuracy:** `web/public/assets/murtis/provenance.json` explicitly says cutouts are reconstructed edits, not exact masks, and that faces/ornaments may differ. The original panorama is preserved. Request pandit review of each cutout; use exact photo masks or actual individual photographs where devotional accuracy matters. The metadata still describes them as local-preview material although they are now live.
+6. **Portrait accuracy:** The former AI-reconstructed cutouts have been replaced with supplied individual photographs. Their backgrounds have been approximately removed; existing cropping remains and the panorama is unchanged. Request pandit review of each portrait and its identification, and confirm the photographic rights. See `web/public/assets/murtis/provenance.json` for the initial source and processing notes.
 
 ## Priority 4: media provenance and unlinked public assets
 

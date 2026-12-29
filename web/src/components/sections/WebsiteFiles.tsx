@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { mediaLabel } from '@/lib/media-labels';
+import { galleryPhotoLabel, mediaLabel } from '@/lib/media-labels';
 import { uniqueResources } from '@/lib/resource-files';
 import { tr } from '@/lib/i18n';
 import { flyerDetails } from '@/lib/flyer-details';
@@ -17,7 +17,7 @@ export function PhotoGallery({ files, lang }: { files: WebsiteFile[]; lang: Lang
   const touch = useRef<{ x: number; y: number } | null>(null);
   const thumbnails = useRef<HTMLDivElement>(null);
   const file = files[index];
-  const caption = (item: WebsiteFile) => mediaLabel(item.title, lang);
+  const caption = (item: WebsiteFile) => galleryPhotoLabel(item.title, lang);
   function move(direction: -1 | 1) {
     setPlaying(false);
     setIndex((n) => (n + direction + files.length) % files.length);

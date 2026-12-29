@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-labelledby="title">
+  <title id="title">Details will be available soon</title>
+  <rect width="800" height="1000" fill="#fffdf6"/>
+  <rect x="28" y="28" width="744" height="944" rx="12" fill="none" stroke="#c4963b" stroke-width="4"/>
+  <circle cx="400" cy="330" r="88" fill="#f3e4be"/>
+  <path d="M400 271c-10 34-34 47-34 76a34 34 0 0 0 68 0c0-29-24-42-34-76z" fill="#c4963b"/>
+  <path d="M346 361h108c-5 30-24 45-54 45s-49-15-54-45z" fill="#823a26"/>
+  <text x="400" y="520" text-anchor="middle" fill="#823a26" font-family="Georgia, serif" font-size="40">Details will be</text>
+  <text x="400" y="578" text-anchor="middle" fill="#823a26" font-family="Georgia, serif" font-size="40">available soon</text>
+  <path d="M285 635h230" stroke="#c4963b" stroke-width="3"/>
+  <text x="400" y="695" text-anchor="middle" fill="#28274b" font-family="Arial, sans-serif" font-size="23" letter-spacing="2">MANDIR TRILOKI DHAAM</text>
+</svg>

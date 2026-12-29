@@ -1604,6 +1604,9 @@ button.market-product-image:focus-visible { outline: 3px solid var(--maroon); ou
 .agenda-actions .btn { font-size: .9rem; padding: 10px 14px; }
 .agenda-actions a, .agenda-year-download, .festival-panchang a { display: inline-flex; align-items: center; min-height: 44px; color: var(--maroon); text-underline-offset: 4px; }
 .agenda-flyer { min-height: 44px; padding: 6px 0; background: none; border: none; color: var(--maroon); font: inherit; text-decoration: underline; cursor: pointer; }
+.agenda-flyer-preview { display: grid; justify-items: start; gap: 8px; text-align: start; }
+.agenda-flyer-preview img { width: min(200px, 100%); height: auto; }
+.agenda-media-actions { display: flex; flex-wrap: wrap; gap: 16px; }
 .festival-ring-panel { position: sticky; top: calc(var(--header-height, 90px) + 24px); padding: 24px; background: #fffdf680; border: 1px solid #d8c7a6; border-radius: 10px; }
 .festival-ring-panel > h3 { color: var(--indigo); font-size: 1.3rem; }
 .festival-ring-panel > p { font-size: .9rem; margin-top: 10px; color: var(--muted); }
@@ -1621,6 +1624,10 @@ button.market-product-image:focus-visible { outline: 3px solid var(--maroon); ou
 .festival-flyer-dialog figure { margin: 0; }
 .festival-flyer-dialog img { display: block; width: 100%; height: auto; object-fit: contain; }
 .festival-flyer-dialog figcaption { margin-top: 12px; text-align: center; }
+.festival-gallery-dialog { width: min(940px, calc(100vw - 24px)); max-height: 94dvh; padding: 20px; border: 1px solid #d8c7a6; border-radius: 12px; background: #fffdf6; color: var(--ink); overflow: auto; }
+.festival-gallery-dialog::backdrop { background: #14163fe6; }
+.festival-gallery-dialog form { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+.festival-gallery-dialog > p { margin: 8px 0 20px; }
 .festival-page button:focus-visible, .festival-page a:focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; }
 @media (prefers-reduced-motion: no-preference) {
   .agenda-event-detail:not([hidden]) { animation: agenda-reveal 220ms ease-out both; }
