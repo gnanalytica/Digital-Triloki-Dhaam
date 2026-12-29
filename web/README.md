@@ -49,7 +49,8 @@ The annual programme groups the existing festival occurrences by month. All occu
 HTML and confirmed events retain their JSON-LD markup; indexing and search-result display are decided by search
 engines. The mobile navigation is opened with the Menu button.
 Programme entries automatically use a flyer from `website/flyers/`, or the shared "Details will be available soon"
-image when no matching flyer is found. Name a festival flyer `<event-id>-<YYYY-MM-DD>.jpg` (or `.jpeg`), using
+image when no matching flyer is found. The home page's "Upcoming" section shows only the next calendar event and
+embeds that event's matching flyer, if one exists. Name a festival flyer `<event-id>-<YYYY-MM-DD>.jpg` (or `.jpeg`), using
 the festival's ID and start date from `content/festivals-2027.yml`; for example,
 `new-year-hawan-2027-01-01.jpg` or `maha-shivratri-2027-03-06.jpg`. For a Hindi lesson, use
 `hindi-<YYYY-MM-DD>.jpg`, with its session date. Names are case-sensitive; use only one flyer per entry.

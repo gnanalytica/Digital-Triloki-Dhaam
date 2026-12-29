@@ -97,11 +97,8 @@ const EXTRA: Record<string, Tr> = {
   more_between_visits: { nl: 'Blijf ook tussen uw bezoeken door verbonden met de mandir, met live diensten en berichten.', en: 'Stay connected between visits with live services and updates from the mandir.', hi: 'मंदिर की लाइव पूजा और सूचनाओं से अपनी यात्राओं के बीच भी जुड़े रहें।' },
   upcoming_home_h: { nl: 'Komende activiteiten', en: 'Upcoming events', hi: 'आगामी कार्यक्रम' },
   upcoming_feature: { nl: 'Binnenkort', en: 'Upcoming event', hi: 'आगामी कार्यक्रम' },
-  upcoming_recent: { nl: 'Onlangs in de mandir', en: 'Recently at the mandir', hi: 'मंदिर में हाल ही में' },
-  upcoming_announcement: { nl: 'Aankondiging', en: 'Announcement', hi: 'सूचना' },
   upcoming_next: { nl: 'Volgende hoogtijdagen', en: 'Next celebrations', hi: 'आने वाले पर्व' },
   upcoming_programme: { nl: 'Bekijk het programma', en: 'See the programme', hi: 'कार्यक्रम देखें' },
-  upcoming_other: { nl: 'Meer aankondigingen', en: 'More announcements', hi: 'अन्य सूचनाएँ' },
   altar_overview_title: { nl: 'Binnen in onze mandir', en: 'Inside our mandir', hi: 'हमारे मंदिर के भीतर' },
   altar_overview_description: { nl: 'Alle murti’s samen op het altaar van Mandir Triloki Dhaam. Gebruik de pijlen om ze één voor één te leren kennen.', en: 'All the murtis together at Mandir Triloki Dhaam. Select a highlighted murti or a portrait below to learn more.', hi: 'मंदिर त्रिलोकी धाम की वेदी पर सभी मूर्तियाँ एक साथ। तीरों की सहायता से हर मूर्ति के बारे में जानें।' },
 
