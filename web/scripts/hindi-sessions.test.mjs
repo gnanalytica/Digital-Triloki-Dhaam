@@ -25,3 +25,19 @@ test('lesson curricula match the exact date and identify unreplaced samples', ()
   assert.equal(isSampleCurriculum(sample), true);
   assert.equal(isSampleCurriculum({ ...sample, contentHash: 'replaced' }), false);
 });
+
+test('each available curriculum gets its date-specific link', () => {
+  const files = HINDI_SESSIONS_2027.map(({ date }) => ({
+    title: `Hindi_Lesson_${date}`,
+    href: hindiCurriculumHref(date),
+    contentHash: 'fd14f51471fa77256fcd1efbe1997201f7208d8a568b9aab49670c8f19b5d7cc',
+  }));
+  for (const { date } of HINDI_SESSIONS_2027) {
+    assert.equal(hindiCurriculumFor(date, files)?.href, hindiCurriculumHref(date));
+  }
+
+  const date = '2027-01-10';
+  const replacement = { title: `Hindi_Lesson_${date}`, href: hindiCurriculumHref(date), contentHash: 'replaced' };
+  assert.equal(hindiCurriculumFor(date, [replacement]), replacement);
+  assert.equal(hindiCurriculumFor('2027-02-14', [replacement]), undefined);
+});
