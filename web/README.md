@@ -81,7 +81,7 @@ The collapsible Hindi schedule is in Lessons and courses; its 2027 dates and pro
 eight-week sample to 11 sessions and need the teacher's confirmation. The original PDF is still a sample with
 its own weekly timetable, not the 2027 schedule; the OneDrive sync can replace it.
 Each date links to its matching `hindi-curriculum/Hindi_Lesson_YYYY-MM-DD.pdf` when present. The bundled files
-are identical copies of the sample, not date-specific lesson materials. A notice identifies the sample content.
+are identical copies of the sample, not date-specific lesson materials.
 Keep each filename exactly the same when uploading its real lesson PDF. When OneDrive sync is
 enabled, put the files in the matching OneDrive folder as well: otherwise the next sync removes them from the website.
 A missing file is shown as unavailable rather than a broken link.
