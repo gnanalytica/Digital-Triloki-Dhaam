@@ -194,7 +194,6 @@ export function Year({ lang, site, today, flyers = [], gallery = [] }: { lang: L
         {months.map(([month, events]) => <section key={month} className="agenda-month" id={`month-${month}`} role="tabpanel" aria-labelledby={`tab-${month}`} tabIndex={0} hidden={month !== activeMonth}>
           <h3 id={`month-title-${month}`}>{T.fmt(events[0].date, { month: 'long' })}</h3>
           {events.map(entry => {
-            const flyer = programmeFlyer(entry, flyers);
             const photos = programmePhotos(entry, gallery);
             if (entry.kind === 'lesson') return <article id={`agenda-${entry.id}`} key={entry.id} className="agenda-event agenda-lesson">
               <Link className="agenda-event-summary" href={`/${lang}/learning#hindi-schedule`}>
@@ -202,11 +201,11 @@ export function Year({ lang, site, today, flyers = [], gallery = [] }: { lang: L
                 <span className="agenda-event-name"><strong>{T.L(entry.name)}</strong><small>{entry.time}</small><small>{T.t('hindi_schedule_link')}</small></span>
                 <span className="agenda-expand" aria-hidden="true">↗</span>
               </Link>
-              <div className="agenda-event-detail agenda-media-actions">
-                <button className="agenda-flyer" type="button" onClick={() => showFlyer(flyer.href, T.L(entry.name), flyer.placeholder)}>{T.t('flyer_open')} ↗</button>
-                {photos.length > 0 && <button className="agenda-flyer" type="button" onClick={() => showGallery(entry, photos)}>{T.t('event_gallery_open')} ↗</button>}
-              </div>
+              {photos.length > 0 && <div className="agenda-event-detail agenda-media-actions">
+                <button className="agenda-flyer" type="button" onClick={() => showGallery(entry, photos)}>{T.t('event_gallery_open')} ↗</button>
+              </div>}
             </article>;
+            const flyer = programmeFlyer(entry, flyers);
             const festival = entry.festival;
             const isOpen = expanded === festival.id;
             const about = ABOUT.get(EXPLAIN[festival.id] ?? '');
