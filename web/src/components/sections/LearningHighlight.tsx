@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { tr } from '@/lib/i18n';
 import { HINDI_SESSIONS_2027 } from '@/lib/hindi-sessions';
+import { galleryPhotoLabel } from '@/lib/media-labels';
 import type { Lang, Site } from '@/lib/types';
 import type { WebsiteFiles } from '@/lib/website-files';
 import { InlineSignup, useSignup } from '../Signup';
@@ -19,7 +20,7 @@ export function LearningHighlight({ lang, site, today, files }: { lang: Lang; si
         <div className="learning-discover">
           <Link className="learning-feature" href={`/${lang}/learning`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {photo && <img src={photo.href} alt={photo.title.replace(/_/g, ' ')} width={900} height={600} loading="lazy" />}
+            {photo && <img src={photo.href} alt={galleryPhotoLabel(photo.title, lang)} width={900} height={600} loading="lazy" />}
             <span className="learning-feature-caption"><span>{T.t('learning_cta')}</span><span aria-hidden="true">↗</span></span>
           </Link>
           <nav className="learning-resource-links" aria-label={T.t('learning_title')}>

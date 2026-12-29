@@ -6,7 +6,7 @@ import knowledge from '@/data/knowledge.json';
 import { googleCalendarURL } from '@/lib/calendar';
 import { festivalsAt } from '@/lib/dates';
 import { festivalEventData, festivalOccurrences } from '@/lib/festival-events';
-import { annualProgramme, type ProgrammeEntry } from '@/lib/annual-programme';
+import { annualProgramme, programmeFlyer, programmePhotos, type ProgrammeEntry } from '@/lib/annual-programme';
 import { HINDI_SESSIONS_2027 } from '@/lib/hindi-sessions';
 import { flyerDetails } from '@/lib/flyer-details';
 import { day, daysBetween, startOf, tr, type T as Tx } from '@/lib/i18n';
@@ -17,6 +17,7 @@ import { G } from '../Gloss';
 import { Panchang } from '../Panchang';
 import { InlineSignup, useSignup } from '../Signup';
 import { LampRow } from './Lamps';
+import { PhotoGallery } from './WebsiteFiles';
 import type { WebsiteFile } from '@/lib/website-files';
 
 const ALIASES = heritage.aliases as Record<string, string[]>;
@@ -85,7 +86,7 @@ function Ring({ year, fests, next, chosen, now, T, onPick }: { year: number; fes
   );
 }
 
-export function Year({ lang, site, today, flyers = [] }: { lang: Lang; site: Site; today: string; flyers?: WebsiteFile[] }) {
+export function Year({ lang, site, today, flyers = [], gallery = [] }: { lang: Lang; site: Site; today: string; flyers?: WebsiteFile[]; gallery?: WebsiteFile[] }) {
   const { open } = useSignup();
   const T = tr(lang), now = useNow(today);
   const fests = festivalsAt(site.festivals, now);
@@ -95,7 +96,9 @@ export function Year({ lang, site, today, flyers = [] }: { lang: Lang; site: Sit
   const [query, setQuery] = useState('');
   const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const [poster, setPoster] = useState<{ href: string; title: string } | null>(null);
+  const [poster, setPoster] = useState<{ href: string; title: string; alt: string } | null>(null);
+  const galleryDialog = useRef<HTMLDialogElement>(null);
+  const [eventGallery, setEventGallery] = useState<{ title: string; date: string; photos: WebsiteFile[] } | null>(null);
   const chosen = fests.find(f => f.id === picked) ?? next ?? fests[fests.length - 1];
   const moon = moonAt(now);
   const datedFlyers = flyers.map(file => ({ file, details: flyerDetails(file) }))
@@ -142,8 +145,11 @@ export function Year({ lang, site, today, flyers = [] }: { lang: Lang; site: Sit
     // Initial bookmarks and explicit festival events, not clock updates, change selection.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [site.festivals]);
-  function showFlyer(file: WebsiteFile, title: string) {
-    setPoster({ href: file.href, title }); dialog.current?.showModal();
+  function showFlyer(href: string, title: string, placeholder = false) {
+    setPoster({ href, title, alt: placeholder ? T.t('flyer_coming_soon') : title }); dialog.current?.showModal();
+  }
+  function showGallery(entry: ProgrammeEntry, photos: WebsiteFile[]) {
+    setEventGallery({ title: T.L(entry.name), date: entry.date, photos }); galleryDialog.current?.showModal();
   }
   const actions = (festival: FestivalNow) => !festival.past && !festival.pending && <div className="agenda-actions">
     <a target="_blank" rel="noopener noreferrer" href={googleCalendarURL(festival, site, T)}>{T.t('gcal')} <span aria-hidden="true">↗</span></a>
@@ -153,7 +159,7 @@ export function Year({ lang, site, today, flyers = [] }: { lang: Lang; site: Sit
   return <section className="band band-year festival-page" id="jaar"><div className="wrap">
     <header className="festival-page-heading"><h2>{T.t('year_h')}</h2><p>{T.t('agenda_intro')}</p><a className="panchang-shortcut" href="#panchang">{T.t('panchang_h')} <span aria-hidden="true">↓</span></a></header>
     {(featuredFlyer || next) && <article className={'festival-featured' + (!featuredFlyer ? ' festival-featured-date' : '')}>
-      {featuredFlyer ? <button className="festival-poster" type="button" aria-label={`${T.t('flyer_open')}: ${T.L(featuredFlyer.details!.title)}`} onClick={() => showFlyer(featuredFlyer.file, T.L(featuredFlyer.details!.title))}>
+      {featuredFlyer ? <button className="festival-poster" type="button" aria-label={`${T.t('flyer_open')}: ${T.L(featuredFlyer.details!.title)}`} onClick={() => showFlyer(featuredFlyer.file.href, T.L(featuredFlyer.details!.title))}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={featuredFlyer.file.href} alt={T.L(featuredFlyer.details!.title)} />
         <span>{T.t('photo_enlarge')} <span aria-hidden="true">↗</span></span>
@@ -188,17 +194,22 @@ export function Year({ lang, site, today, flyers = [] }: { lang: Lang; site: Sit
         {months.map(([month, events]) => <section key={month} className="agenda-month" id={`month-${month}`} role="tabpanel" aria-labelledby={`tab-${month}`} tabIndex={0} hidden={month !== activeMonth}>
           <h3 id={`month-title-${month}`}>{T.fmt(events[0].date, { month: 'long' })}</h3>
           {events.map(entry => {
+            const flyer = programmeFlyer(entry, flyers);
+            const photos = programmePhotos(entry, gallery);
             if (entry.kind === 'lesson') return <article id={`agenda-${entry.id}`} key={entry.id} className="agenda-event agenda-lesson">
               <Link className="agenda-event-summary" href={`/${lang}/learning#hindi-schedule`}>
                 <time dateTime={entry.date}><b>{day(entry.date).getDate()}</b><span>{T.fmt(entry.date, { weekday: 'short' })}</span></time>
                 <span className="agenda-event-name"><strong>{T.L(entry.name)}</strong><small>{entry.time}</small><small>{T.t('hindi_schedule_link')}</small></span>
                 <span className="agenda-expand" aria-hidden="true">↗</span>
               </Link>
+              <div className="agenda-event-detail agenda-media-actions">
+                <button className="agenda-flyer" type="button" onClick={() => showFlyer(flyer.href, T.L(entry.name), flyer.placeholder)}>{T.t('flyer_open')} ↗</button>
+                {photos.length > 0 && <button className="agenda-flyer" type="button" onClick={() => showGallery(entry, photos)}>{T.t('event_gallery_open')} ↗</button>}
+              </div>
             </article>;
             const festival = entry.festival;
             const isOpen = expanded === festival.id;
             const about = ABOUT.get(EXPLAIN[festival.id] ?? '');
-            const flyer = flyers.find(file => flyerDetails(file)?.date === festival.date);
             return <article id={`agenda-${festival.id}`} key={festival.id} className={'agenda-event' + (chosen?.id === festival.id ? ' agenda-selected' : '')}>
               <button type="button" className="agenda-event-summary" aria-expanded={isOpen} aria-controls={`event-${festival.id}`} onClick={() => { setPicked(festival.id); setExpanded(isOpen ? null : festival.id); }}>
                 <time dateTime={festival.date}><b>{day(festival.date).getDate()}</b><span>{T.fmt(festival.date, { weekday: 'short' })}</span></time>
@@ -213,7 +224,12 @@ export function Year({ lang, site, today, flyers = [] }: { lang: Lang; site: Sit
                 {about && <p><G lang={lang}>{T.L(about)}</G></p>}
                 {festival.nights && <LampRow festival={festival} now={now} T={T} />}
                 <p className="muted">{site.temple.name} · {site.temple.street}</p>
-                {flyer && <button className="agenda-flyer" type="button" onClick={() => showFlyer(flyer, T.L(festival.name))}>{T.t('flyer_open')} ↗</button>}
+                <button className="agenda-flyer agenda-flyer-preview" type="button" onClick={() => showFlyer(flyer.href, T.L(festival.name), flyer.placeholder)}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={flyer.href} alt={flyer.placeholder ? T.t('flyer_coming_soon') : T.L(festival.name)} loading="lazy" />
+                  <span>{T.t('flyer_open')} ↗</span>
+                </button>
+                {photos.length > 0 && <button className="agenda-flyer" type="button" onClick={() => showGallery(entry, photos)}>{T.t('event_gallery_open')} ↗</button>}
                 {actions(festival)}
               </div>
             </article>;
@@ -234,7 +250,11 @@ export function Year({ lang, site, today, flyers = [] }: { lang: Lang; site: Sit
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': festivalEventData(occurrences, site, T) }).replace(/</g, '\u003c') }} />
     <dialog ref={dialog} className="festival-flyer-dialog" aria-label={T.t('flyer_open')} onClose={() => setPoster(null)} onClick={event => { if (event.target !== event.currentTarget) return; const b = event.currentTarget.getBoundingClientRect(); if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) event.currentTarget.close(); }}>
       <form method="dialog"><button className="photo-dialog-close" aria-label={T.t('photo_close')}><span aria-hidden="true">×</span></button></form>
-      {poster && <figure>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={poster.href} alt={poster.title} /><figcaption>{poster.title}</figcaption></figure>}
+      {poster && <figure>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={poster.href} alt={poster.alt} /><figcaption>{poster.title}</figcaption></figure>}
+    </dialog>
+    <dialog ref={galleryDialog} className="festival-gallery-dialog" aria-label={T.t('event_gallery_open')} onClose={event => { if (event.target === event.currentTarget) setEventGallery(null); }}>
+      <form method="dialog"><button className="photo-dialog-close" aria-label={T.t('photo_close')}><span aria-hidden="true">×</span></button></form>
+      {eventGallery && <><h2>{eventGallery.title}</h2><p>{T.fmt(eventGallery.date, { day: 'numeric', month: 'long', year: 'numeric' })}</p><PhotoGallery lang={lang} files={eventGallery.photos} /></>}
     </dialog>
   </div></section>;
 }

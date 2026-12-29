@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { stripTypeScriptTypes } from 'node:module';
-import { mediaLabel } from '../src/lib/media-labels.ts';
+import { galleryPhotoLabel, mediaLabel } from '../src/lib/media-labels.ts';
 
 const strings = JSON.parse(readFileSync(new URL('../src/data/strings.json', import.meta.url), 'utf8'));
 const source = readFileSync(new URL('../src/lib/i18n.ts', import.meta.url), 'utf8');
@@ -40,4 +40,6 @@ test('known gallery and document labels are localized without changing unknown f
   assert.equal(mediaLabel('Cursusdag 3', 'hi'), 'Hindu Basics — पाठ 3');
   assert.equal(mediaLabel('Cursus Hindoe-basics', 'nl'), 'Hindu Basics — maart 2024');
   assert.equal(mediaLabel('New_Document', 'nl'), 'New Document');
+  assert.equal(galleryPhotoLabel('holi-2027-03-22--Teaching Gita Lessons to Kids', 'nl'), 'Gitales voor kinderen');
+  assert.equal(galleryPhotoLabel('New_Document', 'nl'), 'New Document');
 });

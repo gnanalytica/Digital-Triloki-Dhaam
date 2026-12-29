@@ -25,3 +25,8 @@ export function mediaLabel(title: string, lang: Lang): string {
   if (session) return { nl: `Hindu Basics — les ${session[1]}`, en: `Hindu Basics — lesson ${session[1]}`, hi: `Hindu Basics — पाठ ${session[1]}` }[lang];
   return cleaned;
 }
+
+export function galleryPhotoLabel(title: string, lang: Lang): string {
+  const caption = /^.+-\d{4}-\d{2}-\d{2}--(.+)$/.exec(title)?.[1] ?? title;
+  return mediaLabel(caption, lang);
+}

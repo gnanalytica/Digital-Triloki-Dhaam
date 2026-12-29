@@ -48,6 +48,24 @@ translated descriptions are maintained in `src/components/sections/Lessons.tsx`;
 The annual programme groups the existing festival occurrences by month. All occurrences remain in the page
 HTML and confirmed events retain their JSON-LD markup; indexing and search-result display are decided by search
 engines. The mobile navigation is opened with the Menu button.
+Programme entries automatically use a flyer from `website/flyers/`, or the shared "Details will be available soon"
+image when no matching flyer is found. Name a festival flyer `<event-id>-<YYYY-MM-DD>.jpg` (or `.jpeg`), using
+the festival's ID and start date from `content/festivals-2027.yml`; for example,
+`new-year-hawan-2027-01-01.jpg` or `maha-shivratri-2027-03-06.jpg`. For a Hindi lesson, use
+`hindi-<YYYY-MM-DD>.jpg`, with its session date. Names are case-sensitive; use only one flyer per entry.
+If both extensions exist, `.jpg` takes precedence. Replace the image at the same filename to update it;
+no code or hash changes are needed. Publishing still requires the OneDrive sync and deployment described below,
+or a manual commit and deployment; it is not instantaneous.
+
+For event galleries, upload photos to the same flat `website/gallery/` folder as the existing gallery. Name each
+photo `<event-id>-<YYYY-MM-DD>--<description>.jpg` (also `.jpeg` or `.png`), for example
+`holi-2027-03-22--Celebration.jpg` and `holi-2027-03-22--Group photo.jpg`. Hindi lessons use
+`hindi-<YYYY-MM-DD>--<description>.jpg`. The date separates different years and occurrences; for a multi-day
+event, use its start date. Use the event ID from `content/festivals-2027.yml`. The description after `--` is
+displayed as the photo caption. The programme shows a gallery button only when matching photos exist; the general
+gallery continues to show all photos, including uncategorized ones. For recurring entries such as Shravan Somvaar,
+use the particular occurrence date in the filename. When OneDrive sync is enabled, rename the files in OneDrive
+too: it is the source of truth and will otherwise restore the old filenames. The same sync and deployment delay applies.
 
 The student corner in Lessons links to the Hindi lesson stories at `/[lang]/lessons/blog/[slug]`. Each article
 is a separate HTML fragment in `src/data/lesson-blogs/`, named for its slug. Card translations and the list of
@@ -68,7 +86,12 @@ the next sync removes them from the website. A missing file is shown as unavaila
 
 The altar photo and the transparent logo are `public/assets/altar.jpg` and `public/assets/logo.png`. The altar
 markers and descriptions are in `src/data/extras.json`, in the left-to-right order supplied for the photograph;
-the descriptions should be checked by the pandit.
+the descriptions should be checked by the pandit. The individual portraits are `public/assets/murtis/<name>.webp`,
+mapped in `src/components/MurtiViewer.tsx`. Their current sources are the supplied photographs in
+`public/website/temp/<name>.jpg`; initial processing and review notes are in `public/assets/murtis/provenance.json`.
+The portraits now have transparent backgrounds on matching 1500 by 1800 pixel canvases. Background removal is
+approximate and any cropping in the supplied photographs remains. The `temp` folder is not included in the OneDrive
+sync; preserve the source photographs separately.
 
 ## Publishing OneDrive files
 
