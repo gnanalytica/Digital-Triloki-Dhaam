@@ -10,6 +10,7 @@ const KINDS: Record<string, string> = {
   volunteer: 'Volunteers',
   conversation: 'Conversations',
   lessons: 'Lessons',
+  sanatan_interest: 'Lessons',
   story: 'Stories',
   correction: 'Corrections',
   question: 'Questions for the pandit',
@@ -25,6 +26,10 @@ export async function POST(request: Request) {
   if (!tab || !input) return Response.json({ error: 'bad_request' }, { status: 400 });
   // The hidden "website" field is only ever filled in by bots: accept and drop.
   if (input.website) return Response.json({ ok: true });
+  if (body.kind === 'sanatan_interest') {
+    const age = typeof input.age === 'string' && input.age.trim() ? Number(input.age) : NaN;
+    if (!Number.isSafeInteger(age) || age < 1) return Response.json({ error: 'bad_request' }, { status: 400 });
+  }
 
   const fields: Record<string, string> = {};
   for (const [key, value] of Object.entries(input)) {

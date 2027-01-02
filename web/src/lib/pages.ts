@@ -18,7 +18,7 @@ export const PAGES = [
 
 /** Learning moved into its own space; preserve links into every resource. */
 export function isLearningAnchor(anchor: string): boolean {
-  return ['kennis', 'knowledge-corner', 'kids-corner', 'student-corner', 'hindi-schedule'].includes(anchor) || anchor.startsWith('blog-');
+  return ['kennis', 'knowledge-corner', 'kids-corner', 'student-corner', 'hindi-schedule', 'sanatan-programmes', 'hindu-youth-connect', 'young-adults-sanatan-connect', 'sanatan-dharma-adults'].includes(anchor) || anchor.startsWith('blog-');
 }
 export function sectionHref(lang: string, anchor: string): string {
   const routes: Record<string, string> = {

@@ -3,6 +3,7 @@ import { MAIN_NAV_ITEMS } from '@/lib/pages';
 import { tr } from '@/lib/i18n';
 import type { Lang, Site } from '@/lib/types';
 import { Garland, LampSVG, Shikhara } from './Ornament';
+import { WebsiteGuide } from './WebsiteGuide';
 
 export function Footer({ lang, site }: { lang: Lang; site: Site }) {
   const T = tr(lang), x = site.temple;
@@ -17,6 +18,7 @@ export function Footer({ lang, site }: { lang: Lang; site: Site }) {
           <p className="muted" style={{ marginInline: 'auto' }}>{T.t('motto_tr')}</p>
           <nav className="footer-pages" aria-label={T.t('footer_explore')}>
             {[...MAIN_NAV_ITEMS, ['donate', 'nav_donate']].map(([slug, label]) => <Link key={label} href={`/${lang}${slug ? `/${slug}` : ''}`}>{T.t(label)}</Link>)}
+            <WebsiteGuide lang={lang} />
           </nav>
           <div className="foot">
             <div>

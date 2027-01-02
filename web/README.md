@@ -48,6 +48,15 @@ translated descriptions are maintained in `src/components/sections/Lessons.tsx`;
 The annual programme groups the existing festival occurrences by month. All occurrences remain in the page
 HTML and confirmed events retain their JSON-LD markup; indexing and search-result display are decided by search
 engines. The mobile navigation is opened with the Menu button.
+The website guide opens once per browser tab session, including on direct links to pages. Visitors can reopen it
+from the footer; it does not open automatically in projector mode or on the launch page. Its feature links and
+translations are maintained in `src/components/WebsiteGuide.tsx` and `src/lib/i18n.ts`.
+The pandit services form accepts requests for other ceremonies and asks for a location; a home request requires
+an address. These fields are sent to the same Ceremonies sheet as the rest of the enquiry.
+The Learning Centre and annual programme also show three proposed Sanatan programmes; monthly Sunday meetings
+are not scheduled until the mandir confirms dates. Interest requests, including the participant’s required age,
+go to the Lessons sheet; separate questions go to Questions for the pandit. Programme content is maintained in
+`src/lib/sanatan-programmes.ts`. Do not add calendar occurrences until dates have been confirmed.
 Festival entries automatically use a flyer from `website/flyers/`, or the shared "Details will be available soon"
 image when no matching flyer is found. Hindi lesson entries link to the lesson schedule instead. The home page's
 "Upcoming" section shows only the next calendar event and embeds that event's matching flyer, if one exists.
