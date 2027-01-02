@@ -48,8 +48,9 @@ translated descriptions are maintained in `src/components/sections/Lessons.tsx`;
 The annual programme groups the existing festival occurrences by month. All occurrences remain in the page
 HTML and confirmed events retain their JSON-LD markup; indexing and search-result display are decided by search
 engines. The mobile navigation is opened with the Menu button.
-The website guide opens once per browser tab session, including on direct links to pages. Visitors can reopen it
-from the footer; it does not open automatically in projector mode or on the launch page. Its feature links and
+The website guide opens once per browser tab session, including on direct links to pages. Its language buttons
+switch the site language while keeping the guide open. Visitors can reopen it from the footer; it does not open
+automatically in projector mode or on the launch page. Its feature links and
 translations are maintained in `src/components/WebsiteGuide.tsx` and `src/lib/i18n.ts`.
 The pandit services form accepts requests for other ceremonies and asks for a location; a home request requires
 an address. These fields are sent to the same Ceremonies sheet as the rest of the enquiry.

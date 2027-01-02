@@ -1,5 +1,6 @@
 export const LANGS = ['nl', 'en', 'hi'] as const;
 export type Lang = (typeof LANGS)[number];
+export const LANGUAGE_NAMES: Record<Lang, string> = { nl: 'Nederlands', en: 'English', hi: 'हिंदी' };
 export const isLang = (v: string): v is Lang => (LANGS as readonly string[]).includes(v);
 
 /** A piece of copy in up to three languages. Dutch is always present and is the fallback. */

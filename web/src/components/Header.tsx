@@ -4,9 +4,8 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { tr } from '@/lib/i18n';
 import { MAIN_NAV_ITEMS, sectionHref } from '@/lib/pages';
-import { LANGS, type Lang } from '@/lib/types';
+import { LANGS, LANGUAGE_NAMES, type Lang } from '@/lib/types';
 
-const NAMES: Record<Lang, string> = { nl: 'Nederlands', en: 'English', hi: 'हिंदी' };
 const motion = (): ScrollBehavior => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 
 export function Header({ lang }: { lang: Lang }) {
@@ -91,11 +90,11 @@ export function Header({ lang }: { lang: Lang }) {
         <div className="language-picker" ref={languagePicker} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setLanguageOpen(false); }} onKeyDown={(event) => {
           if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setLanguageOpen(false); languageButton.current?.focus(); }
         }}>
-          <button ref={languageButton} className="language-toggle" type="button" aria-label={`${T.t('language_choose')}: ${NAMES[lang]}`} aria-expanded={languageOpen} aria-controls="language-options" onClick={() => { setLanguageOpen(value => !value); setMenuOpen(false); }}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" /></svg><span>{lang === 'hi' ? NAMES[lang] : lang.toUpperCase()}</span><span className="language-chevron" aria-hidden="true">⌄</span>
+          <button ref={languageButton} className="language-toggle" type="button" aria-label={`${T.t('language_choose')}: ${LANGUAGE_NAMES[lang]}`} aria-expanded={languageOpen} aria-controls="language-options" onClick={() => { setLanguageOpen(value => !value); setMenuOpen(false); }}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" /></svg><span>{lang === 'hi' ? LANGUAGE_NAMES[lang] : lang.toUpperCase()}</span><span className="language-chevron" aria-hidden="true">⌄</span>
           </button>
           <div className="language-options" id="language-options" hidden={!languageOpen}>
-            {LANGS.map(l => <Link key={l} href={`/${l}`} hrefLang={l} lang={l} aria-current={l === lang ? 'true' : undefined} onClick={() => { setLanguageOpen(false); setMenuOpen(false); }}><span>{NAMES[l]}</span>{l === lang && <span aria-hidden="true">✓</span>}</Link>)}
+            {LANGS.map(l => <Link key={l} href={`/${l}`} hrefLang={l} lang={l} aria-current={l === lang ? 'true' : undefined} onClick={() => { setLanguageOpen(false); setMenuOpen(false); }}><span>{LANGUAGE_NAMES[l]}</span>{l === lang && <span aria-hidden="true">✓</span>}</Link>)}
           </div>
         </div>
         <Link className="header-donate" href={`/${lang}/donate`} onClick={() => setMenuOpen(false)} aria-current={active('donate') ? 'page' : undefined}>{T.t('nav_donate')}</Link>

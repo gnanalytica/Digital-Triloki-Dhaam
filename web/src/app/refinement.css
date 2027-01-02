@@ -399,6 +399,10 @@ html:lang(hi) main h2, html:lang(hi) main h3 { line-height: 1.4; letter-spacing:
 .website-guide-trigger { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .website-guide { width: min(900px, calc(100vw - 24px)); max-width: none; max-height: 90dvh; padding: clamp(20px, 4vw, 36px); border: 1px solid #d8c7a6; border-radius: 12px; background: #fffdf6; color: var(--ink); overflow: auto; text-align: start; }
 .website-guide::backdrop { background: rgb(17 18 42 / .75); }
+.website-guide-languages { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; }
+.website-guide-languages > span { margin-right: 4px; font-size: .9rem; font-weight: 600; }
+.website-guide-languages button { min-height: 44px; padding: 8px 14px; border: 1px solid #b9adb4; border-radius: 6px; background: #fff; color: var(--ink); font: inherit; cursor: pointer; }
+.website-guide-languages button[aria-pressed='true'] { border-color: var(--maroon); background: var(--maroon); color: #fff; }
 .website-guide-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
 .website-guide-heading h2 { margin: 0; color: var(--indigo); font: 400 clamp(1.7rem, 3vw, 2.3rem)/1.2 var(--display); }
 .website-guide-heading p { margin: 10px 0 0; }
