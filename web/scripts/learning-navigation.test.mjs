@@ -4,7 +4,7 @@ import { isLearningAnchor, sectionHref } from '../src/lib/pages.ts';
 
 test('learning bookmarks resolve into the centre in every language', () => {
   for (const lang of ['nl', 'en', 'hi']) {
-    for (const anchor of ['kennis', 'knowledge-corner', 'kids-corner', 'student-corner', 'hindi-schedule', 'blog-diwali']) {
+    for (const anchor of ['kennis', 'knowledge-corner', 'kids-corner', 'student-corner', 'hindi-schedule', 'blog-diwali', 'sanatan-programmes', 'hindu-youth-connect', 'young-adults-sanatan-connect', 'sanatan-dharma-adults']) {
       assert.equal(isLearningAnchor(anchor), true);
       assert.equal(sectionHref(lang, anchor), `/${lang}/learning#${anchor}`);
     }

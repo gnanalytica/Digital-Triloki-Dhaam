@@ -321,6 +321,14 @@
       }
     },
     {
+      "id": "vaahan-puja",
+      "name": {
+        "nl": "Vaahan Puja (auto puja)",
+        "en": "Vaahan Puja (vehicle / car puja)",
+        "hi": "वाहन पूजा (गाड़ी पूजा)"
+      }
+    },
+    {
       "id": "puja",
       "name": {
         "nl": "Puja",

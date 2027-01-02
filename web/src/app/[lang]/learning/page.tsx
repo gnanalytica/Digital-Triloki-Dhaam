@@ -5,6 +5,7 @@ import { Knowledge } from '@/components/sections/Knowledge';
 import { ResourceCorner } from '@/components/sections/WebsiteFiles';
 import { KidsCorner } from '@/components/sections/More';
 import { Lessons } from '@/components/sections/Lessons';
+import { SanatanProgrammes } from '@/components/sections/SanatanProgrammes';
 import { getLessonContent } from '@/lib/lesson-content';
 import { getWebsiteFiles } from '@/lib/website-files';
 import { pageContext, titled, type PageProps } from '@/lib/page';
@@ -36,7 +37,8 @@ export default async function LearningCentre(props: PageProps) {
         </div>
       </div>
     </section>
-    <SectionNav label={T.t('learning_title')} items={[['lessen', 'les_h'], ['kennis', 'k_h'], ['knowledge-corner', 'knowledge_corner'], ['student-corner', 'blog_label'], ['kids-corner', 'ft_kids_h']].map(([id, label]) => ({ id, label: T.t(label) }))} />
+    <SectionNav label={T.t('learning_title')} items={[['sanatan-programmes', 'sanatan_programmes'], ['lessen', 'les_h'], ['kennis', 'k_h'], ['knowledge-corner', 'knowledge_corner'], ['student-corner', 'blog_label'], ['kids-corner', 'ft_kids_h']].map(([id, label]) => ({ id, label: T.t(label) }))} />
+    <SanatanProgrammes lang={lang} site={site} />
     <Lessons lang={lang} site={site} today={today} files={files} articles={getLessonContent(lang)} />
     <Knowledge lang={lang} today={today} />
     <ResourceCorner lang={lang} files={files} />

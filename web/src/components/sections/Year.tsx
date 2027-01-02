@@ -11,6 +11,7 @@ import { HINDI_SESSIONS_2027 } from '@/lib/hindi-sessions';
 import { flyerDetails } from '@/lib/flyer-details';
 import { day, daysBetween, startOf, tr, type T as Tx } from '@/lib/i18n';
 import { moonAt, moons } from '@/lib/moon';
+import { SANATAN_PROGRAMMES } from '@/lib/sanatan-programmes';
 import { useNow } from '@/lib/useNow';
 import type { FestivalNow, KnowledgeItem, Lang, Site, Tr } from '@/lib/types';
 import { G } from '../Gloss';
@@ -158,6 +159,12 @@ export function Year({ lang, site, today, flyers = [], gallery = [] }: { lang: L
 
   return <section className="band band-year festival-page" id="jaar"><div className="wrap">
     <header className="festival-page-heading"><h2>{T.t('year_h')}</h2><p>{T.t('agenda_intro')}</p><a className="panchang-shortcut" href="#panchang">{T.t('panchang_h')} <span aria-hidden="true">↓</span></a></header>
+    <aside className="sanatan-calendar" aria-labelledby="sanatan-calendar-title">
+      <h3 id="sanatan-calendar-title">{T.t('sanatan_programmes')}</h3>
+      <p>{T.t('sanatan_calendar')}</p>
+      <p>{T.t('sanatan_schedule')}</p>
+      <ul>{SANATAN_PROGRAMMES.map(programme => <li key={programme.id}><Link href={`/${lang}/learning#${programme.id}`}>{T.L(programme.name)} · {T.L(programme.age)} <span aria-hidden="true">↗</span></Link></li>)}</ul>
+    </aside>
     {(featuredFlyer || next) && <article className={'festival-featured' + (!featuredFlyer ? ' festival-featured-date' : '')}>
       {featuredFlyer ? <button className="festival-poster" type="button" aria-label={`${T.t('flyer_open')}: ${T.L(featuredFlyer.details!.title)}`} onClick={() => showFlyer(featuredFlyer.file.href, T.L(featuredFlyer.details!.title))}>
         {/* eslint-disable-next-line @next/next/no-img-element */}

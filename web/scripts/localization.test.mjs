@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { stripTypeScriptTypes } from 'node:module';
 import { galleryPhotoLabel, mediaLabel } from '../src/lib/media-labels.ts';
+import { SANATAN_PROGRAMMES } from '../src/lib/sanatan-programmes.ts';
 
 const strings = JSON.parse(readFileSync(new URL('../src/data/strings.json', import.meta.url), 'utf8'));
 const source = readFileSync(new URL('../src/lib/i18n.ts', import.meta.url), 'utf8');
@@ -42,4 +43,15 @@ test('known gallery and document labels are localized without changing unknown f
   assert.equal(mediaLabel('New_Document', 'nl'), 'New Document');
   assert.equal(galleryPhotoLabel('holi-2027-03-22--Teaching Gita Lessons to Kids', 'nl'), 'Gitales voor kinderen');
   assert.equal(galleryPhotoLabel('New_Document', 'nl'), 'New Document');
+});
+
+test('proposed programmes have complete content in all three languages', () => {
+  assert.equal(SANATAN_PROGRAMMES.length, 3);
+  assert.equal(new Set(SANATAN_PROGRAMMES.map(programme => programme.id)).size, 3);
+  for (const programme of SANATAN_PROGRAMMES) {
+    assert.ok(programme.topics.length > 0);
+    for (const text of [programme.name, programme.age, programme.description, ...programme.topics]) {
+      for (const lang of ['nl', 'en', 'hi']) assert.ok(text[lang]?.trim(), `${programme.id}: missing ${lang} translation`);
+    }
+  }
 });

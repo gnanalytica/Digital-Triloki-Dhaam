@@ -396,6 +396,21 @@ html:lang(hi) main h2, html:lang(hi) main h3 { line-height: 1.4; letter-spacing:
 .breadcrumbs a { display: inline-flex; align-items: center; min-height: 32px; }
 .footer-pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin-top: 28px; }
 .footer-pages a { display: inline-flex; align-items: center; min-height: 44px; }
+.website-guide-trigger { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.website-guide { width: min(900px, calc(100vw - 24px)); max-width: none; max-height: 90dvh; padding: clamp(20px, 4vw, 36px); border: 1px solid #d8c7a6; border-radius: 12px; background: #fffdf6; color: var(--ink); overflow: auto; text-align: start; }
+.website-guide::backdrop { background: rgb(17 18 42 / .75); }
+.website-guide-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+.website-guide-heading h2 { margin: 0; color: var(--indigo); font: 400 clamp(1.7rem, 3vw, 2.3rem)/1.2 var(--display); }
+.website-guide-heading p { margin: 10px 0 0; }
+.website-guide-close { flex: 0 0 auto; min-height: 44px; padding: 8px 12px; border: 1px solid #b9adb4; border-radius: 6px; background: #fff; color: var(--ink); font: inherit; cursor: pointer; }
+.website-guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; margin-top: 22px; }
+.website-guide-grid a { position: relative; display: flex; flex-direction: column; align-items: start; gap: 4px; padding: 16px 38px 16px 16px; border: 1px solid #d8c7a6; border-radius: 8px; background: #fff; color: var(--ink); text-decoration: none; }
+.website-guide-grid a:hover, .website-guide-grid a:focus-visible { border-color: var(--maroon); background: #fff5ec; color: var(--ink); }
+.website-guide-grid a strong { color: var(--indigo); }
+.website-guide-grid a span { font-size: .9rem; line-height: 1.4; }
+.website-guide-grid .website-guide-arrow { position: absolute; top: 16px; right: 16px; color: var(--maroon); }
+.website-guide-hint { margin: 18px 0 0; font-size: .9rem; }
+@media (max-width: 520px) { .website-guide-heading { flex-direction: column; } .website-guide-grid { grid-template-columns: 1fr; } }
 .festival-navigation { display: flex; align-items: center; gap: 16px; margin-block: 24px; }
 .festival-navigation span { color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .festival-navigation .btn:disabled { cursor: default; opacity: .4; box-shadow: none; }
@@ -936,6 +951,25 @@ main .upcoming-events { padding-block: 34px 42px; background: linear-gradient(18
 .inline-signup legend { margin-bottom: 12px; font-weight: 600; }
 .inline-signup .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .inline-signup .checks label { display: flex; align-items: baseline; gap: 10px; }
+.sanatan-programmes { background: linear-gradient(180deg, #fff4e5, #fffaf3); }
+.sanatan-programmes .sanatan-schedule { margin-top: 14px; font-weight: 600; }
+.sanatan-programme-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+.sanatan-programme-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 22px; border: 1px solid #d8c7a6; border-radius: 12px; background: #fffefd; scroll-margin-top: calc(var(--header-height, 100px) + 60px); }
+.sanatan-programme-card h3 { margin: 0; color: var(--indigo); font-size: 1.4rem; }
+.sanatan-programme-card p, .sanatan-programme-card ul { margin: 0; }
+.sanatan-programme-card .sanatan-age { color: var(--maroon); font-weight: 600; }
+.sanatan-programme-card ul { padding-inline-start: 20px; }
+.sanatan-programme-card li + li { margin-top: 5px; }
+.sanatan-programme-card .btn { align-self: flex-start; margin-top: auto; }
+.sanatan-interest-form > p, .sanatan-question > p { margin: 0 0 18px; }
+.sanatan-question { max-width: 760px; margin-top: 20px; padding: 22px; border: 1px solid #d8c7a6; border-radius: 10px; background: #fffefd; }
+.sanatan-question summary { color: var(--maroon); font-weight: 600; cursor: pointer; }
+.sanatan-question[open] summary { margin-bottom: 14px; }
+.sanatan-calendar { margin: 24px 0; padding: 20px; border: 1px solid #d8c7a6; border-radius: 10px; background: #fffdf6; }
+.sanatan-calendar h3, .sanatan-calendar p { margin: 0 0 10px; }
+.sanatan-calendar ul { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 0; margin: 0; list-style: none; }
+.sanatan-calendar a { color: var(--maroon); }
+@media (max-width: 900px) { .sanatan-programme-grid { grid-template-columns: 1fr; } }
 #community, #samen, #photos-gallery, #sangam { scroll-margin-top: calc(var(--header-height, 100px) + 16px); }
 @media (max-width: 600px) { .inline-signup .checks { grid-template-columns: 1fr; } }
 .welcome-hero .welcome-film { width: 100%; min-width: 0; align-self: center; border: 1px solid #d9a02180; border-radius: 14px; overflow: hidden; background: var(--indigo); }
@@ -1924,7 +1958,8 @@ main .lesson-course .lesson-schedule { display: block; margin: 0; padding-top: 1
 .service-description { margin-bottom: 20px; padding: 14px; background: #f4efdf; border-radius: 6px; font-size: .9rem; line-height: 1.75; }
 .service-enquiry form { gap: 18px; margin: 0; }
 .service-enquiry form label { display: grid; gap: 8px; font-size: .9rem; }
-.service-enquiry form :is(input, select) { width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid #c9bda7; border-radius: 6px; background: #fff; color: var(--ink); font: inherit; }
+.service-enquiry form :is(input, select, textarea) { width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid #c9bda7; border-radius: 6px; background: #fff; color: var(--ink); font: inherit; }
+.service-enquiry form textarea { min-height: 110px; }
 .service-enquiry form .btn { display: flex; justify-content: space-between; gap: 16px; margin-top: 6px; }
 .band-shop :is(button, a, input, select):focus-visible { outline: 2px solid var(--indigo); outline-offset: 3px; }
 @media (prefers-reduced-motion: no-preference) {
